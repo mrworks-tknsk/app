@@ -1,0 +1,3452 @@
+{
+ "level": {
+  "level": 3,
+  "points": 85,
+  "elements": [
+   {
+    "id": "business",
+    "label": "事業実績",
+    "points": 70,
+    "measured": true,
+    "detail": "検査に合格して納品した事業 0件、売上が記録された事業 1件、初の黒字月 あり、利益目標の達成 0件"
+   },
+   {
+    "id": "management",
+    "label": "経営実績",
+    "points": 15,
+    "measured": true,
+    "detail": "帳簿を記録した確定月 3か月、予算の設定 なし、事業の判断の記録 0件"
+   },
+   {
+    "id": "organisation",
+    "label": "組織能力",
+    "points": 0,
+    "measured": true,
+    "detail": "社員の経験値の合計 0（5で割る）、会社の共有（Skills・知識）0点、部署の編成 なし"
+   },
+   {
+    "id": "customer",
+    "label": "顧客評価",
+    "points": 0,
+    "measured": false,
+    "detail": "利用者がいないため未測定（加点も減点もしない）"
+   }
+  ],
+  "next": {
+   "level": 4,
+   "need": 150,
+   "remaining": 65
+  },
+  "unlocks": {
+   "slots": 4,
+   "next_slots": 5
+  },
+  "weights": "暫定: 4つの要素の点を単純に足す。配分は、実績が蓄積してから決める"
+ },
+ "estate": {
+  "applicable": false,
+  "rent_note": "家賃は未定です。第1期は無料で、請求の仕組みもありません。提供する設備と運用費の実績ができてから決めます。",
+  "usage": {
+   "meetings": 1,
+   "trainings": 0,
+   "researches": 0,
+   "builds": 1,
+   "knowledge": 0,
+   "tasks": 15,
+   "guidance": 1
+  },
+  "level": 3,
+  "limits": [
+   {
+    "id": "meeting_max",
+    "label": "経営会議の参加人数",
+    "now": 5,
+    "base": 3
+   },
+   {
+    "id": "training_waiting",
+    "label": "待たせられる育成",
+    "now": 8,
+    "base": 3
+   },
+   {
+    "id": "research_reserve",
+    "label": "育成・研究への配分（各）",
+    "now": 10,
+    "base": 10
+   },
+   {
+    "id": "parallel",
+    "label": "同時に進める新規事業",
+    "now": 1,
+    "base": 1
+   },
+   {
+    "id": "knowledge_limit",
+    "label": "保存できる知識",
+    "now": 300,
+    "base": 150
+   },
+   {
+    "id": "task_history",
+    "label": "残す作業履歴",
+    "now": 400,
+    "base": 400
+   },
+   {
+    "id": "guidance_max",
+    "label": "覚えさせる指導（1人）",
+    "now": 5,
+    "base": 3
+   }
+  ],
+  "note": "開発・検証環境にはオフィスの区分がありません。上限は従来どおりです。",
+  "catalog": [],
+  "current": null,
+  "moves": []
+ },
+ "office_name": null,
+ "qa_independence": {
+  "mode": "person",
+  "allowed": true,
+  "modes": {
+   "person": "プログラム検査と、担当の別（既定）",
+   "session": "さらに、開発とは別のAIセッションの独立レビューを必須にする"
+  }
+ },
+ "company": {
+  "edition": "development",
+  "edition_label": "開発・検証環境（13名の特例）",
+  "general": false,
+  "slots": {
+   "total": 2,
+   "used": 0,
+   "free": 2
+  },
+  "staff": [],
+  "independence": {
+   "ok": true,
+   "why": "開発・検証環境では担当ごとに別の社員です",
+   "mode": "person",
+   "modes": {
+    "person": "開発と検査は別の人"
+   },
+   "note": "別のAIセッションによる検査の代替は、開発・検証環境でだけ許可されています。一般の会社で使うには、独立性の保証方法の改善が先です。"
+  },
+  "candidates": [],
+  "kinds": {
+   "new_grad": "新卒（採用費は無料）",
+   "mid_career": "中途（有料。第1期は請求しない）"
+  },
+  "org": {
+   "departments": [],
+   "can_reorganize": {
+    "1": false,
+    "2": false
+   },
+   "min_staff": 3,
+   "split_min": 3,
+   "ranks": {
+    "member": "一般",
+    "lead": "リーダー",
+    "head": "部署の長"
+   }
+  },
+  "can_choose_edition": false,
+  "price_note": "価格は未定。第1期は請求せず、請求の仕組みもありません。AIの稼働費は採用費とは別です。",
+  "roles": {
+   "coo": "COO",
+   "market_research": "市場調査",
+   "finance": "財務",
+   "dev_design": "開発設計",
+   "ui_ux": "UI/UX",
+   "developer": "開発",
+   "quality": "品質管理",
+   "security": "セキュリティ",
+   "legal": "法務",
+   "marketing": "マーケティング",
+   "infra": "インフラ",
+   "hr": "人事"
+  }
+ },
+ "knowledge": {
+  "entries": [],
+  "count": 0,
+  "limit": 300
+ },
+ "training": {
+  "mode": "manual",
+  "methods": {
+   "prompt": "プロンプト提供",
+   "research": "リサーチ",
+   "material": "資料学習",
+   "skill": "Skills習得",
+   "internal": "社内研修"
+  },
+  "records": []
+ },
+ "allocation": {
+  "mode": "manual",
+  "modes": {
+   "manual": "手動（設定した社員だけ配分、他は制限なし）",
+   "auto": "CEOの自動最適化（手動で固定した社員は除く）"
+  },
+  "targets": [
+   {
+    "id": "budget-tracker",
+    "label": "家計かんたん記録（デモ）"
+   },
+   {
+    "id": "recipe-planner",
+    "label": "献立プランナー（デモ）"
+   },
+   {
+    "id": "study-coach",
+    "label": "学習期限コーチ（デモ）"
+   },
+   {
+    "id": "research",
+    "label": "研究"
+   },
+   {
+    "id": "training",
+    "label": "育成"
+   }
+  ],
+  "employees": {
+   "ceo": {
+    "shares": null,
+    "source": "none"
+   },
+   "coo": {
+    "shares": null,
+    "source": "none"
+   },
+   "market_research": {
+    "shares": null,
+    "source": "none"
+   },
+   "finance": {
+    "shares": null,
+    "source": "none"
+   },
+   "dev_design": {
+    "shares": null,
+    "source": "none"
+   },
+   "ui_ux": {
+    "shares": null,
+    "source": "none"
+   },
+   "developer": {
+    "shares": null,
+    "source": "none"
+   },
+   "quality": {
+    "shares": null,
+    "source": "none"
+   },
+   "security": {
+    "shares": null,
+    "source": "none"
+   },
+   "legal": {
+    "shares": null,
+    "source": "none"
+   },
+   "marketing": {
+    "shares": null,
+    "source": "none"
+   },
+   "infra": {
+    "shares": null,
+    "source": "none"
+   },
+   "hr": {
+    "shares": null,
+    "source": "none"
+   }
+  },
+  "plan": {
+   "study-coach": 100
+  },
+  "reasons": [
+   "利用枠が少ない（FOCUS）ため、最優先の事業だけに配分"
+  ],
+  "capacity": {
+   "quota_mode": "FOCUS",
+   "remaining_pct": 38.0,
+   "unknown": false,
+   "claims_left": 17,
+   "expected": {
+    "study-coach": 17
+   }
+  }
+ },
+ "proposals": [],
+ "budget": {
+  "rows": [
+   {
+    "business": "company",
+    "monthly_jpy": null,
+    "spent_month": 0,
+    "remaining": null,
+    "state": "unset",
+    "ytd_profit": 0,
+    "reinvest_pct": 0,
+    "reinvest_pool": 0
+   },
+   {
+    "business": "study-coach",
+    "monthly_jpy": null,
+    "spent_month": 0,
+    "remaining": null,
+    "state": "unset",
+    "ytd_profit": 49000,
+    "reinvest_pct": 0,
+    "reinvest_pool": 0
+   },
+   {
+    "business": "budget-tracker",
+    "monthly_jpy": null,
+    "spent_month": 0,
+    "remaining": null,
+    "state": "unset",
+    "ytd_profit": 0,
+    "reinvest_pct": 0,
+    "reinvest_pool": 0
+   },
+   {
+    "business": "recipe-planner",
+    "monthly_jpy": null,
+    "spent_month": 0,
+    "remaining": null,
+    "state": "unset",
+    "ytd_profit": 0,
+    "reinvest_pct": 0,
+    "reinvest_pool": 0
+   }
+  ],
+  "recovery": []
+ },
+ "style": {
+  "company": "delegate",
+  "options": [
+   {
+    "id": "delegate",
+    "label": "完全委任型",
+    "description": "必須の承認（参入・公開など）以外は確認しない"
+   },
+   {
+    "id": "strategic",
+    "label": "戦略主導型",
+    "description": "必須の承認に加えて、設計の確認で止まる"
+   },
+   {
+    "id": "hands_on",
+    "label": "現場参加型",
+    "description": "必須の承認に加えて、設計の確認と納品前の確認で止まる"
+   }
+  ]
+ },
+ "chat": {
+  "messages": [
+   {
+    "at": "2026-12-01T08:53:32Z",
+    "evidence": [
+     "帳簿の記録では直近の利益が少なく、予算の余力がありません（デモ）"
+    ],
+    "id": "m-71048a1192",
+    "intent": "instruct",
+    "keep": true,
+    "participants": [
+     "finance"
+    ],
+    "replied_at": "2026-12-01T09:05:32Z",
+    "reply": "[反論]\n根拠: 帳簿の記録では直近の利益が少なく、予算の余力がありません（デモ）\n広告費の増額は、まず小さく試してからにしたいです。",
+    "stance": "disagree",
+    "text": "来月は広告費を2倍にして一気に伸ばしましょう",
+    "to": "finance",
+    "progress": {
+     "state": "answered",
+     "label": "返信済み",
+     "at": "2026-12-01T09:05:32Z"
+    }
+   }
+  ],
+  "guidance": {
+   "finance": [
+    "来月は広告費を2倍にして一気に伸ばしましょう"
+   ]
+  },
+  "intents": {
+   "chat": "雑談",
+   "consult": "相談",
+   "instruct": "業務指示"
+  },
+  "meetings": [
+   {
+    "agenda": "デモ: 来月の広告費と優先順位",
+    "at": "2026-12-01T08:53:32Z",
+    "conclusion": "少額の試行を提案する（デモ。承認ではありません）",
+    "for_president": [
+     "広告費の上限を決めてください（デモ）"
+    ],
+    "held_at": "2026-12-01T08:59:32Z",
+    "id": "mt-629f263d9a",
+    "minutes": [
+     {
+      "kind": "proposal",
+      "speaker": "marketing",
+      "text": "広告は少額で2週間試し、反応を見たい（デモ）"
+     },
+     {
+      "kind": "rebuttal",
+      "speaker": "finance",
+      "text": "帳簿の記録では余力がありません。上限を決めてからにしたい（デモ）",
+      "to": "marketing"
+     },
+     {
+      "kind": "question",
+      "speaker": "ceo",
+      "text": "上限はいくらなら出せますか（デモ）",
+      "to": "finance"
+     }
+    ],
+    "participants": [
+     "ceo",
+     "finance",
+     "marketing"
+    ],
+    "persons": {
+     "ceo": "ceo",
+     "finance": "finance",
+     "marketing": "marketing"
+    },
+    "president_attends": false,
+    "status": "done",
+    "structured": true,
+    "progress": {
+     "state": "answered",
+     "label": "開催済み",
+     "at": "2026-12-01T08:59:32Z"
+    }
+   }
+  ],
+  "meeting_kinds": {
+   "opinion": "意見",
+   "rebuttal": "反論",
+   "proposal": "提案",
+   "question": "質問",
+   "info": "情報"
+  }
+ },
+ "activity": {
+  "ceo": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": 4.4
+  },
+  "coo": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": 3.9
+  },
+  "market_research": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": 3.8
+  },
+  "finance": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": 3.7
+  },
+  "dev_design": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": 4.3
+  },
+  "ui_ux": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": null
+  },
+  "developer": {
+   "mode": "working",
+   "detail": "学習期限コーチ（デモ）: 自動修正",
+   "since": "2026-12-02T14:53:32Z",
+   "open": 1,
+   "with": null,
+   "idle_hours": 4.2
+  },
+  "quality": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": 4.0
+  },
+  "security": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": null
+  },
+  "legal": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": 3.6
+  },
+  "marketing": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": null
+  },
+  "infra": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": null
+  },
+  "hr": {
+   "mode": "idle",
+   "detail": null,
+   "since": null,
+   "open": 0,
+   "with": null,
+   "idle_hours": null
+  }
+ },
+ "interactions": [],
+ "president": {
+  "look": {
+   "accessory": "none",
+   "hair": "short",
+   "hair_color": "black",
+   "outfit": "jacket",
+   "shirt": "navy",
+   "skin": "light"
+  },
+  "name": "デモ社長",
+  "state": "desk",
+  "with": null
+ },
+ "feed": [
+  {
+   "at": "2026-12-01T08:59:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "会議「デモ: 来月の広告費と優先順位」が終わりました（ミナト, カズ, ナギ）。結論: 少額の試行を提案する（デモ。承認ではありません）",
+   "who": null,
+   "ref": "meeting:mt-629f263d9a"
+  },
+  {
+   "at": "2026-12-01T08:59:32Z",
+   "kind": "consult",
+   "important": true,
+   "text": "会議で社長に確認したい点: 広告費の上限を決めてください（デモ）",
+   "who": null,
+   "ref": "meeting:mt-629f263d9a:0"
+  },
+  {
+   "at": "2026-12-01T09:05:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "カズから返事が届きました（反論あり）",
+   "who": "finance",
+   "ref": "msg:m-71048a1192"
+  },
+  {
+   "at": "2026-12-02T10:00:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "ヒナタ: study-coach INTAKEを終えました",
+   "who": "coo",
+   "ref": "task:t-216c0411"
+  },
+  {
+   "at": "2026-12-02T10:07:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "シオリ: study-coach 調査を終えました",
+   "who": "market_research",
+   "ref": "task:t-1560dfbe"
+  },
+  {
+   "at": "2026-12-02T10:14:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "カズ: study-coach 評価を終えました",
+   "who": "finance",
+   "ref": "task:t-e273540f"
+  },
+  {
+   "at": "2026-12-02T10:21:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "リツ: study-coach 法務確認を終えました",
+   "who": "legal",
+   "ref": "task:t-f18ca233"
+  },
+  {
+   "at": "2026-12-02T10:28:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "ミナト: study-coach 提示の準備ができました",
+   "who": "ceo",
+   "ref": "task:t-053326e1"
+  },
+  {
+   "at": "2026-12-02T10:35:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "レン: study-coach 設計を終えました",
+   "who": "dev_design",
+   "ref": "task:t-2df86587"
+  },
+  {
+   "at": "2026-12-02T10:42:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "ハル: study-coach 開発を進めました",
+   "who": "developer",
+   "ref": "task:t-5d025990"
+  },
+  {
+   "at": "2026-12-02T10:51:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "ミコ: study-coach 品質検査を終えました",
+   "who": "quality",
+   "ref": "task:t-a0d276d4"
+  },
+  {
+   "at": "2026-12-02T10:58:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "ヒナタ: budget-tracker INTAKEを終えました",
+   "who": "coo",
+   "ref": "task:t-dab0cf4c"
+  },
+  {
+   "at": "2026-12-02T11:05:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "シオリ: budget-tracker 調査を終えました",
+   "who": "market_research",
+   "ref": "task:t-42e7b13c"
+  },
+  {
+   "at": "2026-12-02T11:12:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "カズ: budget-tracker 評価を終えました",
+   "who": "finance",
+   "ref": "task:t-4702af96"
+  },
+  {
+   "at": "2026-12-02T11:19:32Z",
+   "kind": "report",
+   "important": false,
+   "text": "リツ: budget-tracker 法務確認を終えました",
+   "who": "legal",
+   "ref": "task:t-1c5f3ee7"
+  }
+ ],
+ "career": {
+  "ceo": [
+   {
+    "at": "2026-12-02T10:28:32Z",
+    "kind": "first_task",
+    "ref": "first_task",
+    "text": "初仕事: PROPOSED"
+   }
+  ],
+  "dev_design": [
+   {
+    "at": "2026-12-02T10:35:32Z",
+    "kind": "first_task",
+    "ref": "first_task",
+    "text": "初仕事: DESIGN"
+   }
+  ],
+  "developer": [
+   {
+    "at": "2026-12-02T10:42:32Z",
+    "kind": "first_task",
+    "ref": "first_task",
+    "text": "初仕事: BUILD"
+   }
+  ],
+  "finance": [
+   {
+    "at": "2026-12-02T10:14:32Z",
+    "kind": "first_task",
+    "ref": "first_task",
+    "text": "初仕事: EVALUATION"
+   }
+  ],
+  "legal": [
+   {
+    "at": "2026-12-02T10:21:32Z",
+    "kind": "first_task",
+    "ref": "first_task",
+    "text": "初仕事: LEGAL"
+   }
+  ],
+  "market_research": [
+   {
+    "at": "2026-12-02T10:07:32Z",
+    "kind": "first_task",
+    "ref": "first_task",
+    "text": "初仕事: RESEARCH"
+   }
+  ]
+ },
+ "trait_options": {
+  "meticulous": "きっちり",
+  "easygoing": "のんびり",
+  "hasty": "せっかち",
+  "sociable": "社交的",
+  "cautious": "慎重"
+ },
+ "president_look_options": {
+  "hair": [
+   "short",
+   "long",
+   "bob",
+   "spiky",
+   "bald",
+   "ponytail"
+  ],
+  "hair_color": [
+   "black",
+   "brown",
+   "blond",
+   "red",
+   "gray",
+   "blue"
+  ],
+  "skin": [
+   "light",
+   "medium",
+   "dark"
+  ],
+  "shirt": [
+   "blue",
+   "green",
+   "red",
+   "yellow",
+   "purple",
+   "orange",
+   "white",
+   "navy"
+  ],
+  "accessory": [
+   "none",
+   "glasses",
+   "headset",
+   "cap"
+  ],
+  "outfit": [
+   "suit",
+   "casual",
+   "jacket"
+  ]
+ },
+ "persons": [
+  {
+   "id": "ceo",
+   "name": "ミナト",
+   "roles": [
+    "ceo"
+   ],
+   "role_names": [
+    "CEO"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "coo",
+   "name": "ヒナタ",
+   "roles": [
+    "coo"
+   ],
+   "role_names": [
+    "COO"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "market_research",
+   "name": "シオリ",
+   "roles": [
+    "market_research"
+   ],
+   "role_names": [
+    "市場調査"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "finance",
+   "name": "カズ",
+   "roles": [
+    "finance"
+   ],
+   "role_names": [
+    "財務"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "dev_design",
+   "name": "レン",
+   "roles": [
+    "dev_design"
+   ],
+   "role_names": [
+    "開発設計"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "ui_ux",
+   "name": "アオイ",
+   "roles": [
+    "ui_ux"
+   ],
+   "role_names": [
+    "UI/UX"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "developer",
+   "name": "ハル",
+   "roles": [
+    "developer"
+   ],
+   "role_names": [
+    "開発"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "quality",
+   "name": "ミコ",
+   "roles": [
+    "quality"
+   ],
+   "role_names": [
+    "品質管理"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "security",
+   "name": "ゴウ",
+   "roles": [
+    "security"
+   ],
+   "role_names": [
+    "セキュリティ"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "legal",
+   "name": "リツ",
+   "roles": [
+    "legal"
+   ],
+   "role_names": [
+    "法務"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "marketing",
+   "name": "ナギ",
+   "roles": [
+    "marketing"
+   ],
+   "role_names": [
+    "マーケティング"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "infra",
+   "name": "テツ",
+   "roles": [
+    "infra"
+   ],
+   "role_names": [
+    "インフラ"
+   ],
+   "kind": "role"
+  },
+  {
+   "id": "hr",
+   "name": "ユイ",
+   "roles": [
+    "hr"
+   ],
+   "role_names": [
+    "人事"
+   ],
+   "kind": "role"
+  }
+ ],
+ "growth": {
+  "agents": {
+   "ceo": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": "0種",
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 1,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": "2026-12-02T10:28:32Z",
+      "to": "2026-12-02T10:28:32Z"
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 1,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": "2026-12-02T10:28:32Z",
+      "to": "2026-12-02T10:28:32Z"
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 1,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "coo": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": null,
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 0,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 0,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 0,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "market_research": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": "0種",
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 2,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": "2026-12-02T10:07:32Z",
+      "to": "2026-12-02T11:05:32Z"
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 2,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": "2026-12-02T10:07:32Z",
+      "to": "2026-12-02T11:05:32Z"
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 2,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "finance": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": "0種",
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 2,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": "2026-12-02T10:14:32Z",
+      "to": "2026-12-02T11:12:32Z"
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 2,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": "2026-12-02T10:14:32Z",
+      "to": "2026-12-02T11:12:32Z"
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 2,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "dev_design": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": "0種",
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 1,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": "2026-12-02T10:35:32Z",
+      "to": "2026-12-02T10:35:32Z"
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 1,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": "2026-12-02T10:35:32Z",
+      "to": "2026-12-02T10:35:32Z"
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 1,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "ui_ux": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": null,
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 0,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 0,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 0,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "developer": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": "0種",
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 1,
+      "condition": "独立品質検査の合格率（直近20件まで、5件以上で表示）",
+      "from": "2026-12-02T10:51:32Z",
+      "to": "2026-12-02T10:51:32Z"
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 1,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": "2026-12-02T10:42:32Z",
+      "to": "2026-12-02T10:42:32Z"
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 2,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "quality": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": null,
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 0,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 0,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 0,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "security": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": null,
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 0,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 0,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 0,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "legal": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": "0種",
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 2,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": "2026-12-02T10:21:32Z",
+      "to": "2026-12-02T11:19:32Z"
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 2,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": "2026-12-02T10:21:32Z",
+      "to": "2026-12-02T11:19:32Z"
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 2,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "marketing": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": null,
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 0,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 0,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 0,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "infra": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": null,
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 0,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 0,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 0,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   },
+   "hr": {
+    "abilities": [
+     {
+      "axis": "skill",
+      "label": "スキル",
+      "value": null,
+      "count": 0,
+      "condition": "合格した作業で初めて使った検証済みSkillsの数",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "quality",
+      "label": "品質",
+      "value": null,
+      "count": 0,
+      "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "speed",
+      "label": "速度",
+      "value": null,
+      "count": 0,
+      "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
+      "from": null,
+      "to": null
+     },
+     {
+      "axis": "fuel",
+      "label": "燃費",
+      "value": null,
+      "count": 0,
+      "condition": "タスクごとのトークン消費を記録していないため測定できない",
+      "from": null,
+      "to": null
+     }
+    ],
+    "xp": 0,
+    "level": 1,
+    "measured": false,
+    "records": 0,
+    "next_level_in": 100,
+    "awards": [],
+    "skills": []
+   }
+  },
+  "company": {
+   "xp": 0,
+   "level": 1,
+   "shared_skills": [],
+   "shared_knowledge": 0
+  },
+  "skills": [],
+  "unmeasured": [
+   "判断精度（予測と結果の対応記録がまだない）",
+   "トークン効率（タスク単位の消費記録がない）",
+   "部署間の連携（測定方法が未定義）"
+  ]
+ },
+ "history": [
+  {
+   "at": "2026-09-01",
+   "kind": "money",
+   "title": "初の黒字月: 2026-09"
+  },
+  {
+   "at": "2026-09-15",
+   "kind": "money",
+   "title": "初売上（帳簿の記録）"
+  },
+  {
+   "at": "2026-12-02T09:53:32Z",
+   "kind": "business",
+   "title": "事業を受付: 学習期限コーチ（デモ）"
+  },
+  {
+   "at": "2026-12-02T10:28:32Z",
+   "kind": "decision",
+   "title": "正式参入を承認: 学習期限コーチ（デモ）"
+  },
+  {
+   "at": "2026-12-02T10:51:32Z",
+   "kind": "business",
+   "title": "事業を受付: 家計かんたん記録（デモ）"
+  },
+  {
+   "at": "2026-12-02T11:19:32Z",
+   "kind": "business",
+   "title": "事業を受付: 献立プランナー（デモ）"
+  }
+ ],
+ "operation": {
+  "mode": "normal",
+  "label": "通常運転",
+  "set_at": null,
+  "modes": [
+   {
+    "id": "normal",
+    "label": "通常運転",
+    "description": "利用枠に応じた通常の稼働"
+   },
+   {
+    "id": "eco",
+    "label": "節約運転",
+    "description": "1日の起動を8回までに制限"
+   },
+   {
+    "id": "focus",
+    "label": "集中運転",
+    "description": "最優先の事業だけを進める"
+   },
+   {
+    "id": "research",
+    "label": "研究期間",
+    "description": "調査・評価・法務確認・提示と振り返りだけを進め、開発はしない"
+   },
+   {
+    "id": "rest",
+    "label": "休業",
+    "description": "新しい仕事を渡さない（停止命令ではなく、状態と月曜報告は保たれる）"
+   }
+  ]
+ },
+ "look_options": {
+  "hair": [
+   "short",
+   "long",
+   "bob",
+   "spiky",
+   "bald",
+   "ponytail"
+  ],
+  "hair_color": [
+   "black",
+   "brown",
+   "blond",
+   "red",
+   "gray",
+   "blue"
+  ],
+  "skin": [
+   "light",
+   "medium",
+   "dark"
+  ],
+  "shirt": [
+   "blue",
+   "green",
+   "red",
+   "yellow",
+   "purple",
+   "orange",
+   "white",
+   "navy"
+  ],
+  "accessory": [
+   "none",
+   "glasses",
+   "headset",
+   "cap"
+  ]
+ },
+ "org": {
+  "ceo": {
+   "rating": "UNKNOWN",
+   "proposal": "実績1件（評価には5件必要）",
+   "sample": 1,
+   "pass_rate": 1.0,
+   "done": 1,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "会社全体の利益と将来の成長を最大化する判断材料を作り、社長の承認を求める",
+   "responsibilities": [
+    "参入/再検討/見送りの提案",
+    "月曜経営会議",
+    "納品判断",
+    "エスカレーション裁定"
+   ],
+   "ops": [
+    "generate_internal_reports"
+   ],
+   "handoff_to": [
+    "president"
+   ]
+  },
+  "coo": {
+   "rating": "UNKNOWN",
+   "proposal": "実績2件（評価には5件必要）",
+   "sample": 2,
+   "pass_rate": 1.0,
+   "done": 2,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "業務キュー・状態・重複防止・停止と再開を管理する（原則プログラム）",
+   "responsibilities": [
+    "事業案の受付と重複確認",
+    "優先順位の適用",
+    "障害の分類"
+   ],
+   "ops": [
+    "evaluate_business_hypotheses",
+    "generate_internal_reports"
+   ],
+   "handoff_to": [
+    "market_research"
+   ]
+  },
+  "market_research": {
+   "rating": "UNKNOWN",
+   "proposal": "実績2件（評価には5件必要）",
+   "sample": 2,
+   "pass_rate": 1.0,
+   "done": 2,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "市場規模・需要・競合・集客・継続・自律運営を出典付きで調べる",
+   "responsibilities": [
+    "最近の個人開発・小規模競合の探索",
+    "出典と確認日の記録",
+    "UNKNOWNの明示"
+   ],
+   "ops": [
+    "analyze_public_research"
+   ],
+   "handoff_to": [
+    "finance"
+   ]
+  },
+  "finance": {
+   "rating": "UNKNOWN",
+   "proposal": "実績2件（評価には5件必要）",
+   "sample": 2,
+   "pass_rate": 1.0,
+   "done": 2,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "7軸評価・収益性・費用感度・帳簿と予測を担う",
+   "responsibilities": [
+    "7軸評価",
+    "収支と納税資金の見積り補助",
+    "成長予測の検証"
+   ],
+   "ops": [
+    "evaluate_business_hypotheses",
+    "generate_internal_reports"
+   ],
+   "handoff_to": [
+    "ceo"
+   ]
+  },
+  "dev_design": {
+   "rating": "UNKNOWN",
+   "proposal": "実績1件（評価には5件必要）",
+   "sample": 1,
+   "pass_rate": 1.0,
+   "done": 1,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "検証済み部品を再利用した設計と受入条件を定める",
+   "responsibilities": [
+    "DESIGN.md",
+    "受入条件",
+    "テスト方針",
+    "共通部品の選定"
+   ],
+   "ops": [
+    "design_system"
+   ],
+   "handoff_to": [
+    "developer"
+   ]
+  },
+  "ui_ux": {
+   "rating": "UNKNOWN",
+   "proposal": "実績0件（評価には5件必要）",
+   "sample": 0,
+   "pass_rate": null,
+   "done": 0,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "各アプリの世界観を守り、使いやすさを改善する",
+   "responsibilities": [
+    "画面設計",
+    "社長の画面指示の具体化",
+    "承認済み仕様の保持"
+   ],
+   "ops": [
+    "design_system"
+   ],
+   "handoff_to": [
+    "developer"
+   ]
+  },
+  "developer": {
+   "rating": "UNKNOWN",
+   "proposal": "実績1件（評価には5件必要）",
+   "sample": 1,
+   "pass_rate": 1.0,
+   "done": 1,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "試作品・MVP・製品を小さな単位で実装し、不具合を直す",
+   "responsibilities": [
+    "app/ と tests/ の実装",
+    "不具合の原因分析と修正",
+    "改善指示の反映"
+   ],
+   "ops": [
+    "write_code",
+    "fix_defects"
+   ],
+   "handoff_to": [
+    "quality"
+   ]
+  },
+  "quality": {
+   "rating": "UNKNOWN",
+   "proposal": "実績1件（評価には5件必要）",
+   "sample": 1,
+   "pass_rate": 1.0,
+   "done": 1,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "開発から独立して検査し、基準を下げずに合否を出す",
+   "responsibilities": [
+    "qaコマンドの実行",
+    "操作性・互換性の確認と未検証の明示",
+    "不合格の差し戻し"
+   ],
+   "ops": [
+    "run_tests"
+   ],
+   "handoff_to": [
+    "developer",
+    "ceo"
+   ]
+  },
+  "security": {
+   "rating": "UNKNOWN",
+   "proposal": "実績0件（評価には5件必要）",
+   "sample": 0,
+   "pass_rate": null,
+   "done": 0,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "秘密情報・脆弱性・権限の問題を検査する",
+   "responsibilities": [
+    "秘密情報検査",
+    "外部通信と依存の確認",
+    "公開前レビュー"
+   ],
+   "ops": [
+    "run_tests",
+    "review_pr"
+   ],
+   "handoff_to": [
+    "quality"
+   ]
+  },
+  "legal": {
+   "rating": "UNKNOWN",
+   "proposal": "実績2件（評価には5件必要）",
+   "sample": 2,
+   "pass_rate": 1.0,
+   "done": 2,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "規約・個人情報・権利の懸念を記録する（助言であり法的判断ではない）",
+   "responsibilities": [
+    "参入承認前の法務確認",
+    "リスクメモ",
+    "公開前の確認事項"
+   ],
+   "ops": [
+    "analyze_public_research",
+    "generate_internal_reports"
+   ],
+   "handoff_to": [
+    "ceo"
+   ]
+  },
+  "marketing": {
+   "rating": "UNKNOWN",
+   "proposal": "実績0件（評価には5件必要）",
+   "sample": 0,
+   "pass_rate": null,
+   "done": 0,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "集客経路・SNS戦略・自社アプリ間の相互送客を計画する（実施はしない）",
+   "responsibilities": [
+    "チャネル分析",
+    "集客計画",
+    "利用者要望の分析（実データがある場合のみ）"
+   ],
+   "ops": [
+    "analyze_public_research",
+    "generate_internal_reports"
+   ],
+   "handoff_to": [
+    "ceo"
+   ]
+  },
+  "infra": {
+   "rating": "UNKNOWN",
+   "proposal": "実績0件（評価には5件必要）",
+   "sample": 0,
+   "pass_rate": null,
+   "done": 0,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "0円で動く実行基盤・CI・運営手順を設計する",
+   "responsibilities": [
+    "実行基盤の維持",
+    "運用手順",
+    "登録や課金が必要な場合は承認依頼"
+   ],
+   "ops": [
+    "generate_internal_reports",
+    "improve_factory"
+   ],
+   "handoff_to": [
+    "ceo"
+   ]
+  },
+  "hr": {
+   "rating": "UNKNOWN",
+   "proposal": "実績0件（評価には5件必要）",
+   "sample": 0,
+   "pass_rate": null,
+   "done": 0,
+   "errors": 0,
+   "blocked": 0,
+   "mission": "実記録に基づきエージェントを評価し、定義改善・交代を提案する",
+   "responsibilities": [
+    "評価指標の集計",
+    "定義の改善提案",
+    "採用・交代の提案（適用は検査後）"
+   ],
+   "ops": [
+    "generate_internal_reports",
+    "improve_agents"
+   ],
+   "handoff_to": [
+    "ceo"
+   ]
+  }
+ },
+ "finance": {
+  "recorded": 6,
+  "months": {
+   "2026-09": {
+    "revenue": 12000,
+    "expense": 3000,
+    "profit": 9000
+   },
+   "2026-10": {
+    "revenue": 21000,
+    "expense": 3000,
+    "profit": 18000
+   },
+   "2026-11": {
+    "revenue": 26000,
+    "expense": 4000,
+    "profit": 22000
+   }
+  },
+  "ytd": {
+   "revenue": 59000,
+   "expense": 10000,
+   "profit": 49000
+  },
+  "by_business": {
+   "study-coach": {
+    "revenue": 59000,
+    "expense": 10000,
+    "profit": 49000
+   }
+  },
+  "tax": {
+   "reserve_jpy": null,
+   "profile": null,
+   "missing_info": [
+    "納税資金の積立率（社長が設定）",
+    "事業形態（個人/法人）",
+    "他の所得",
+    "各種控除",
+    "青色申告の有無",
+    "消費税の課税区分",
+    "領収書の紐付け（経費3件）"
+   ],
+   "note": "積立率×年初来利益の概算。税額計算・申告ではない"
+  },
+  "forecast": {
+   "known": true,
+   "basis": "2026-09〜2026-11 の月次利益の増減（最大・中央・最小）",
+   "from": "2026-11",
+   "scenarios": {
+    "pessimistic": [
+     {
+      "month": "2026-12",
+      "profit": 26000
+     },
+     {
+      "month": "2027-01",
+      "profit": 30000
+     },
+     {
+      "month": "2027-02",
+      "profit": 34000
+     },
+     {
+      "month": "2027-03",
+      "profit": 38000
+     },
+     {
+      "month": "2027-04",
+      "profit": 42000
+     },
+     {
+      "month": "2027-05",
+      "profit": 46000
+     }
+    ],
+    "standard": [
+     {
+      "month": "2026-12",
+      "profit": 31000
+     },
+     {
+      "month": "2027-01",
+      "profit": 40000
+     },
+     {
+      "month": "2027-02",
+      "profit": 49000
+     },
+     {
+      "month": "2027-03",
+      "profit": 58000
+     },
+     {
+      "month": "2027-04",
+      "profit": 67000
+     },
+     {
+      "month": "2027-05",
+      "profit": 76000
+     }
+    ],
+    "optimistic": [
+     {
+      "month": "2026-12",
+      "profit": 31000
+     },
+     {
+      "month": "2027-01",
+      "profit": 40000
+     },
+     {
+      "month": "2027-02",
+      "profit": 49000
+     },
+     {
+      "month": "2027-03",
+      "profit": 58000
+     },
+     {
+      "month": "2027-04",
+      "profit": 67000
+     },
+     {
+      "month": "2027-05",
+      "profit": 76000
+     }
+    ]
+   }
+  },
+  "tracking": [],
+  "entries": [
+   {
+    "amount_jpy": 3000,
+    "business": "study-coach",
+    "category": "",
+    "date": "2026-09-15",
+    "id": "l-aaec88b5ed",
+    "kind": "expense",
+    "memo": "デモ（架空）",
+    "receipt": "",
+    "recorded_at": "2026-12-02T10:51:32Z",
+    "void": null
+   },
+   {
+    "amount_jpy": 3000,
+    "business": "study-coach",
+    "category": "",
+    "date": "2026-10-15",
+    "id": "l-9ba0ad94e1",
+    "kind": "expense",
+    "memo": "デモ（架空）",
+    "receipt": "",
+    "recorded_at": "2026-12-02T10:51:32Z",
+    "void": null
+   },
+   {
+    "amount_jpy": 26000,
+    "business": "study-coach",
+    "category": "",
+    "date": "2026-11-15",
+    "id": "l-fc40082540",
+    "kind": "revenue",
+    "memo": "デモ（架空）",
+    "receipt": "",
+    "recorded_at": "2026-12-02T10:51:32Z",
+    "void": null
+   },
+   {
+    "amount_jpy": 21000,
+    "business": "study-coach",
+    "category": "",
+    "date": "2026-10-15",
+    "id": "l-09d442a492",
+    "kind": "revenue",
+    "memo": "デモ（架空）",
+    "receipt": "",
+    "recorded_at": "2026-12-02T10:51:32Z",
+    "void": null
+   },
+   {
+    "amount_jpy": 12000,
+    "business": "study-coach",
+    "category": "",
+    "date": "2026-09-15",
+    "id": "l-14495db8f5",
+    "kind": "revenue",
+    "memo": "デモ（架空）",
+    "receipt": "",
+    "recorded_at": "2026-12-02T10:51:32Z",
+    "void": null
+   },
+   {
+    "amount_jpy": 4000,
+    "business": "study-coach",
+    "category": "",
+    "date": "2026-11-15",
+    "id": "l-909482c21e",
+    "kind": "expense",
+    "memo": "デモ（架空）",
+    "receipt": "",
+    "recorded_at": "2026-12-02T10:51:32Z",
+    "void": null
+   }
+  ]
+ },
+ "reports": [],
+ "roadmap": {
+  "schema": 1,
+  "source": "decisions/2026-12-01-integrated-8-stage-instruction.md",
+  "updated": "2026-12-01",
+  "statuses": [
+   "verified",
+   "implemented",
+   "unverified",
+   "blocked_president",
+   "blocked_policy",
+   "not_started"
+  ],
+  "status_meaning": "verified=実環境で動作確認 / implemented=コードとテストあり（模擬検証） / unverified=作ったが未確認 / blocked_president=社長の操作待ち / blocked_policy=ポリシー適用か承認が前提 / not_started=未着手",
+  "phases": [
+   {
+    "id": 1,
+    "title": "組織構成・基本設計",
+    "criteria": [
+     {
+      "text": "経営・開発・品質・マーケ・財務・法務・セキュリティ・人事などの専門機能を定義",
+      "status": "implemented",
+      "evidence": [
+       "org/roster.json",
+       ".claude/agents/aih-hr.md"
+      ]
+     },
+     {
+      "text": "権限・責任・引き継ぎ・工程との整合を自動検査（開発と検査は別担当）",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/org.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "評価基準を定義し、実記録だけで評価（不足はUNKNOWN）",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/org.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "クラウドの実タスクで専門エージェント定義を使う",
+      "status": "unverified",
+      "next": "最初の事業の実行ログで確認する"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "title": "クラウド自律稼働・管制室",
+    "criteria": [
+     {
+      "text": "PC停止中も既存Routineでクラウド実行",
+      "status": "verified",
+      "evidence": [
+       "docs/factory-v2/stage2/README.md"
+      ]
+     },
+     {
+      "text": "利用枠の実データを取得",
+      "status": "verified",
+      "evidence": [
+       "docs/factory-v2/stage2/README.md",
+       "src/factory/tokenmgr.py"
+      ]
+     },
+     {
+      "text": "仕事がある時だけ利用枠を読み、残量で稼働を調整",
+      "status": "implemented",
+      "evidence": [
+       "src/factory_cli.py",
+       "tests/test_factory_engine.py"
+      ]
+     },
+     {
+      "text": "利用上限の解除後に中断地点から再開",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/stopstate.py",
+       "tests/test_factory_engine.py"
+      ]
+     },
+     {
+      "text": "本人認証（署名鍵の登録とポリシー適用）",
+      "status": "verified",
+      "evidence": [
+       "state/president.pub",
+       "policy.json"
+      ]
+     },
+     {
+      "text": "承認・停止・再開を管制室からクラウドへ自動送信",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/sync.py",
+       "tests/test_control_center_products.py"
+      ]
+     },
+     {
+      "text": "実際のGitHubへ社長の署名付きコマンドを送り、クラウドが受理する",
+      "status": "verified",
+      "evidence": [
+       "docs/factory-v2/cloud-verification-2026-12-01.md"
+      ]
+     },
+     {
+      "text": "管制室の画面から送ったコマンドが実際のクラウドで反映される",
+      "status": "unverified",
+      "next": "社長が管制室（表示: クラウド）から事業を投入し、claude/factory-stateのイベントで確認"
+     },
+     {
+      "text": "PCの管制室でクラウドの実データを表示",
+      "status": "verified",
+      "evidence": [
+       "docs/factory-v2/stage2/README.md"
+      ]
+     },
+     {
+      "text": "iPhoneで経営報告を閲覧（非公開GitHubの state/REPORT.md）",
+      "status": "unverified",
+      "next": "クラウド実行後にGitHubアプリでclaude/factory-stateブランチのstate/REPORT.mdを開いて確認"
+     },
+     {
+      "text": "iPhoneから承認操作",
+      "status": "not_started",
+      "next": "署名鍵をiPhoneに置かない安全な方式は未設計。外部公開なしでは当面PCで承認、停止は未署名ファイル追加で可能"
+     },
+     {
+      "text": "10万トークンの自動コンパクト実動作・GitHubイベント起動",
+      "status": "unverified",
+      "next": "代替（タスク単位の保存・定期起動）を継続。イベント起動は自己ループ対策と社長承認が前提"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "title": "市場調査・参入判断",
+    "criteria": [
+     {
+      "text": "市場規模・需要・競合・収益・集客・継続・自律運営を出典付きで必須化",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/research.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "最近の個人開発・小規模競合の探索を必須化",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/research.py"
+      ]
+     },
+     {
+      "text": "根拠に基づく参入・再検討・見送りの提案と社長承認ゲート",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/research.py",
+       "src/factory/engine.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "社長の実際の事業構想で調査を実行",
+      "status": "not_started",
+      "next": "社長が管制室から事業構想を投入する（要: 本人認証）"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "title": "開発計画・自律開発",
+    "criteria": [
+     {
+      "text": "設計（受入条件・テスト方針）とテスト付き実装がないと次工程へ進めない",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/gates.py",
+       "tests/test_factory_engine.py"
+      ]
+     },
+     {
+      "text": "共通部品の台帳（認証・決済・通知・検索・地図は未作成）",
+      "status": "implemented",
+      "evidence": [
+       "components/catalog.json",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "社長が承認した仕様ファイルを固定し、無断変更を不合格にする",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/qa.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "クラウドで設計・開発を自律実行",
+      "status": "not_started",
+      "next": "ポリシーは2026-12-01適用済み。社長が事業を投入し参入承認する"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "title": "品質検査・自動修正",
+    "criteria": [
+     {
+      "text": "プログラムが合否を判定し、開発側の自己申告では合格にならない",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/qa.py",
+       "src/factory/engine.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "テスト削除・秘密情報・外部通信・費用要因・サイズ・基本アクセシビリティの検査",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/qa.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "不合格は修正して再検査（上限3回で社長/CEOへ）",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/engine.py",
+       "tests/test_factory_engine.py"
+      ]
+     },
+     {
+      "text": "実ブラウザの表示速度・操作性・互換性の自動計測",
+      "status": "not_started",
+      "next": "0円で使えるヘッドレスブラウザ検査を評価して qa.py に追加（現状は未検証と表示）"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "title": "納品・改善・公開",
+    "criteria": [
+     {
+      "text": "管制室から別オリジンで安全にアプリを試用",
+      "status": "implemented",
+      "evidence": [
+       "control_center/server.py",
+       "tests/test_control_center_products.py"
+      ]
+     },
+     {
+      "text": "文章と画像で改善指示し、改善・再検査・再納品",
+      "status": "implemented",
+      "evidence": [
+       "control_center/server.py",
+       "src/factory/engine.py",
+       "tests/test_control_center_products.py"
+      ]
+     },
+     {
+      "text": "納品版の保存と過去版への復元",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/delivery.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "公開は社長承認後（実際の公開手段はポリシーで禁止中）",
+      "status": "blocked_policy",
+      "next": "公開する場合は社長がポリシーと公開先を決める"
+     },
+     {
+      "text": "実在の製品を納品して社長が試用",
+      "status": "not_started",
+      "next": "最初の事業の開発完了後"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "title": "複数事業の管理・運営",
+    "criteria": [
+     {
+      "text": "新規開発と別枠のアップデート専用ライン",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/engine.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "帳簿・経費・利益・領収書の紐付け・CSV出力",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/finance.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "納税資金の積立目安と不足情報の明示（税額計算・申告はしない）",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/finance.py"
+      ]
+     },
+     {
+      "text": "楽観・標準・悲観の予測と実績差の検証",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/finance.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "毎週月曜の経営報告と承認事項",
+      "status": "implemented",
+      "evidence": [
+       "src/factory/report.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "実績に基づく資源配分案とエージェント改善提案",
+      "status": "implemented",
+      "evidence": [
+       "control_center/app.js",
+       "src/factory/org.py"
+      ]
+     },
+     {
+      "text": "事業別の成長予測（現状は会社全体のみ）",
+      "status": "not_started",
+      "next": "事業別の月次実績が3か月以上たまる前に finance.forecast を事業別に適用"
+     },
+     {
+      "text": "利用者行動分析・SNS集客実績・アプリ間の相互広告",
+      "status": "blocked_policy",
+      "next": "公開中のアプリと実データが必要。SNS・公開は社長承認が前提"
+     },
+     {
+      "text": "税額概算の精緻化と確定申告資料",
+      "status": "not_started",
+      "next": "社長の事業形態・所得・控除の情報と専門家確認を前提に設計"
+     },
+     {
+      "text": "エージェントの交代を検査付きで適用",
+      "status": "not_started",
+      "next": "改善提案が出る実績がたまってから、定義変更と再評価の手順を実装"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "title": "全工程の無人稼働テスト",
+    "criteria": [
+     {
+      "text": "管理画面の10画面を実装し、エンジン状態・承認キューに接続",
+      "status": "implemented",
+      "evidence": [
+       "control_center/app.js",
+       "control_center/server.py",
+       "tests/test_control_center.py"
+      ]
+     },
+     {
+      "text": "架空事業で受付から納品・改善・復元までの模擬通し試験",
+      "status": "implemented",
+      "evidence": [
+       "tests/test_factory_engine.py",
+       "tests/test_factory_products.py"
+      ]
+     },
+     {
+      "text": "実クラウドで管理アプリの改善と新規事業の全工程を無人実行",
+      "status": "not_started",
+      "next": "本人認証とポリシー適用は完了。社長が事業を投入し、実行ログで判定"
+     }
+    ]
+   }
+  ]
+ },
+ "components": {
+  "schema": 1,
+  "rule": "verified は code と tests が存在し全テストに含まれるものだけ。未作成を検証済みと書かない。外部サービスや費用が必要な部品は社長承認まで作らない。",
+  "components": [
+   {
+    "id": "signed-commands",
+    "name": "署名による本人認証（社長コマンド）",
+    "status": "verified",
+    "code": [
+     "src/factory/auth.py",
+     "src/factory/ed25519.py"
+    ],
+    "tests": [
+     "tests/test_factory_auth.py"
+    ],
+    "note": "社内の承認経路用。一般利用者向けのログイン機能ではない"
+   },
+   {
+    "id": "state-store",
+    "name": "安全な状態保存（原子的書込・期限付きロック）",
+    "status": "verified",
+    "code": [
+     "src/factory/util.py"
+    ],
+    "tests": [
+     "tests/test_factory_engine.py"
+    ],
+    "note": "サーバー・CLIで再利用可能"
+   },
+   {
+    "id": "deadlines",
+    "name": "期限・更新日の計算",
+    "status": "verified",
+    "code": [
+     "src/renewal_deadlines.py"
+    ],
+    "tests": [
+     "tests/test_renewal_deadlines.py"
+    ],
+    "note": "通知の送信は含まない"
+   },
+   {
+    "id": "revenue-scenarios",
+    "name": "収益シナリオ計算",
+    "status": "verified",
+    "code": [
+     "src/revenue_scenarios.py"
+    ],
+    "tests": [
+     "tests/test_revenue_scenarios.py"
+    ],
+    "note": "仮定の計算であり実績ではない"
+   },
+   {
+    "id": "app-inspection",
+    "name": "アプリ品質検査",
+    "status": "verified",
+    "code": [
+     "src/factory/qa.py"
+    ],
+    "tests": [
+     "tests/test_factory_products.py"
+    ],
+    "note": "静的検査とテスト実行。実ブラウザ計測は未対応"
+   },
+   {
+    "id": "user-auth",
+    "name": "利用者向け認証",
+    "status": "none",
+    "code": [],
+    "tests": [],
+    "note": "最初に必要とする事業で設計・検証して登録する"
+   },
+   {
+    "id": "payment",
+    "name": "決済",
+    "status": "none",
+    "code": [],
+    "tests": [],
+    "note": "契約・課金が必要なため社長承認とpolicy変更が前提"
+   },
+   {
+    "id": "notification",
+    "name": "通知",
+    "status": "none",
+    "code": [],
+    "tests": [],
+    "note": "未作成"
+   },
+   {
+    "id": "search",
+    "name": "検索",
+    "status": "none",
+    "code": [],
+    "tests": [],
+    "note": "未作成"
+   },
+   {
+    "id": "map",
+    "name": "地図",
+    "status": "none",
+    "code": [],
+    "tests": [],
+    "note": "未作成。外部地図サービスの規約と費用の確認が必要"
+   }
+  ]
+ },
+ "schema": 1,
+ "generated_at": "2026-12-02T14:53:32Z",
+ "source": "sample",
+ "run_status": "RUNNING",
+ "run_status_ja": "稼働中",
+ "halts": [],
+ "agents": {
+  "ceo": {
+   "holder": "ceo",
+   "staffed": true,
+   "name": "CEO",
+   "group": "management",
+   "state": "online",
+   "task": null,
+   "history": [
+    {
+     "title": "会議: デモ: 来月の広告費と優先順位",
+     "at": "2026-12-01T08:59:32Z",
+     "outcome": "pass"
+    },
+    {
+     "title": "学習期限コーチ（デモ）: 期間・費用・実現可能性の提示",
+     "at": "2026-12-02T10:28:32Z",
+     "outcome": "pass"
+    }
+   ],
+   "profile": {
+    "name": "ミナト",
+    "personality": "落ち着いていて、結論から話す。",
+    "policy": "利益への近さと根拠の強さを比べて提案する。",
+    "look": {
+     "hair": "short",
+     "hair_color": "black",
+     "skin": "light",
+     "shirt": "navy",
+     "accessory": "none"
+    },
+    "customised": false,
+    "trait": "cautious"
+   },
+   "holder_name": null
+  },
+  "coo": {
+   "holder": "coo",
+   "staffed": true,
+   "name": "COO",
+   "group": "management",
+   "state": "online",
+   "task": null,
+   "history": [
+    {
+     "title": "学習期限コーチ（デモ）: 事業案の受付・重複確認",
+     "at": "2026-12-02T10:00:32Z",
+     "outcome": "pass"
+    },
+    {
+     "title": "家計かんたん記録（デモ）: 事業案の受付・重複確認",
+     "at": "2026-12-02T10:58:32Z",
+     "outcome": "pass"
+    }
+   ],
+   "profile": {
+    "name": "ヒナタ",
+    "personality": "明るく、段取りを大切にする。",
+    "policy": "詰まっている仕事を先に流す。",
+    "look": {
+     "hair": "bob",
+     "hair_color": "brown",
+     "skin": "medium",
+     "shirt": "green",
+     "accessory": "headset"
+    },
+    "customised": false,
+    "trait": "sociable"
+   },
+   "holder_name": null
+  },
+  "market_research": {
+   "holder": "market_research",
+   "staffed": true,
+   "name": "市場調査",
+   "group": "specialist",
+   "state": "idle",
+   "task": null,
+   "history": [
+    {
+     "title": "学習期限コーチ（デモ）: 市場調査",
+     "at": "2026-12-02T10:07:32Z",
+     "outcome": "pass"
+    },
+    {
+     "title": "家計かんたん記録（デモ）: 市場調査",
+     "at": "2026-12-02T11:05:32Z",
+     "outcome": "pass"
+    }
+   ],
+   "profile": {
+    "name": "シオリ",
+    "personality": "好奇心が強く、出典にこだわる。",
+    "policy": "小さな個人開発の競合から先に調べる。",
+    "look": {
+     "hair": "long",
+     "hair_color": "black",
+     "skin": "light",
+     "shirt": "purple",
+     "accessory": "glasses"
+    },
+    "customised": false,
+    "trait": "meticulous"
+   },
+   "holder_name": null
+  },
+  "finance": {
+   "holder": "finance",
+   "staffed": true,
+   "name": "財務",
+   "group": "specialist",
+   "state": "idle",
+   "task": null,
+   "history": [
+    {
+     "title": "社長のメッセージへの返信",
+     "at": "2026-12-01T09:05:32Z",
+     "outcome": "pass"
+    },
+    {
+     "title": "学習期限コーチ（デモ）: 参入価値の評価（7軸）",
+     "at": "2026-12-02T10:14:32Z",
+     "outcome": "pass"
+    },
+    {
+     "title": "家計かんたん記録（デモ）: 参入価値の評価（7軸）",
+     "at": "2026-12-02T11:12:32Z",
+     "outcome": "pass"
+    }
+   ],
+   "profile": {
+    "name": "カズ",
+    "personality": "慎重で、数字を丸めない。",
+    "policy": "支出0円の案を最初に示す。",
+    "look": {
+     "hair": "short",
+     "hair_color": "gray",
+     "skin": "medium",
+     "shirt": "white",
+     "accessory": "glasses"
+    },
+    "customised": false,
+    "trait": "meticulous"
+   },
+   "holder_name": null
+  },
+  "dev_design": {
+   "holder": "dev_design",
+   "staffed": true,
+   "name": "開発設計",
+   "group": "specialist",
+   "state": "idle",
+   "task": null,
+   "history": [
+    {
+     "title": "学習期限コーチ（デモ）: 設計",
+     "at": "2026-12-02T10:35:32Z",
+     "outcome": "pass"
+    }
+   ],
+   "profile": {
+    "name": "レン",
+    "personality": "物静かで、全体の形から考える。",
+    "policy": "検証済みの部品の再利用を優先する。",
+    "look": {
+     "hair": "spiky",
+     "hair_color": "blue",
+     "skin": "light",
+     "shirt": "navy",
+     "accessory": "none"
+    },
+    "customised": false,
+    "trait": "cautious"
+   },
+   "holder_name": null
+  },
+  "ui_ux": {
+   "holder": "ui_ux",
+   "staffed": true,
+   "name": "UI/UX",
+   "group": "specialist",
+   "state": "idle",
+   "task": null,
+   "history": [],
+   "profile": {
+    "name": "アオイ",
+    "personality": "親しみやすく、使う人の目線で話す。",
+    "policy": "小さい画面でも迷わないことを優先する。",
+    "look": {
+     "hair": "ponytail",
+     "hair_color": "red",
+     "skin": "light",
+     "shirt": "orange",
+     "accessory": "none"
+    },
+    "customised": false,
+    "trait": "easygoing"
+   },
+   "holder_name": null
+  },
+  "developer": {
+   "holder": "developer",
+   "staffed": true,
+   "name": "開発",
+   "group": "specialist",
+   "state": "working",
+   "task": "学習期限コーチ（デモ）: 自動修正",
+   "history": [
+    {
+     "title": "学習期限コーチ（デモ）: 開発",
+     "at": "2026-12-02T10:42:32Z",
+     "outcome": "pass"
+    }
+   ],
+   "profile": {
+    "name": "ハル",
+    "personality": "前向きで、手を動かして確かめる。",
+    "policy": "小さく作り、テストを先に整える。",
+    "look": {
+     "hair": "short",
+     "hair_color": "brown",
+     "skin": "medium",
+     "shirt": "blue",
+     "accessory": "cap"
+    },
+    "customised": false,
+    "trait": "hasty"
+   },
+   "holder_name": null
+  },
+  "quality": {
+   "holder": "quality",
+   "staffed": true,
+   "name": "品質管理",
+   "group": "specialist",
+   "state": "idle",
+   "task": null,
+   "history": [
+    {
+     "title": "学習期限コーチ（デモ）: 品質検査",
+     "at": "2026-12-02T10:51:32Z",
+     "outcome": "fail"
+    }
+   ],
+   "profile": {
+    "name": "ミコ",
+    "personality": "率直で、あいまいな合格を出さない。",
+    "policy": "再現できる手順を残して差し戻す。",
+    "look": {
+     "hair": "bob",
+     "hair_color": "black",
+     "skin": "medium",
+     "shirt": "yellow",
+     "accessory": "glasses"
+    },
+    "customised": false,
+    "trait": "meticulous"
+   },
+   "holder_name": null
+  },
+  "security": {
+   "holder": "security",
+   "staffed": true,
+   "name": "セキュリティ",
+   "group": "specialist",
+   "state": "idle",
+   "task": null,
+   "history": [],
+   "profile": {
+    "name": "ゴウ",
+    "personality": "用心深く、前提を疑う。",
+    "policy": "秘密情報と権限を最初に確認する。",
+    "look": {
+     "hair": "short",
+     "hair_color": "black",
+     "skin": "dark",
+     "shirt": "red",
+     "accessory": "headset"
+    },
+    "customised": false,
+    "trait": "cautious"
+   },
+   "holder_name": null
+  },
+  "legal": {
+   "holder": "legal",
+   "staffed": true,
+   "name": "法務",
+   "group": "specialist",
+   "state": "idle",
+   "task": null,
+   "history": [
+    {
+     "title": "学習期限コーチ（デモ）: 法務確認（参入承認の前）",
+     "at": "2026-12-02T10:21:32Z",
+     "outcome": "pass"
+    },
+    {
+     "title": "家計かんたん記録（デモ）: 法務確認（参入承認の前）",
+     "at": "2026-12-02T11:19:32Z",
+     "outcome": "pass"
+    }
+   ],
+   "profile": {
+    "name": "リツ",
+    "personality": "丁寧で、分からないことは分からないと言う。",
+    "policy": "公開前に必要な確認を一覧にする。",
+    "look": {
+     "hair": "long",
+     "hair_color": "brown",
+     "skin": "light",
+     "shirt": "navy",
+     "accessory": "glasses"
+    },
+    "customised": false,
+    "trait": "cautious"
+   },
+   "holder_name": null
+  },
+  "marketing": {
+   "holder": "marketing",
+   "staffed": true,
+   "name": "マーケティング",
+   "group": "specialist",
+   "state": "idle",
+   "task": null,
+   "history": [],
+   "profile": {
+    "name": "ナギ",
+    "personality": "社交的で、届け方を考えるのが好き。",
+    "policy": "費用のかからない集客から検討する。",
+    "look": {
+     "hair": "ponytail",
+     "hair_color": "blond",
+     "skin": "medium",
+     "shirt": "orange",
+     "accessory": "none"
+    },
+    "customised": false,
+    "trait": "sociable"
+   },
+   "holder_name": null
+  },
+  "infra": {
+   "holder": "infra",
+   "staffed": true,
+   "name": "インフラ",
+   "group": "specialist",
+   "state": "idle",
+   "task": null,
+   "history": [],
+   "profile": {
+    "name": "テツ",
+    "personality": "実直で、止まらない仕組みを好む。",
+    "policy": "無料枠の中で動く構成を守る。",
+    "look": {
+     "hair": "bald",
+     "hair_color": "black",
+     "skin": "dark",
+     "shirt": "green",
+     "accessory": "headset"
+    },
+    "customised": false,
+    "trait": "easygoing"
+   },
+   "holder_name": null
+  },
+  "hr": {
+   "holder": "hr",
+   "staffed": true,
+   "name": "人事",
+   "group": "specialist",
+   "state": "idle",
+   "task": null,
+   "history": [],
+   "profile": {
+    "name": "ユイ",
+    "personality": "面倒見がよく、記録に基づいて話す。",
+    "policy": "失敗の記録を次の改善につなげる。",
+    "look": {
+     "hair": "long",
+     "hair_color": "red",
+     "skin": "light",
+     "shirt": "green",
+     "accessory": "none"
+    },
+    "customised": false,
+    "trait": "sociable"
+   },
+   "holder_name": null
+  }
+ },
+ "businesses": [
+  {
+   "slug": "study-coach",
+   "title": "学習期限コーチ（デモ）",
+   "stage": "FIX",
+   "status": "active",
+   "line": "new",
+   "recommendation": {
+    "decision": "enter",
+    "decision_ja": "参入",
+    "mean_score": 4.0,
+    "missing": [],
+    "reasons": [
+     "重要軸に根拠があり、7軸平均4.0、低評価なし"
+    ],
+    "unknown_axes": []
+   },
+   "instructions": [],
+   "releases": [],
+   "qa": null,
+   "app_files": [
+    "app/index.html"
+   ],
+   "has_legal": true,
+   "locked": [],
+   "has_proposal": true,
+   "fix_cycles": 1,
+   "improvements": 0,
+   "halts": [],
+   "platform": false,
+   "style": "delegate",
+   "for_sale": false,
+   "decisions": [],
+   "style_own": false,
+   "checkpoints": [],
+   "waits_for_local": false,
+   "gate": null,
+   "path": "businesses/study-coach/"
+  },
+  {
+   "slug": "budget-tracker",
+   "title": "家計かんたん記録（デモ）",
+   "stage": "PROPOSED",
+   "status": "active",
+   "line": "new",
+   "recommendation": null,
+   "instructions": [],
+   "releases": [],
+   "qa": null,
+   "app_files": [],
+   "has_legal": true,
+   "locked": [],
+   "has_proposal": false,
+   "fix_cycles": 0,
+   "improvements": 0,
+   "halts": [],
+   "platform": false,
+   "style": "delegate",
+   "for_sale": false,
+   "decisions": [],
+   "style_own": false,
+   "checkpoints": [],
+   "waits_for_local": false,
+   "gate": null,
+   "path": "businesses/budget-tracker/"
+  },
+  {
+   "slug": "recipe-planner",
+   "title": "献立プランナー（デモ）",
+   "stage": "INTAKE",
+   "status": "active",
+   "line": "new",
+   "recommendation": null,
+   "instructions": [],
+   "releases": [],
+   "qa": null,
+   "app_files": [],
+   "has_legal": false,
+   "locked": [],
+   "has_proposal": false,
+   "fix_cycles": 0,
+   "improvements": 0,
+   "halts": [],
+   "platform": false,
+   "style": "delegate",
+   "for_sale": false,
+   "decisions": [],
+   "style_own": false,
+   "checkpoints": [],
+   "waits_for_local": false,
+   "gate": null,
+   "path": "businesses/recipe-planner/"
+  }
+ ],
+ "stages": [
+  {
+   "id": "INTAKE",
+   "title": "事業案の受付・重複確認",
+   "type": "work"
+  },
+  {
+   "id": "RESEARCH",
+   "title": "市場調査",
+   "type": "work"
+  },
+  {
+   "id": "EVALUATION",
+   "title": "参入価値の評価（7軸）",
+   "type": "work"
+  },
+  {
+   "id": "LEGAL",
+   "title": "法務確認（参入承認の前）",
+   "type": "work"
+  },
+  {
+   "id": "PROPOSED",
+   "title": "期間・費用・実現可能性の提示",
+   "type": "work"
+  },
+  {
+   "id": "AWAITING_APPROVAL",
+   "title": "社長承認（正式参入）",
+   "type": "gate"
+  },
+  {
+   "id": "DESIGN",
+   "title": "設計",
+   "type": "work"
+  },
+  {
+   "id": "DESIGN_REVIEW",
+   "title": "社長の設計確認（戦略主導・現場参加）",
+   "type": "gate"
+  },
+  {
+   "id": "BUILD",
+   "title": "開発",
+   "type": "work"
+  },
+  {
+   "id": "QA",
+   "title": "品質検査",
+   "type": "work"
+  },
+  {
+   "id": "RELEASE_REVIEW",
+   "title": "社長の納品前確認（現場参加）",
+   "type": "gate"
+  },
+  {
+   "id": "FIX",
+   "title": "自動修正",
+   "type": "work"
+  },
+  {
+   "id": "PROTOTYPE_DELIVERED",
+   "title": "試作品の納品メモ",
+   "type": "work"
+  },
+  {
+   "id": "DELIVERED",
+   "title": "社長の確認待ち（改善指示/受入）",
+   "type": "wait"
+  },
+  {
+   "id": "IMPROVE",
+   "title": "改善",
+   "type": "work"
+  },
+  {
+   "id": "AWAITING_PUBLICATION_APPROVAL",
+   "title": "社長承認（公開・運営）",
+   "type": "gate"
+  },
+  {
+   "id": "OPERATING",
+   "title": "公開・運営（外部公開はpolicyの人手変更が前提）",
+   "type": "terminal"
+  }
+ ],
+ "focus": "study-coach",
+ "overrides": [],
+ "tasks": [
+  {
+   "id": "t-90830092",
+   "title": "会議: デモ: 来月の広告費と優先順位",
+   "status": "done",
+   "agent": "ceo",
+   "business": null,
+   "stage": null,
+   "attempts": 1,
+   "kind": "meeting"
+  },
+  {
+   "id": "t-cb50f389",
+   "title": "社長のメッセージへの返信",
+   "status": "done",
+   "agent": "finance",
+   "business": null,
+   "stage": null,
+   "attempts": 1,
+   "kind": "chat"
+  },
+  {
+   "id": "t-216c0411",
+   "title": "学習期限コーチ（デモ）: 事業案の受付・重複確認",
+   "status": "done",
+   "agent": "coo",
+   "business": "study-coach",
+   "stage": "INTAKE",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-1560dfbe",
+   "title": "学習期限コーチ（デモ）: 市場調査",
+   "status": "done",
+   "agent": "market_research",
+   "business": "study-coach",
+   "stage": "RESEARCH",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-e273540f",
+   "title": "学習期限コーチ（デモ）: 参入価値の評価（7軸）",
+   "status": "done",
+   "agent": "finance",
+   "business": "study-coach",
+   "stage": "EVALUATION",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-f18ca233",
+   "title": "学習期限コーチ（デモ）: 法務確認（参入承認の前）",
+   "status": "done",
+   "agent": "legal",
+   "business": "study-coach",
+   "stage": "LEGAL",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-053326e1",
+   "title": "学習期限コーチ（デモ）: 期間・費用・実現可能性の提示",
+   "status": "done",
+   "agent": "ceo",
+   "business": "study-coach",
+   "stage": "PROPOSED",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-2df86587",
+   "title": "学習期限コーチ（デモ）: 設計",
+   "status": "done",
+   "agent": "dev_design",
+   "business": "study-coach",
+   "stage": "DESIGN",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-5d025990",
+   "title": "学習期限コーチ（デモ）: 開発",
+   "status": "done",
+   "agent": "developer",
+   "business": "study-coach",
+   "stage": "BUILD",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-a0d276d4",
+   "title": "学習期限コーチ（デモ）: 品質検査",
+   "status": "done",
+   "agent": "quality",
+   "business": "study-coach",
+   "stage": "QA",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-dab0cf4c",
+   "title": "家計かんたん記録（デモ）: 事業案の受付・重複確認",
+   "status": "done",
+   "agent": "coo",
+   "business": "budget-tracker",
+   "stage": "INTAKE",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-42e7b13c",
+   "title": "家計かんたん記録（デモ）: 市場調査",
+   "status": "done",
+   "agent": "market_research",
+   "business": "budget-tracker",
+   "stage": "RESEARCH",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-4702af96",
+   "title": "家計かんたん記録（デモ）: 参入価値の評価（7軸）",
+   "status": "done",
+   "agent": "finance",
+   "business": "budget-tracker",
+   "stage": "EVALUATION",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-1c5f3ee7",
+   "title": "家計かんたん記録（デモ）: 法務確認（参入承認の前）",
+   "status": "done",
+   "agent": "legal",
+   "business": "budget-tracker",
+   "stage": "LEGAL",
+   "attempts": 1,
+   "kind": "stage"
+  },
+  {
+   "id": "t-6e46a9ad",
+   "title": "学習期限コーチ（デモ）: 自動修正",
+   "status": "claimed",
+   "agent": "developer",
+   "business": "study-coach",
+   "stage": "FIX",
+   "attempts": 1,
+   "kind": "stage"
+  }
+ ],
+ "quota": {
+  "decision": {
+   "mode": "FOCUS",
+   "remaining_pct": 38.0,
+   "limiting": "seven_day",
+   "unknown": false,
+   "resume_at": null,
+   "reason": "seven_day remaining 38.0% -> FOCUS"
+  },
+  "snapshot": {
+   "context": {
+    "used_pct": null,
+    "used_tokens": 62000,
+    "window_size": null
+   },
+   "five_hour": {
+    "remaining_pct": 62.0,
+    "resets_at": "2026-12-02T17:03:32Z",
+    "used_pct": 38.0
+   },
+   "model": "claude-sonnet-5-5",
+   "observed_at": "2026-12-02T14:53:32Z",
+   "seven_day": {
+    "remaining_pct": 38.0,
+    "resets_at": "2026-12-05T14:53:32Z",
+    "used_pct": 62.0
+   },
+   "source": "statusline"
+  },
+  "context": {
+   "known": true,
+   "used_tokens": 62000,
+   "until_compact": 38000,
+   "action": "OK"
+  }
+ },
+ "limits": {
+  "max_claims_per_day": 30,
+  "max_attempts": 5,
+  "lease_minutes": 90,
+  "same_error_threshold": 3,
+  "retry_backoff_seconds": 60
+ },
+ "claims_today": 13,
+ "usage": {
+  "today": {},
+  "days_kept": 0
+ },
+ "policy": {
+  "sha": "f541486ecee1",
+  "ops": [
+   "analyze_public_research",
+   "design_system",
+   "evaluate_business_hypotheses",
+   "fix_defects",
+   "generate_internal_reports",
+   "run_tests",
+   "write_code"
+  ]
+ },
+ "approvals": [
+  {
+   "at": "2026-12-02T10:28:32Z",
+   "business": "study-coach",
+   "decision": "approve",
+   "gate": "entry"
+  }
+ ],
+ "pending_approvals": [],
+ "weekly": {},
+ "president_key_registered": true
+}

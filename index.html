@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#14452f">
+<title>Mr. Works</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo" aria-hidden="true">MW</span><div><h1>Mr. Works</h1><p>ミスターワークス</p></div></div>
+  <div class="status-wrap">
+    <span id="runPill" class="pill s-idle">接続待ち</span>
+    <span class="actions"><button type="button" id="approvalsBtn" class="btn small" hidden></button><button type="button" id="stopBtn" class="btn small danger" hidden>全体を停止</button></span>
+  </div>
+</header>
+<div id="sampleBanner" class="sample-banner" hidden><span>サンプルデータを表示中です。これは実際の稼働状況ではありません。</span> <button type="button" class="btn small" id="leaveSample">実データに戻る</button></div>
+<div id="dataBadge" class="stale-bar" role="status" hidden></div>
+<div id="sentbar" class="sent-bar" role="status" hidden></div>
+<nav id="submenu" class="tabs subtabs" aria-label="画面の切り替え"></nav>
+<main>
+  <section id="login" class="card" hidden>
+    <h2>アクセストークン</h2>
+    <p class="muted">管制室は、いまはPCで起動した時だけ操作できます。PCの黒い画面に表示された「アクセストークン」を入力してください（このブラウザのタブにだけ保存されます）。スマホだけの時は、下の「サンプルを見る」で画面の見かたを試せます。会社の経営報告は、GitHubの経営報告のページで読めます。</p>
+    <form id="loginForm" class="row"><input id="tokenInput" type="password" autocomplete="off" placeholder="token" required><button class="btn primary">接続</button></form>
+    <p><button type="button" id="loginSample" class="btn">サンプルを見る（架空のデータ）</button></p>
+  </section>
+  <section id="empty" class="card" hidden>
+    <h2>実データがありません（UNKNOWN）</h2>
+    <p class="muted">エンジンがまだ実行されていないため、<code>state/status.json</code> がありません。架空の数値は表示しません。</p>
+    <button id="emptyRetry" class="btn primary" hidden>もう一度読み込む</button>
+    <button id="showSample" class="btn">サンプルを見る</button>
+  </section>
+  <section id="view-office" class="view"></section>
+  <section id="view-status" class="view" hidden></section>
+  <section id="view-dash" class="view" hidden></section>
+  <section id="view-org" class="view" hidden></section>
+  <section id="view-belt" class="view" hidden></section>
+  <section id="view-update" class="view" hidden></section>
+  <section id="view-apps" class="view" hidden></section>
+  <section id="view-finance" class="view" hidden></section>
+  <section id="view-strategy" class="view" hidden></section>
+  <section id="view-details" class="view" hidden></section>
+  <section id="view-meeting" class="view" hidden></section>
+  <section id="view-ops" class="view" hidden></section>
+  <section id="view-devices" class="view" hidden></section>
+  <section id="view-alloc" class="view" hidden></section>
+  <section id="view-market" class="view" hidden></section>
+  <section id="view-estate" class="view" hidden></section>
+  <section id="view-hiring" class="view" hidden></section>
+  <section id="view-history" class="view" hidden></section>
+</main>
+<nav id="menu" class="menubar" aria-label="基本メニュー">
+  <button type="button" data-group="office" aria-current="page">オフィス</button>
+  <button type="button" data-group="business">事業</button>
+  <button type="button" data-group="manage">経営</button>
+  <button type="button" data-group="market">市場</button>
+  <button type="button" data-group="story">社史</button>
+</nav>
+<div id="sheet" class="sheet" role="dialog" aria-modal="false" aria-labelledby="sheetTitle" tabindex="-1" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="./config.js"></script>
+<script src="./phone.js"></script>
+<script src="./office.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

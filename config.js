@@ -1,0 +1,1 @@
+window.MRW_CONFIG = {"mode": "phone", "repo": "tknsk/ai-holdings", "inbox": "tknsk/mr-works-inbox", "inbox_branch": "main", "rules_branch": "factory-v2", "state_branch": "claude/factory-state", "rp_id": "mrworks-tknsk.github.io", "wake": true, "api": "https://api.github.com"};
