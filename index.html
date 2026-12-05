@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#14452f">
+<meta name="theme-color" content="#7a4a2b">
 <title>Mr. Works</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -18,6 +18,7 @@
     <span class="actions"><button type="button" id="approvalsBtn" class="btn small" hidden></button><button type="button" id="stopBtn" class="btn small danger" hidden>全体を停止</button></span>
   </div>
 </header>
+<div id="hud" class="hud" hidden></div>
 <div id="sampleBanner" class="sample-banner" hidden><span>サンプルデータを表示中です。これは実際の稼働状況ではありません。</span> <button type="button" class="btn small" id="leaveSample">実データに戻る</button></div>
 <div id="dataBadge" class="stale-bar" role="status" hidden></div>
 <div id="sentbar" class="sent-bar" role="status" hidden></div>
@@ -36,6 +37,7 @@
     <button id="showSample" class="btn">サンプルを見る</button>
   </section>
   <section id="view-office" class="view"></section>
+  <section id="view-grow" class="view" hidden></section>
   <section id="view-status" class="view" hidden></section>
   <section id="view-dash" class="view" hidden></section>
   <section id="view-org" class="view" hidden></section>
@@ -55,17 +57,23 @@
   <section id="view-history" class="view" hidden></section>
 </main>
 <nav id="menu" class="menubar" aria-label="基本メニュー">
-  <button type="button" data-group="office" aria-current="page">オフィス</button>
-  <button type="button" data-group="business">事業</button>
-  <button type="button" data-group="manage">経営</button>
-  <button type="button" data-group="market">市場</button>
-  <button type="button" data-group="story">社史</button>
+  <button type="button" data-group="office" aria-current="page"><span data-icon="office" aria-hidden="true"></span><span class="lbl">オフィス</span></button>
+  <button type="button" data-group="business"><span data-icon="business" aria-hidden="true"></span><span class="lbl">事業</span></button>
+  <button type="button" data-group="manage"><span data-icon="manage" aria-hidden="true"></span><span class="lbl">経営</span></button>
+  <button type="button" data-group="market"><span data-icon="market" aria-hidden="true"></span><span class="lbl">市場</span></button>
+  <button type="button" data-group="story"><span data-icon="story" aria-hidden="true"></span><span class="lbl">社史</span></button>
 </nav>
 <div id="sheet" class="sheet" role="dialog" aria-modal="false" aria-labelledby="sheetTitle" tabindex="-1" hidden></div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="./config.js"></script>
 <script src="./phone.js"></script>
+<script src="./pixel.js"></script>
 <script src="./office.js"></script>
+<script src="./talk.js"></script>
+<script src="./grow.js"></script>
+<script src="./fx.js"></script>
+<script src="./live.js"></script>
 <script src="./app.js"></script>
+<div id="fx" class="fx" role="dialog" aria-modal="true" aria-live="assertive" hidden></div>
 </body>
 </html>

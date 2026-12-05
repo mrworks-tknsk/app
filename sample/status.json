@@ -1,7 +1,7 @@
 {
  "level": {
   "level": 3,
-  "points": 85,
+  "points": 104,
   "elements": [
    {
     "id": "business",
@@ -20,9 +20,9 @@
    {
     "id": "organisation",
     "label": "組織能力",
-    "points": 0,
+    "points": 19,
     "measured": true,
-    "detail": "社員の経験値の合計 0（5で割る）、会社の共有（Skills・知識）0点、部署の編成 なし"
+    "detail": "社員の経験値の合計 98（5で割る）、会社の共有（Skills・知識）0点、部署の編成 なし"
    },
    {
     "id": "customer",
@@ -35,7 +35,7 @@
   "next": {
    "level": 4,
    "need": 150,
-   "remaining": 65
+   "remaining": 46
   },
   "unlocks": {
    "slots": 4,
@@ -106,6 +106,641 @@
   "moves": []
  },
  "office_name": null,
+ "worklog": {
+  "since": "2026-11-30T05:40:40+00:00",
+  "daily_cap": 30,
+  "levels": [
+   3,
+   10,
+   30
+  ],
+  "people": {
+   "ceo": {
+    "count": 1,
+    "xp": 4,
+    "skills": [
+     {
+      "area": "decision",
+      "skill": "経営判断の記録",
+      "count": 1,
+      "level": 0,
+      "next": 3
+     }
+    ],
+    "routes": {
+     "自律開発（エンジン）": 1
+    },
+    "records": [
+     {
+      "area": "decision",
+      "at": "2026-12-04T01:15:40Z",
+      "key": "engine:2026-12-04T01:15:40Z:ceo:PROPOSED:study-coach",
+      "person": "ceo",
+      "ref": "",
+      "role": "ceo",
+      "route": "自律開発（エンジン）",
+      "skill": "経営判断の記録",
+      "title": "学習期限コーチ（デモ）: 「社長への提示」を合格して完了",
+      "xp": 4
+     }
+    ]
+   },
+   "coo": {
+    "count": 0,
+    "xp": 0,
+    "skills": [],
+    "routes": {},
+    "records": []
+   },
+   "market_research": {
+    "count": 3,
+    "xp": 18,
+    "skills": [
+     {
+      "area": "research",
+      "skill": "市場と技術の調査",
+      "count": 3,
+      "level": 1,
+      "next": 10
+     }
+    ],
+    "routes": {
+     "Claude Code": 1,
+     "自律開発（エンジン）": 2
+    },
+    "records": [
+     {
+      "area": "research",
+      "at": "2026-12-03T09:40:40Z",
+      "key": "commit:0200dddddddddddddddd:research",
+      "person": "market_research",
+      "ref": "0200dddddd",
+      "role": "market_research",
+      "route": "Claude Code",
+      "skill": "市場と技術の調査",
+      "title": "市場の調査をまとめた（デモ） 1",
+      "xp": 6
+     },
+     {
+      "area": "research",
+      "at": "2026-12-04T00:54:40Z",
+      "key": "engine:2026-12-04T00:54:40Z:market_research:RESEARCH:study-coach",
+      "person": "market_research",
+      "ref": "",
+      "role": "market_research",
+      "route": "自律開発（エンジン）",
+      "skill": "市場と技術の調査",
+      "title": "学習期限コーチ（デモ）: 「調査」を合格して完了",
+      "xp": 6
+     },
+     {
+      "area": "research",
+      "at": "2026-12-04T01:52:40Z",
+      "key": "engine:2026-12-04T01:52:40Z:market_research:RESEARCH:budget-tracker",
+      "person": "market_research",
+      "ref": "",
+      "role": "market_research",
+      "route": "自律開発（エンジン）",
+      "skill": "市場と技術の調査",
+      "title": "家計かんたん記録（デモ）: 「調査」を合格して完了",
+      "xp": 6
+     }
+    ]
+   },
+   "finance": {
+    "count": 2,
+    "xp": 10,
+    "skills": [
+     {
+      "area": "finance",
+      "skill": "収支と収益性の分析",
+      "count": 2,
+      "level": 0,
+      "next": 3
+     }
+    ],
+    "routes": {
+     "自律開発（エンジン）": 2
+    },
+    "records": [
+     {
+      "area": "finance",
+      "at": "2026-12-04T01:01:40Z",
+      "key": "engine:2026-12-04T01:01:40Z:finance:EVALUATION:study-coach",
+      "person": "finance",
+      "ref": "",
+      "role": "finance",
+      "route": "自律開発（エンジン）",
+      "skill": "収支と収益性の分析",
+      "title": "学習期限コーチ（デモ）: 「事業評価」を合格して完了",
+      "xp": 5
+     },
+     {
+      "area": "finance",
+      "at": "2026-12-04T01:59:40Z",
+      "key": "engine:2026-12-04T01:59:40Z:finance:EVALUATION:budget-tracker",
+      "person": "finance",
+      "ref": "",
+      "role": "finance",
+      "route": "自律開発（エンジン）",
+      "skill": "収支と収益性の分析",
+      "title": "家計かんたん記録（デモ）: 「事業評価」を合格して完了",
+      "xp": 5
+     }
+    ]
+   },
+   "dev_design": {
+    "count": 1,
+    "xp": 6,
+    "skills": [
+     {
+      "area": "design",
+      "skill": "設計書の作成",
+      "count": 1,
+      "level": 0,
+      "next": 3
+     }
+    ],
+    "routes": {
+     "自律開発（エンジン）": 1
+    },
+    "records": [
+     {
+      "area": "design",
+      "at": "2026-12-04T01:22:40Z",
+      "key": "engine:2026-12-04T01:22:40Z:dev_design:DESIGN:study-coach",
+      "person": "dev_design",
+      "ref": "",
+      "role": "dev_design",
+      "route": "自律開発（エンジン）",
+      "skill": "設計書の作成",
+      "title": "学習期限コーチ（デモ）: 「設計」を合格して完了",
+      "xp": 6
+     }
+    ]
+   },
+   "ui_ux": {
+    "count": 3,
+    "xp": 18,
+    "skills": [
+     {
+      "area": "screen",
+      "skill": "ゲーム画面の設計と実装",
+      "count": 3,
+      "level": 1,
+      "next": 10
+     }
+    ],
+    "routes": {
+     "Claude Code": 3
+    },
+    "records": [
+     {
+      "area": "screen",
+      "at": "2026-12-02T03:40:40Z",
+      "key": "commit:0000dddddddddddddddd:screen",
+      "person": "ui_ux",
+      "ref": "0000dddddd",
+      "role": "ui_ux",
+      "route": "Claude Code",
+      "skill": "ゲーム画面の設計と実装",
+      "title": "画面の部品を作った（デモ） 1",
+      "xp": 6
+     },
+     {
+      "area": "screen",
+      "at": "2026-12-02T07:40:40Z",
+      "key": "commit:0001dddddddddddddddd:screen",
+      "person": "ui_ux",
+      "ref": "0001dddddd",
+      "role": "ui_ux",
+      "route": "Claude Code",
+      "skill": "ゲーム画面の設計と実装",
+      "title": "画面の部品を作った（デモ） 2",
+      "xp": 6
+     },
+     {
+      "area": "screen",
+      "at": "2026-12-02T11:40:40Z",
+      "key": "commit:0002dddddddddddddddd:screen",
+      "person": "ui_ux",
+      "ref": "0002dddddd",
+      "role": "ui_ux",
+      "route": "Claude Code",
+      "skill": "ゲーム画面の設計と実装",
+      "title": "画面の部品を作った（デモ） 3",
+      "xp": 6
+     }
+    ]
+   },
+   "developer": {
+    "count": 2,
+    "xp": 14,
+    "skills": [
+     {
+      "area": "engine",
+      "skill": "会社の仕組みの開発",
+      "count": 2,
+      "level": 0,
+      "next": 3
+     }
+    ],
+    "routes": {
+     "手動・その他": 1,
+     "自律開発（エンジン）": 1
+    },
+    "records": [
+     {
+      "area": "engine",
+      "at": "2026-12-03T20:40:40Z",
+      "key": "commit:0300dddddddddddddddd:engine",
+      "person": "developer",
+      "ref": "0300dddddd",
+      "role": "developer",
+      "route": "手動・その他",
+      "skill": "会社の仕組みの開発",
+      "title": "運用の手順を整えた（デモ） 1",
+      "xp": 6
+     },
+     {
+      "area": "engine",
+      "at": "2026-12-04T01:29:40Z",
+      "key": "engine:2026-12-04T01:29:40Z:developer:BUILD:study-coach",
+      "person": "developer",
+      "ref": "",
+      "role": "developer",
+      "route": "自律開発（エンジン）",
+      "skill": "会社の仕組みの開発",
+      "title": "学習期限コーチ（デモ）: 「開発」を合格して完了",
+      "xp": 8
+     }
+    ]
+   },
+   "quality": {
+    "count": 3,
+    "xp": 18,
+    "skills": [
+     {
+      "area": "tests",
+      "skill": "テストの設計",
+      "count": 3,
+      "level": 1,
+      "next": 10
+     }
+    ],
+    "routes": {
+     "ChatGPT/Codex": 3
+    },
+    "records": [
+     {
+      "area": "tests",
+      "at": "2026-12-02T12:40:40Z",
+      "key": "commit:0100dddddddddddddddd:tests",
+      "person": "quality",
+      "ref": "0100dddddd",
+      "role": "quality",
+      "route": "ChatGPT/Codex",
+      "skill": "テストの設計",
+      "title": "検査項目を追加した（デモ） 1",
+      "xp": 6
+     },
+     {
+      "area": "tests",
+      "at": "2026-12-02T16:40:40Z",
+      "key": "commit:0101dddddddddddddddd:tests",
+      "person": "quality",
+      "ref": "0101dddddd",
+      "role": "quality",
+      "route": "ChatGPT/Codex",
+      "skill": "テストの設計",
+      "title": "検査項目を追加した（デモ） 2",
+      "xp": 6
+     },
+     {
+      "area": "tests",
+      "at": "2026-12-02T20:40:40Z",
+      "key": "commit:0102dddddddddddddddd:tests",
+      "person": "quality",
+      "ref": "0102dddddd",
+      "role": "quality",
+      "route": "ChatGPT/Codex",
+      "skill": "テストの設計",
+      "title": "検査項目を追加した（デモ） 3",
+      "xp": 6
+     }
+    ]
+   },
+   "security": {
+    "count": 0,
+    "xp": 0,
+    "skills": [],
+    "routes": {},
+    "records": []
+   },
+   "legal": {
+    "count": 2,
+    "xp": 10,
+    "skills": [
+     {
+      "area": "legal",
+      "skill": "規約と法務の確認",
+      "count": 2,
+      "level": 0,
+      "next": 3
+     }
+    ],
+    "routes": {
+     "自律開発（エンジン）": 2
+    },
+    "records": [
+     {
+      "area": "legal",
+      "at": "2026-12-04T01:08:40Z",
+      "key": "engine:2026-12-04T01:08:40Z:legal:LEGAL:study-coach",
+      "person": "legal",
+      "ref": "",
+      "role": "legal",
+      "route": "自律開発（エンジン）",
+      "skill": "規約と法務の確認",
+      "title": "学習期限コーチ（デモ）: 「法務確認」を合格して完了",
+      "xp": 5
+     },
+     {
+      "area": "legal",
+      "at": "2026-12-04T02:06:40Z",
+      "key": "engine:2026-12-04T02:06:40Z:legal:LEGAL:budget-tracker",
+      "person": "legal",
+      "ref": "",
+      "role": "legal",
+      "route": "自律開発（エンジン）",
+      "skill": "規約と法務の確認",
+      "title": "家計かんたん記録（デモ）: 「法務確認」を合格して完了",
+      "xp": 5
+     }
+    ]
+   },
+   "marketing": {
+    "count": 0,
+    "xp": 0,
+    "skills": [],
+    "routes": {},
+    "records": []
+   },
+   "infra": {
+    "count": 0,
+    "xp": 0,
+    "skills": [],
+    "routes": {},
+    "records": []
+   },
+   "hr": {
+    "count": 0,
+    "xp": 0,
+    "skills": [],
+    "routes": {},
+    "records": []
+   }
+  },
+  "recent": [
+   {
+    "area": "screen",
+    "at": "2026-12-02T03:40:40Z",
+    "key": "commit:0000dddddddddddddddd:screen",
+    "person": "ui_ux",
+    "ref": "0000dddddd",
+    "role": "ui_ux",
+    "route": "Claude Code",
+    "skill": "ゲーム画面の設計と実装",
+    "title": "画面の部品を作った（デモ） 1",
+    "xp": 6
+   },
+   {
+    "area": "screen",
+    "at": "2026-12-02T07:40:40Z",
+    "key": "commit:0001dddddddddddddddd:screen",
+    "person": "ui_ux",
+    "ref": "0001dddddd",
+    "role": "ui_ux",
+    "route": "Claude Code",
+    "skill": "ゲーム画面の設計と実装",
+    "title": "画面の部品を作った（デモ） 2",
+    "xp": 6
+   },
+   {
+    "area": "screen",
+    "at": "2026-12-02T11:40:40Z",
+    "key": "commit:0002dddddddddddddddd:screen",
+    "person": "ui_ux",
+    "ref": "0002dddddd",
+    "role": "ui_ux",
+    "route": "Claude Code",
+    "skill": "ゲーム画面の設計と実装",
+    "title": "画面の部品を作った（デモ） 3",
+    "xp": 6
+   },
+   {
+    "area": "tests",
+    "at": "2026-12-02T12:40:40Z",
+    "key": "commit:0100dddddddddddddddd:tests",
+    "person": "quality",
+    "ref": "0100dddddd",
+    "role": "quality",
+    "route": "ChatGPT/Codex",
+    "skill": "テストの設計",
+    "title": "検査項目を追加した（デモ） 1",
+    "xp": 6
+   },
+   {
+    "area": "tests",
+    "at": "2026-12-02T16:40:40Z",
+    "key": "commit:0101dddddddddddddddd:tests",
+    "person": "quality",
+    "ref": "0101dddddd",
+    "role": "quality",
+    "route": "ChatGPT/Codex",
+    "skill": "テストの設計",
+    "title": "検査項目を追加した（デモ） 2",
+    "xp": 6
+   },
+   {
+    "area": "tests",
+    "at": "2026-12-02T20:40:40Z",
+    "key": "commit:0102dddddddddddddddd:tests",
+    "person": "quality",
+    "ref": "0102dddddd",
+    "role": "quality",
+    "route": "ChatGPT/Codex",
+    "skill": "テストの設計",
+    "title": "検査項目を追加した（デモ） 3",
+    "xp": 6
+   },
+   {
+    "area": "research",
+    "at": "2026-12-03T09:40:40Z",
+    "key": "commit:0200dddddddddddddddd:research",
+    "person": "market_research",
+    "ref": "0200dddddd",
+    "role": "market_research",
+    "route": "Claude Code",
+    "skill": "市場と技術の調査",
+    "title": "市場の調査をまとめた（デモ） 1",
+    "xp": 6
+   },
+   {
+    "area": "engine",
+    "at": "2026-12-03T20:40:40Z",
+    "key": "commit:0300dddddddddddddddd:engine",
+    "person": "developer",
+    "ref": "0300dddddd",
+    "role": "developer",
+    "route": "手動・その他",
+    "skill": "会社の仕組みの開発",
+    "title": "運用の手順を整えた（デモ） 1",
+    "xp": 6
+   },
+   {
+    "area": "research",
+    "at": "2026-12-04T00:54:40Z",
+    "key": "engine:2026-12-04T00:54:40Z:market_research:RESEARCH:study-coach",
+    "person": "market_research",
+    "ref": "",
+    "role": "market_research",
+    "route": "自律開発（エンジン）",
+    "skill": "市場と技術の調査",
+    "title": "学習期限コーチ（デモ）: 「調査」を合格して完了",
+    "xp": 6
+   },
+   {
+    "area": "finance",
+    "at": "2026-12-04T01:01:40Z",
+    "key": "engine:2026-12-04T01:01:40Z:finance:EVALUATION:study-coach",
+    "person": "finance",
+    "ref": "",
+    "role": "finance",
+    "route": "自律開発（エンジン）",
+    "skill": "収支と収益性の分析",
+    "title": "学習期限コーチ（デモ）: 「事業評価」を合格して完了",
+    "xp": 5
+   },
+   {
+    "area": "legal",
+    "at": "2026-12-04T01:08:40Z",
+    "key": "engine:2026-12-04T01:08:40Z:legal:LEGAL:study-coach",
+    "person": "legal",
+    "ref": "",
+    "role": "legal",
+    "route": "自律開発（エンジン）",
+    "skill": "規約と法務の確認",
+    "title": "学習期限コーチ（デモ）: 「法務確認」を合格して完了",
+    "xp": 5
+   },
+   {
+    "area": "decision",
+    "at": "2026-12-04T01:15:40Z",
+    "key": "engine:2026-12-04T01:15:40Z:ceo:PROPOSED:study-coach",
+    "person": "ceo",
+    "ref": "",
+    "role": "ceo",
+    "route": "自律開発（エンジン）",
+    "skill": "経営判断の記録",
+    "title": "学習期限コーチ（デモ）: 「社長への提示」を合格して完了",
+    "xp": 4
+   },
+   {
+    "area": "design",
+    "at": "2026-12-04T01:22:40Z",
+    "key": "engine:2026-12-04T01:22:40Z:dev_design:DESIGN:study-coach",
+    "person": "dev_design",
+    "ref": "",
+    "role": "dev_design",
+    "route": "自律開発（エンジン）",
+    "skill": "設計書の作成",
+    "title": "学習期限コーチ（デモ）: 「設計」を合格して完了",
+    "xp": 6
+   },
+   {
+    "area": "engine",
+    "at": "2026-12-04T01:29:40Z",
+    "key": "engine:2026-12-04T01:29:40Z:developer:BUILD:study-coach",
+    "person": "developer",
+    "ref": "",
+    "role": "developer",
+    "route": "自律開発（エンジン）",
+    "skill": "会社の仕組みの開発",
+    "title": "学習期限コーチ（デモ）: 「開発」を合格して完了",
+    "xp": 8
+   },
+   {
+    "area": "research",
+    "at": "2026-12-04T01:52:40Z",
+    "key": "engine:2026-12-04T01:52:40Z:market_research:RESEARCH:budget-tracker",
+    "person": "market_research",
+    "ref": "",
+    "role": "market_research",
+    "route": "自律開発（エンジン）",
+    "skill": "市場と技術の調査",
+    "title": "家計かんたん記録（デモ）: 「調査」を合格して完了",
+    "xp": 6
+   },
+   {
+    "area": "finance",
+    "at": "2026-12-04T01:59:40Z",
+    "key": "engine:2026-12-04T01:59:40Z:finance:EVALUATION:budget-tracker",
+    "person": "finance",
+    "ref": "",
+    "role": "finance",
+    "route": "自律開発（エンジン）",
+    "skill": "収支と収益性の分析",
+    "title": "家計かんたん記録（デモ）: 「事業評価」を合格して完了",
+    "xp": 5
+   },
+   {
+    "area": "legal",
+    "at": "2026-12-04T02:06:40Z",
+    "key": "engine:2026-12-04T02:06:40Z:legal:LEGAL:budget-tracker",
+    "person": "legal",
+    "ref": "",
+    "role": "legal",
+    "route": "自律開発（エンジン）",
+    "skill": "規約と法務の確認",
+    "title": "家計かんたん記録（デモ）: 「法務確認」を合格して完了",
+    "xp": 5
+   }
+  ],
+  "knowledge": [
+   {
+    "role": "market_research",
+    "title": "需要の調べ方メモ（デモ）",
+    "path": "research/demo-0.md",
+    "at": "2026-12-04T05:40:40Z",
+    "ref": ""
+   }
+  ],
+  "synced_at": "2026-12-04T05:40:40Z",
+  "acquired": [
+   {
+    "area": "screen",
+    "at": "2026-12-02T11:40:40Z",
+    "level": 1,
+    "person": "ui_ux",
+    "skill": "ゲーム画面の設計と実装"
+   },
+   {
+    "area": "tests",
+    "at": "2026-12-02T20:40:40Z",
+    "level": 1,
+    "person": "quality",
+    "skill": "テストの設計"
+   },
+   {
+    "area": "research",
+    "at": "2026-12-04T01:52:40Z",
+    "level": 1,
+    "person": "market_research",
+    "skill": "市場と技術の調査"
+   }
+  ]
+ },
  "qa_independence": {
   "mode": "person",
   "allowed": true,
@@ -352,17 +987,16 @@
  "chat": {
   "messages": [
    {
-    "at": "2026-12-01T08:53:32Z",
-    "evidence": [
-     "帳簿の記録では直近の利益が少なく、予算の余力がありません（デモ）"
-    ],
-    "id": "m-71048a1192",
+    "at": "2026-12-02T23:40:40Z",
+    "evidence": [],
+    "evidence_checked": [],
+    "id": "m-3e0d40cbb3",
     "intent": "instruct",
     "keep": true,
     "participants": [
      "finance"
     ],
-    "replied_at": "2026-12-01T09:05:32Z",
+    "replied_at": "2026-12-02T23:46:40Z",
     "reply": "[反論]\n根拠: 帳簿の記録では直近の利益が少なく、予算の余力がありません（デモ）\n広告費の増額は、まず小さく試してからにしたいです。",
     "stance": "disagree",
     "text": "来月は広告費を2倍にして一気に伸ばしましょう",
@@ -370,7 +1004,7 @@
     "progress": {
      "state": "answered",
      "label": "返信済み",
-     "at": "2026-12-01T09:05:32Z"
+     "at": "2026-12-02T23:46:40Z"
     }
    }
   ],
@@ -387,13 +1021,14 @@
   "meetings": [
    {
     "agenda": "デモ: 来月の広告費と優先順位",
-    "at": "2026-12-01T08:53:32Z",
+    "at": "2026-12-02T23:40:40Z",
     "conclusion": "少額の試行を提案する（デモ。承認ではありません）",
+    "dropped": 0,
     "for_president": [
      "広告費の上限を決めてください（デモ）"
     ],
-    "held_at": "2026-12-01T08:59:32Z",
-    "id": "mt-629f263d9a",
+    "held_at": "2026-12-02T23:52:40Z",
+    "id": "mt-0815282e79",
     "minutes": [
      {
       "kind": "proposal",
@@ -429,7 +1064,7 @@
     "progress": {
      "state": "answered",
      "label": "開催済み",
-     "at": "2026-12-01T08:59:32Z"
+     "at": "2026-12-02T23:52:40Z"
     }
    }
   ],
@@ -493,7 +1128,7 @@
   "developer": {
    "mode": "working",
    "detail": "学習期限コーチ（デモ）: 自動修正",
-   "since": "2026-12-02T14:53:32Z",
+   "since": "2026-12-04T05:40:40Z",
    "open": 1,
    "with": null,
    "idle_hours": 4.2
@@ -563,31 +1198,31 @@
  },
  "feed": [
   {
-   "at": "2026-12-01T08:59:32Z",
-   "kind": "report",
-   "important": false,
-   "text": "会議「デモ: 来月の広告費と優先順位」が終わりました（ミナト, カズ, ナギ）。結論: 少額の試行を提案する（デモ。承認ではありません）",
-   "who": null,
-   "ref": "meeting:mt-629f263d9a"
-  },
-  {
-   "at": "2026-12-01T08:59:32Z",
-   "kind": "consult",
-   "important": true,
-   "text": "会議で社長に確認したい点: 広告費の上限を決めてください（デモ）",
-   "who": null,
-   "ref": "meeting:mt-629f263d9a:0"
-  },
-  {
-   "at": "2026-12-01T09:05:32Z",
+   "at": "2026-12-02T23:46:40Z",
    "kind": "report",
    "important": false,
    "text": "カズから返事が届きました（反論あり）",
    "who": "finance",
-   "ref": "msg:m-71048a1192"
+   "ref": "msg:m-3e0d40cbb3"
   },
   {
-   "at": "2026-12-02T10:00:32Z",
+   "at": "2026-12-02T23:52:40Z",
+   "kind": "report",
+   "important": false,
+   "text": "会議「デモ: 来月の広告費と優先順位」が終わりました（ミナト, カズ, ナギ）。結論: 少額の試行を提案する（デモ。承認ではありません）",
+   "who": null,
+   "ref": "meeting:mt-0815282e79"
+  },
+  {
+   "at": "2026-12-02T23:52:40Z",
+   "kind": "consult",
+   "important": true,
+   "text": "会議で社長に確認したい点: 広告費の上限を決めてください（デモ）",
+   "who": null,
+   "ref": "meeting:mt-0815282e79:0"
+  },
+  {
+   "at": "2026-12-04T00:47:40Z",
    "kind": "report",
    "important": false,
    "text": "ヒナタ: study-coach INTAKEを終えました",
@@ -595,7 +1230,7 @@
    "ref": "task:t-216c0411"
   },
   {
-   "at": "2026-12-02T10:07:32Z",
+   "at": "2026-12-04T00:54:40Z",
    "kind": "report",
    "important": false,
    "text": "シオリ: study-coach 調査を終えました",
@@ -603,7 +1238,7 @@
    "ref": "task:t-1560dfbe"
   },
   {
-   "at": "2026-12-02T10:14:32Z",
+   "at": "2026-12-04T01:01:40Z",
    "kind": "report",
    "important": false,
    "text": "カズ: study-coach 評価を終えました",
@@ -611,7 +1246,7 @@
    "ref": "task:t-e273540f"
   },
   {
-   "at": "2026-12-02T10:21:32Z",
+   "at": "2026-12-04T01:08:40Z",
    "kind": "report",
    "important": false,
    "text": "リツ: study-coach 法務確認を終えました",
@@ -619,7 +1254,7 @@
    "ref": "task:t-f18ca233"
   },
   {
-   "at": "2026-12-02T10:28:32Z",
+   "at": "2026-12-04T01:15:40Z",
    "kind": "report",
    "important": false,
    "text": "ミナト: study-coach 提示の準備ができました",
@@ -627,7 +1262,7 @@
    "ref": "task:t-053326e1"
   },
   {
-   "at": "2026-12-02T10:35:32Z",
+   "at": "2026-12-04T01:22:40Z",
    "kind": "report",
    "important": false,
    "text": "レン: study-coach 設計を終えました",
@@ -635,7 +1270,7 @@
    "ref": "task:t-2df86587"
   },
   {
-   "at": "2026-12-02T10:42:32Z",
+   "at": "2026-12-04T01:29:40Z",
    "kind": "report",
    "important": false,
    "text": "ハル: study-coach 開発を進めました",
@@ -643,7 +1278,7 @@
    "ref": "task:t-5d025990"
   },
   {
-   "at": "2026-12-02T10:51:32Z",
+   "at": "2026-12-04T01:38:40Z",
    "kind": "report",
    "important": false,
    "text": "ミコ: study-coach 品質検査を終えました",
@@ -651,7 +1286,7 @@
    "ref": "task:t-a0d276d4"
   },
   {
-   "at": "2026-12-02T10:58:32Z",
+   "at": "2026-12-04T01:45:40Z",
    "kind": "report",
    "important": false,
    "text": "ヒナタ: budget-tracker INTAKEを終えました",
@@ -659,7 +1294,7 @@
    "ref": "task:t-dab0cf4c"
   },
   {
-   "at": "2026-12-02T11:05:32Z",
+   "at": "2026-12-04T01:52:40Z",
    "kind": "report",
    "important": false,
    "text": "シオリ: budget-tracker 調査を終えました",
@@ -667,7 +1302,7 @@
    "ref": "task:t-42e7b13c"
   },
   {
-   "at": "2026-12-02T11:12:32Z",
+   "at": "2026-12-04T01:59:40Z",
    "kind": "report",
    "important": false,
    "text": "カズ: budget-tracker 評価を終えました",
@@ -675,7 +1310,7 @@
    "ref": "task:t-4702af96"
   },
   {
-   "at": "2026-12-02T11:19:32Z",
+   "at": "2026-12-04T02:06:40Z",
    "kind": "report",
    "important": false,
    "text": "リツ: budget-tracker 法務確認を終えました",
@@ -686,7 +1321,7 @@
  "career": {
   "ceo": [
    {
-    "at": "2026-12-02T10:28:32Z",
+    "at": "2026-12-04T01:15:40Z",
     "kind": "first_task",
     "ref": "first_task",
     "text": "初仕事: PROPOSED"
@@ -694,7 +1329,7 @@
   ],
   "dev_design": [
    {
-    "at": "2026-12-02T10:35:32Z",
+    "at": "2026-12-04T01:22:40Z",
     "kind": "first_task",
     "ref": "first_task",
     "text": "初仕事: DESIGN"
@@ -702,7 +1337,7 @@
   ],
   "developer": [
    {
-    "at": "2026-12-02T10:42:32Z",
+    "at": "2026-12-04T01:29:40Z",
     "kind": "first_task",
     "ref": "first_task",
     "text": "初仕事: BUILD"
@@ -710,7 +1345,7 @@
   ],
   "finance": [
    {
-    "at": "2026-12-02T10:14:32Z",
+    "at": "2026-12-04T01:01:40Z",
     "kind": "first_task",
     "ref": "first_task",
     "text": "初仕事: EVALUATION"
@@ -718,7 +1353,7 @@
   ],
   "legal": [
    {
-    "at": "2026-12-02T10:21:32Z",
+    "at": "2026-12-04T01:08:40Z",
     "kind": "first_task",
     "ref": "first_task",
     "text": "初仕事: LEGAL"
@@ -726,7 +1361,7 @@
   ],
   "market_research": [
    {
-    "at": "2026-12-02T10:07:32Z",
+    "at": "2026-12-04T00:54:40Z",
     "kind": "first_task",
     "ref": "first_task",
     "text": "初仕事: RESEARCH"
@@ -948,8 +1583,8 @@
       "value": null,
       "count": 1,
       "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
-      "from": "2026-12-02T10:28:32Z",
-      "to": "2026-12-02T10:28:32Z"
+      "from": "2026-12-04T01:15:40Z",
+      "to": "2026-12-04T01:15:40Z"
      },
      {
       "axis": "speed",
@@ -957,8 +1592,8 @@
       "value": null,
       "count": 1,
       "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
-      "from": "2026-12-02T10:28:32Z",
-      "to": "2026-12-02T10:28:32Z"
+      "from": "2026-12-04T01:15:40Z",
+      "to": "2026-12-04T01:15:40Z"
      },
      {
       "axis": "fuel",
@@ -970,12 +1605,21 @@
       "to": null
      }
     ],
-    "xp": 0,
+    "xp": 4,
     "level": 1,
-    "measured": false,
+    "measured": true,
     "records": 1,
-    "next_level_in": 100,
-    "awards": [],
+    "next_level_in": 96,
+    "awards": [
+     {
+      "agent": "ceo",
+      "at": "2026-12-04T01:15:40Z",
+      "evidence": "実務の成果（自律開発（エンジン））: 学習期限コーチ（デモ）: 「社長への提示」を合格して完了",
+      "key": "work:engine:2026-12-04T01:15:40Z:ceo:PROPOSED:study-coach",
+      "kind": "work",
+      "points": 4
+     }
+    ],
     "skills": []
    },
    "coo": {
@@ -1042,8 +1686,8 @@
       "value": null,
       "count": 2,
       "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
-      "from": "2026-12-02T10:07:32Z",
-      "to": "2026-12-02T11:05:32Z"
+      "from": "2026-12-04T00:54:40Z",
+      "to": "2026-12-04T01:52:40Z"
      },
      {
       "axis": "speed",
@@ -1051,8 +1695,8 @@
       "value": null,
       "count": 2,
       "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
-      "from": "2026-12-02T10:07:32Z",
-      "to": "2026-12-02T11:05:32Z"
+      "from": "2026-12-04T00:54:40Z",
+      "to": "2026-12-04T01:52:40Z"
      },
      {
       "axis": "fuel",
@@ -1064,12 +1708,37 @@
       "to": null
      }
     ],
-    "xp": 0,
+    "xp": 18,
     "level": 1,
-    "measured": false,
+    "measured": true,
     "records": 2,
-    "next_level_in": 100,
-    "awards": [],
+    "next_level_in": 82,
+    "awards": [
+     {
+      "agent": "market_research",
+      "at": "2026-12-03T09:40:40Z",
+      "evidence": "実務の成果（Claude Code）: 市場の調査をまとめた（デモ） 1",
+      "key": "work:commit:0200dddddddddddddddd:research",
+      "kind": "work",
+      "points": 6
+     },
+     {
+      "agent": "market_research",
+      "at": "2026-12-04T00:54:40Z",
+      "evidence": "実務の成果（自律開発（エンジン））: 学習期限コーチ（デモ）: 「調査」を合格して完了",
+      "key": "work:engine:2026-12-04T00:54:40Z:market_research:RESEARCH:study-coach",
+      "kind": "work",
+      "points": 6
+     },
+     {
+      "agent": "market_research",
+      "at": "2026-12-04T01:52:40Z",
+      "evidence": "実務の成果（自律開発（エンジン））: 家計かんたん記録（デモ）: 「調査」を合格して完了",
+      "key": "work:engine:2026-12-04T01:52:40Z:market_research:RESEARCH:budget-tracker",
+      "kind": "work",
+      "points": 6
+     }
+    ],
     "skills": []
    },
    "finance": {
@@ -1089,8 +1758,8 @@
       "value": null,
       "count": 2,
       "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
-      "from": "2026-12-02T10:14:32Z",
-      "to": "2026-12-02T11:12:32Z"
+      "from": "2026-12-04T01:01:40Z",
+      "to": "2026-12-04T01:59:40Z"
      },
      {
       "axis": "speed",
@@ -1098,8 +1767,8 @@
       "value": null,
       "count": 2,
       "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
-      "from": "2026-12-02T10:14:32Z",
-      "to": "2026-12-02T11:12:32Z"
+      "from": "2026-12-04T01:01:40Z",
+      "to": "2026-12-04T01:59:40Z"
      },
      {
       "axis": "fuel",
@@ -1111,12 +1780,29 @@
       "to": null
      }
     ],
-    "xp": 0,
+    "xp": 10,
     "level": 1,
-    "measured": false,
+    "measured": true,
     "records": 2,
-    "next_level_in": 100,
-    "awards": [],
+    "next_level_in": 90,
+    "awards": [
+     {
+      "agent": "finance",
+      "at": "2026-12-04T01:01:40Z",
+      "evidence": "実務の成果（自律開発（エンジン））: 学習期限コーチ（デモ）: 「事業評価」を合格して完了",
+      "key": "work:engine:2026-12-04T01:01:40Z:finance:EVALUATION:study-coach",
+      "kind": "work",
+      "points": 5
+     },
+     {
+      "agent": "finance",
+      "at": "2026-12-04T01:59:40Z",
+      "evidence": "実務の成果（自律開発（エンジン））: 家計かんたん記録（デモ）: 「事業評価」を合格して完了",
+      "key": "work:engine:2026-12-04T01:59:40Z:finance:EVALUATION:budget-tracker",
+      "kind": "work",
+      "points": 5
+     }
+    ],
     "skills": []
    },
    "dev_design": {
@@ -1136,8 +1822,8 @@
       "value": null,
       "count": 1,
       "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
-      "from": "2026-12-02T10:35:32Z",
-      "to": "2026-12-02T10:35:32Z"
+      "from": "2026-12-04T01:22:40Z",
+      "to": "2026-12-04T01:22:40Z"
      },
      {
       "axis": "speed",
@@ -1145,8 +1831,8 @@
       "value": null,
       "count": 1,
       "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
-      "from": "2026-12-02T10:35:32Z",
-      "to": "2026-12-02T10:35:32Z"
+      "from": "2026-12-04T01:22:40Z",
+      "to": "2026-12-04T01:22:40Z"
      },
      {
       "axis": "fuel",
@@ -1158,12 +1844,21 @@
       "to": null
      }
     ],
-    "xp": 0,
+    "xp": 6,
     "level": 1,
-    "measured": false,
+    "measured": true,
     "records": 1,
-    "next_level_in": 100,
-    "awards": [],
+    "next_level_in": 94,
+    "awards": [
+     {
+      "agent": "dev_design",
+      "at": "2026-12-04T01:22:40Z",
+      "evidence": "実務の成果（自律開発（エンジン））: 学習期限コーチ（デモ）: 「設計」を合格して完了",
+      "key": "work:engine:2026-12-04T01:22:40Z:dev_design:DESIGN:study-coach",
+      "kind": "work",
+      "points": 6
+     }
+    ],
     "skills": []
    },
    "ui_ux": {
@@ -1205,12 +1900,37 @@
       "to": null
      }
     ],
-    "xp": 0,
+    "xp": 18,
     "level": 1,
-    "measured": false,
+    "measured": true,
     "records": 0,
-    "next_level_in": 100,
-    "awards": [],
+    "next_level_in": 82,
+    "awards": [
+     {
+      "agent": "ui_ux",
+      "at": "2026-12-02T03:40:40Z",
+      "evidence": "実務の成果（Claude Code）: 画面の部品を作った（デモ） 1",
+      "key": "work:commit:0000dddddddddddddddd:screen",
+      "kind": "work",
+      "points": 6
+     },
+     {
+      "agent": "ui_ux",
+      "at": "2026-12-02T07:40:40Z",
+      "evidence": "実務の成果（Claude Code）: 画面の部品を作った（デモ） 2",
+      "key": "work:commit:0001dddddddddddddddd:screen",
+      "kind": "work",
+      "points": 6
+     },
+     {
+      "agent": "ui_ux",
+      "at": "2026-12-02T11:40:40Z",
+      "evidence": "実務の成果（Claude Code）: 画面の部品を作った（デモ） 3",
+      "key": "work:commit:0002dddddddddddddddd:screen",
+      "kind": "work",
+      "points": 6
+     }
+    ],
     "skills": []
    },
    "developer": {
@@ -1230,8 +1950,8 @@
       "value": null,
       "count": 1,
       "condition": "独立品質検査の合格率（直近20件まで、5件以上で表示）",
-      "from": "2026-12-02T10:51:32Z",
-      "to": "2026-12-02T10:51:32Z"
+      "from": "2026-12-04T01:38:40Z",
+      "to": "2026-12-04T01:38:40Z"
      },
      {
       "axis": "speed",
@@ -1239,8 +1959,8 @@
       "value": null,
       "count": 1,
       "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
-      "from": "2026-12-02T10:42:32Z",
-      "to": "2026-12-02T10:42:32Z"
+      "from": "2026-12-04T01:29:40Z",
+      "to": "2026-12-04T01:29:40Z"
      },
      {
       "axis": "fuel",
@@ -1252,12 +1972,29 @@
       "to": null
      }
     ],
-    "xp": 0,
+    "xp": 14,
     "level": 1,
-    "measured": false,
+    "measured": true,
     "records": 2,
-    "next_level_in": 100,
-    "awards": [],
+    "next_level_in": 86,
+    "awards": [
+     {
+      "agent": "developer",
+      "at": "2026-12-03T20:40:40Z",
+      "evidence": "実務の成果（手動・その他）: 運用の手順を整えた（デモ） 1",
+      "key": "work:commit:0300dddddddddddddddd:engine",
+      "kind": "work",
+      "points": 6
+     },
+     {
+      "agent": "developer",
+      "at": "2026-12-04T01:29:40Z",
+      "evidence": "実務の成果（自律開発（エンジン））: 学習期限コーチ（デモ）: 「開発」を合格して完了",
+      "key": "work:engine:2026-12-04T01:29:40Z:developer:BUILD:study-coach",
+      "kind": "work",
+      "points": 8
+     }
+    ],
     "skills": []
    },
    "quality": {
@@ -1299,12 +2036,37 @@
       "to": null
      }
     ],
-    "xp": 0,
+    "xp": 18,
     "level": 1,
-    "measured": false,
+    "measured": true,
     "records": 0,
-    "next_level_in": 100,
-    "awards": [],
+    "next_level_in": 82,
+    "awards": [
+     {
+      "agent": "quality",
+      "at": "2026-12-02T12:40:40Z",
+      "evidence": "実務の成果（ChatGPT/Codex）: 検査項目を追加した（デモ） 1",
+      "key": "work:commit:0100dddddddddddddddd:tests",
+      "kind": "work",
+      "points": 6
+     },
+     {
+      "agent": "quality",
+      "at": "2026-12-02T16:40:40Z",
+      "evidence": "実務の成果（ChatGPT/Codex）: 検査項目を追加した（デモ） 2",
+      "key": "work:commit:0101dddddddddddddddd:tests",
+      "kind": "work",
+      "points": 6
+     },
+     {
+      "agent": "quality",
+      "at": "2026-12-02T20:40:40Z",
+      "evidence": "実務の成果（ChatGPT/Codex）: 検査項目を追加した（デモ） 3",
+      "key": "work:commit:0102dddddddddddddddd:tests",
+      "kind": "work",
+      "points": 6
+     }
+    ],
     "skills": []
    },
    "security": {
@@ -1371,8 +2133,8 @@
       "value": null,
       "count": 2,
       "condition": "合格条件のある工程を一度で通した割合（直近20件まで、5件以上で表示）",
-      "from": "2026-12-02T10:21:32Z",
-      "to": "2026-12-02T11:19:32Z"
+      "from": "2026-12-04T01:08:40Z",
+      "to": "2026-12-04T02:06:40Z"
      },
      {
       "axis": "speed",
@@ -1380,8 +2142,8 @@
       "value": null,
       "count": 2,
       "condition": "受領から完了までの時間の中央値（同じ工程どうし、工程ごとに5件以上。実行した環境は区別しない）",
-      "from": "2026-12-02T10:21:32Z",
-      "to": "2026-12-02T11:19:32Z"
+      "from": "2026-12-04T01:08:40Z",
+      "to": "2026-12-04T02:06:40Z"
      },
      {
       "axis": "fuel",
@@ -1393,12 +2155,29 @@
       "to": null
      }
     ],
-    "xp": 0,
+    "xp": 10,
     "level": 1,
-    "measured": false,
+    "measured": true,
     "records": 2,
-    "next_level_in": 100,
-    "awards": [],
+    "next_level_in": 90,
+    "awards": [
+     {
+      "agent": "legal",
+      "at": "2026-12-04T01:08:40Z",
+      "evidence": "実務の成果（自律開発（エンジン））: 学習期限コーチ（デモ）: 「法務確認」を合格して完了",
+      "key": "work:engine:2026-12-04T01:08:40Z:legal:LEGAL:study-coach",
+      "kind": "work",
+      "points": 5
+     },
+     {
+      "agent": "legal",
+      "at": "2026-12-04T02:06:40Z",
+      "evidence": "実務の成果（自律開発（エンジン））: 家計かんたん記録（デモ）: 「法務確認」を合格して完了",
+      "key": "work:engine:2026-12-04T02:06:40Z:legal:LEGAL:budget-tracker",
+      "kind": "work",
+      "points": 5
+     }
+    ],
     "skills": []
    },
    "marketing": {
@@ -1568,22 +2347,37 @@
    "title": "初売上（帳簿の記録）"
   },
   {
-   "at": "2026-12-02T09:53:32Z",
+   "at": "2026-12-02T11:40:40Z",
+   "kind": "growth",
+   "title": "アオイ: 実務Skill「ゲーム画面の設計と実装」★ を習得"
+  },
+  {
+   "at": "2026-12-02T20:40:40Z",
+   "kind": "growth",
+   "title": "ミコ: 実務Skill「テストの設計」★ を習得"
+  },
+  {
+   "at": "2026-12-04T00:40:40Z",
    "kind": "business",
    "title": "事業を受付: 学習期限コーチ（デモ）"
   },
   {
-   "at": "2026-12-02T10:28:32Z",
+   "at": "2026-12-04T01:15:40Z",
    "kind": "decision",
    "title": "正式参入を承認: 学習期限コーチ（デモ）"
   },
   {
-   "at": "2026-12-02T10:51:32Z",
+   "at": "2026-12-04T01:38:40Z",
    "kind": "business",
    "title": "事業を受付: 家計かんたん記録（デモ）"
   },
   {
-   "at": "2026-12-02T11:19:32Z",
+   "at": "2026-12-04T01:52:40Z",
+   "kind": "growth",
+   "title": "シオリ: 実務Skill「市場と技術の調査」★ を習得"
+  },
+  {
+   "at": "2026-12-04T02:06:40Z",
    "kind": "business",
    "title": "事業を受付: 献立プランナー（デモ）"
   }
@@ -2086,55 +2880,7 @@
     "kind": "expense",
     "memo": "デモ（架空）",
     "receipt": "",
-    "recorded_at": "2026-12-02T10:51:32Z",
-    "void": null
-   },
-   {
-    "amount_jpy": 3000,
-    "business": "study-coach",
-    "category": "",
-    "date": "2026-10-15",
-    "id": "l-9ba0ad94e1",
-    "kind": "expense",
-    "memo": "デモ（架空）",
-    "receipt": "",
-    "recorded_at": "2026-12-02T10:51:32Z",
-    "void": null
-   },
-   {
-    "amount_jpy": 26000,
-    "business": "study-coach",
-    "category": "",
-    "date": "2026-11-15",
-    "id": "l-fc40082540",
-    "kind": "revenue",
-    "memo": "デモ（架空）",
-    "receipt": "",
-    "recorded_at": "2026-12-02T10:51:32Z",
-    "void": null
-   },
-   {
-    "amount_jpy": 21000,
-    "business": "study-coach",
-    "category": "",
-    "date": "2026-10-15",
-    "id": "l-09d442a492",
-    "kind": "revenue",
-    "memo": "デモ（架空）",
-    "receipt": "",
-    "recorded_at": "2026-12-02T10:51:32Z",
-    "void": null
-   },
-   {
-    "amount_jpy": 12000,
-    "business": "study-coach",
-    "category": "",
-    "date": "2026-09-15",
-    "id": "l-14495db8f5",
-    "kind": "revenue",
-    "memo": "デモ（架空）",
-    "receipt": "",
-    "recorded_at": "2026-12-02T10:51:32Z",
+    "recorded_at": "2026-12-04T01:38:40Z",
     "void": null
    },
    {
@@ -2142,11 +2888,59 @@
     "business": "study-coach",
     "category": "",
     "date": "2026-11-15",
-    "id": "l-909482c21e",
+    "id": "l-32639e1548",
     "kind": "expense",
     "memo": "デモ（架空）",
     "receipt": "",
-    "recorded_at": "2026-12-02T10:51:32Z",
+    "recorded_at": "2026-12-04T01:38:40Z",
+    "void": null
+   },
+   {
+    "amount_jpy": 12000,
+    "business": "study-coach",
+    "category": "",
+    "date": "2026-09-15",
+    "id": "l-e68793a180",
+    "kind": "revenue",
+    "memo": "デモ（架空）",
+    "receipt": "",
+    "recorded_at": "2026-12-04T01:38:40Z",
+    "void": null
+   },
+   {
+    "amount_jpy": 26000,
+    "business": "study-coach",
+    "category": "",
+    "date": "2026-11-15",
+    "id": "l-1819ff685d",
+    "kind": "revenue",
+    "memo": "デモ（架空）",
+    "receipt": "",
+    "recorded_at": "2026-12-04T01:38:40Z",
+    "void": null
+   },
+   {
+    "amount_jpy": 3000,
+    "business": "study-coach",
+    "category": "",
+    "date": "2026-10-15",
+    "id": "l-a0e2573c2d",
+    "kind": "expense",
+    "memo": "デモ（架空）",
+    "receipt": "",
+    "recorded_at": "2026-12-04T01:38:40Z",
+    "void": null
+   },
+   {
+    "amount_jpy": 21000,
+    "business": "study-coach",
+    "category": "",
+    "date": "2026-10-15",
+    "id": "l-ae445c07b5",
+    "kind": "revenue",
+    "memo": "デモ（架空）",
+    "receipt": "",
+    "recorded_at": "2026-12-04T01:38:40Z",
     "void": null
    }
   ]
@@ -2646,7 +3440,7 @@
   ]
  },
  "schema": 1,
- "generated_at": "2026-12-02T14:53:32Z",
+ "generated_at": "2026-12-04T05:40:40Z",
  "source": "sample",
  "run_status": "RUNNING",
  "run_status_ja": "稼働中",
@@ -2662,12 +3456,12 @@
    "history": [
     {
      "title": "会議: デモ: 来月の広告費と優先順位",
-     "at": "2026-12-01T08:59:32Z",
+     "at": "2026-12-02T23:52:40Z",
      "outcome": "pass"
     },
     {
      "title": "学習期限コーチ（デモ）: 期間・費用・実現可能性の提示",
-     "at": "2026-12-02T10:28:32Z",
+     "at": "2026-12-04T01:15:40Z",
      "outcome": "pass"
     }
    ],
@@ -2697,12 +3491,12 @@
    "history": [
     {
      "title": "学習期限コーチ（デモ）: 事業案の受付・重複確認",
-     "at": "2026-12-02T10:00:32Z",
+     "at": "2026-12-04T00:47:40Z",
      "outcome": "pass"
     },
     {
      "title": "家計かんたん記録（デモ）: 事業案の受付・重複確認",
-     "at": "2026-12-02T10:58:32Z",
+     "at": "2026-12-04T01:45:40Z",
      "outcome": "pass"
     }
    ],
@@ -2732,12 +3526,12 @@
    "history": [
     {
      "title": "学習期限コーチ（デモ）: 市場調査",
-     "at": "2026-12-02T10:07:32Z",
+     "at": "2026-12-04T00:54:40Z",
      "outcome": "pass"
     },
     {
      "title": "家計かんたん記録（デモ）: 市場調査",
-     "at": "2026-12-02T11:05:32Z",
+     "at": "2026-12-04T01:52:40Z",
      "outcome": "pass"
     }
    ],
@@ -2767,17 +3561,17 @@
    "history": [
     {
      "title": "社長のメッセージへの返信",
-     "at": "2026-12-01T09:05:32Z",
+     "at": "2026-12-02T23:46:40Z",
      "outcome": "pass"
     },
     {
      "title": "学習期限コーチ（デモ）: 参入価値の評価（7軸）",
-     "at": "2026-12-02T10:14:32Z",
+     "at": "2026-12-04T01:01:40Z",
      "outcome": "pass"
     },
     {
      "title": "家計かんたん記録（デモ）: 参入価値の評価（7軸）",
-     "at": "2026-12-02T11:12:32Z",
+     "at": "2026-12-04T01:59:40Z",
      "outcome": "pass"
     }
    ],
@@ -2807,7 +3601,7 @@
    "history": [
     {
      "title": "学習期限コーチ（デモ）: 設計",
-     "at": "2026-12-02T10:35:32Z",
+     "at": "2026-12-04T01:22:40Z",
      "outcome": "pass"
     }
    ],
@@ -2861,7 +3655,7 @@
    "history": [
     {
      "title": "学習期限コーチ（デモ）: 開発",
-     "at": "2026-12-02T10:42:32Z",
+     "at": "2026-12-04T01:29:40Z",
      "outcome": "pass"
     }
    ],
@@ -2891,7 +3685,7 @@
    "history": [
     {
      "title": "学習期限コーチ（デモ）: 品質検査",
-     "at": "2026-12-02T10:51:32Z",
+     "at": "2026-12-04T01:38:40Z",
      "outcome": "fail"
     }
    ],
@@ -2945,12 +3739,12 @@
    "history": [
     {
      "title": "学習期限コーチ（デモ）: 法務確認（参入承認の前）",
-     "at": "2026-12-02T10:21:32Z",
+     "at": "2026-12-04T01:08:40Z",
      "outcome": "pass"
     },
     {
      "title": "家計かんたん記録（デモ）: 法務確認（参入承認の前）",
-     "at": "2026-12-02T11:19:32Z",
+     "at": "2026-12-04T02:06:40Z",
      "outcome": "pass"
     }
    ],
@@ -3228,17 +4022,7 @@
  "overrides": [],
  "tasks": [
   {
-   "id": "t-90830092",
-   "title": "会議: デモ: 来月の広告費と優先順位",
-   "status": "done",
-   "agent": "ceo",
-   "business": null,
-   "stage": null,
-   "attempts": 1,
-   "kind": "meeting"
-  },
-  {
-   "id": "t-cb50f389",
+   "id": "t-dece17bb",
    "title": "社長のメッセージへの返信",
    "status": "done",
    "agent": "finance",
@@ -3246,6 +4030,16 @@
    "stage": null,
    "attempts": 1,
    "kind": "chat"
+  },
+  {
+   "id": "t-a1fec325",
+   "title": "会議: デモ: 来月の広告費と優先順位",
+   "status": "done",
+   "agent": "ceo",
+   "business": null,
+   "stage": null,
+   "attempts": 1,
+   "kind": "meeting"
   },
   {
    "id": "t-216c0411",
@@ -3395,14 +4189,14 @@
    },
    "five_hour": {
     "remaining_pct": 62.0,
-    "resets_at": "2026-12-02T17:03:32Z",
+    "resets_at": "2026-12-04T07:50:40Z",
     "used_pct": 38.0
    },
    "model": "claude-sonnet-5-5",
-   "observed_at": "2026-12-02T14:53:32Z",
+   "observed_at": "2026-12-04T05:40:40Z",
    "seven_day": {
     "remaining_pct": 38.0,
-    "resets_at": "2026-12-05T14:53:32Z",
+    "resets_at": "2026-12-07T05:40:40Z",
     "used_pct": 62.0
    },
    "source": "statusline"
@@ -3440,7 +4234,7 @@
  },
  "approvals": [
   {
-   "at": "2026-12-02T10:28:32Z",
+   "at": "2026-12-04T01:15:40Z",
    "business": "study-coach",
    "decision": "approve",
    "gate": "entry"
@@ -3448,5 +4242,7 @@
  ],
  "pending_approvals": [],
  "weekly": {},
- "president_key_registered": true
+ "president_key_registered": true,
+ "devices": [],
+ "revoked_devices": []
 }

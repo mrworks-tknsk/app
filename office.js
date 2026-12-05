@@ -1,30 +1,38 @@
 "use strict";
-// Pixel-art office. All art is drawn here from rectangles (original; no external assets).
+// The office of Mr. Works, in original pixel art (drawn from rectangles; characters come from pixel.js).
 // `layout` is a pure function of the engine snapshot. What each person does comes from `data.activity`, which the engine
 // works out from its records (work, approvals, meetings, training, failures, results); nothing is animated that the records
-// do not show, and without a record a person simply sits at the desk. The drawing runs apart from every control on the
+// do not show, and without a record a person simply sits at the desk. Scenery (clouds, steam, the office cat) is decoration
+// and claims nothing. The office itself grows with the company level. The drawing runs apart from every control on the
 // page: it only reads the plan, never blocks a click, stops when the tab is hidden, and stops for "reduce motion".
 (function () {
-  const W = 320, H = 280, SCALE = 4, DAY = 86400000;
-  const DESKS = Array.from({ length: 15 }, (_, i) => ({ x: 36 + (i % 5) * 62, y: 117 + Math.floor(i / 5) * 40 }));
-  const REPORT_SPOTS = [140, 180, 100, 220, 60].map((x) => ({ x, y: 76 }));  // 40 apart: a name plate is 42 wide
-  const BOSS = { x: 160, y: 47 };
-  const MEETING_SPOTS = [{ x: 256, y: 52 }, { x: 296, y: 52 }, { x: 256, y: 72 }, { x: 296, y: 72 }, { x: 256, y: 92 }, { x: 296, y: 92 }];  // two columns 40 apart, inside the room
-  const TRAINING_SPOTS = [{ x: 260, y: 232 }, { x: 300, y: 232 }, { x: 260, y: 264 }, { x: 300, y: 264 }];
-  const TEACHER_SPOT = { x: 226, y: 252 };
-  const COFFEE_SPOTS = [{ x: 34, y: 228 }, { x: 80, y: 228 }], SOFA_SPOTS = [{ x: 34, y: 262 }, { x: 80, y: 262 }];  // four places in the break corner, 46 apart
+  const Pixel = typeof module !== "undefined" && module.exports ? require("./pixel.js") : window.Pixel;
+  const W = 240, H = 348, SCALE = 4, DAY = 86400000;
+  const DESKS = Array.from({ length: 15 }, (_, i) => ({ x: 26 + (i % 5) * 47, y: 184 + Math.floor(i / 5) * 38 }));
+  const REPORT_SPOTS = [[70, 130], [116, 130], [24, 130], [93, 148], [47, 148]].map(([x, y]) => ({ x, y }));  // before the president's desk
+  const BOSS = { x: 56, y: 94 };
+  const MEETING_SPOTS = [[159, 92], [217, 92], [159, 116], [217, 116], [159, 140], [217, 140]].map(([x, y]) => ({ x, y }));  // two sides of the table
+  const TRAINING_SPOTS = [[178, 305], [220, 305], [178, 330], [220, 330]].map(([x, y]) => ({ x, y }));
+  const TEACHER_SPOT = { x: 138, y: 312 };
+  const COFFEE_SPOTS = [{ x: 22, y: 303 }, { x: 70, y: 303 }], SOFA_SPOTS = [{ x: 46, y: 339 }, { x: 96, y: 339 }];  // four places in the break corner
   // fixed seating: the stored snapshot orders keys alphabetically, which must not shuffle the desks
   const SEATS = ["ceo", "coo", "market_research", "finance", "dev_design", "ui_ux", "developer", "quality", "security", "legal", "marketing", "infra", "hr"];
   const seat = (id) => (SEATS.includes(id) ? SEATS.indexOf(id) : SEATS.length);
-  const OFFICES = ["創業オフィス"];
-  const PALETTE = {
-    skin: { light: "#f5cfae", medium: "#d9a274", dark: "#8d5a3b" },
-    hair_color: { black: "#25232a", brown: "#6b4226", blond: "#e3b34c", red: "#b5482e", gray: "#a7a9b2", blue: "#3d6fb4" },
-    shirt: { blue: "#3f7fd9", green: "#3fa66a", red: "#d3534a", yellow: "#e3b82f", purple: "#8a66c9", orange: "#e07f35", white: "#dfe4ea", navy: "#32466e" },
-  };
-  const LABELS = { working: "作業中", online: "在席", idle: "待機中", error: "エラー", awaiting_approval: "社長の承認待ち" };
+  const PALETTE = Pixel.PALETTE;
+  // how the office looks at each stage of the company (the level comes from real records only)
+  const STAGES = [
+    { min: 1, name: "ガレージ創業", note: "机と夢だけの出発点", floor: "concrete", wall: "brick", deco: [] },
+    { min: 2, name: "小さな事務所", note: "床を張り、窓と観葉植物が入る", floor: "plank", wall: "cream", deco: ["plant", "poster", "cat"] },
+    { min: 3, name: "ベンチャーオフィス", note: "じゅうたん、本棚、街の見える窓", floor: "wood", wall: "mint", deco: ["plant", "poster", "cat", "shelf", "rug", "city"] },
+    { min: 5, name: "成長企業フロア", note: "熱帯魚の水槽と表彰棚", floor: "parquet", wall: "sky", deco: ["plant", "poster", "cat", "shelf", "rug", "city", "aquarium", "lamp"] },
+    { min: 7, name: "自社ビル最上階", note: "大理石の床と赤じゅうたん、夜景", floor: "marble", wall: "navy", deco: ["plant", "poster", "cat", "shelf", "rug", "city", "aquarium", "lamp", "carpet", "gold"] },
+  ];
+  const stageOf = (level) => STAGES.reduce((n, s, i) => (level >= s.min ? i : n), 0);
+  const FLOORS = { concrete: ["#c9bfae", "#bfb4a1", "#a89d8b"], plank: ["#e2ac6c", "#d9a161", "#b9814a"], wood: ["#e8b673", "#dca766", "#b87f49"], parquet: ["#efc483", "#e0ad6c", "#b98450"], marble: ["#efe9df", "#e4dccd", "#c9bda9"] };
+  const WALLS = { brick: ["#b97a5a", "#a96c4f", "#7d4d39"], cream: ["#f7e6c4", "#eed9b0", "#b98f60"], mint: ["#d4ecd6", "#c3e0c8", "#7ea98a"], sky: ["#d6e8f7", "#c4dcf0", "#7e9fc0"], navy: ["#46557f", "#3b496f", "#c9a24a"] };
+  const LABELS = { working: "作業中", online: "在席", idle: "待機中", error: "エラー", awaiting_approval: "社長の承認待ち", unknown: "状態未確認" };
   const MODE_JA = { trouble: "問題発生", awaiting_approval: "社長の承認待ち", meeting: "会議中", training: "育成", consult: "相談・指導", busy: "多忙", working: "作業中",
-    discovery: "情報を発見", done: "作業を完了", idle: "待機中" };
+    discovery: "情報を発見", done: "作業を完了", waiting: "社長の許可待ち", unknown: "状態未確認", idle: "待機中" };
   const TRAIT_JA = { meticulous: "きっちり", easygoing: "のんびり", hasty: "せっかち", sociable: "社交的", cautious: "慎重" };
   // temperament changes only how a person is drawn: speed, how they rest, how they react (never what they may do)
   const TRAITS = {
@@ -36,7 +44,7 @@
   };
   const LEGEND = [["！", "社長の承認待ち（社長席の前で待つ）"], ["×", "問題発生（頭を抱える）"], ["会", "会議中（会議室に集合）"], ["談", "相談・指導・情報共有"],
     ["忙", "多忙（仕事が3件以上たまっている）"], ["発", "情報を発見（調査の結果・提案を出した）"], ["★", "作業を完了（直近3時間）"], ["Z", "待機中（仕事が無い。居眠り・休憩・コーヒー）"],
-    ["本", "育成（研修室で学習・指導）"], ["納", "納品した試作品をCEOが報告に来た"]];
+    ["共", "共同作業（同じ依頼を複数の社員で進めている）"], ["？", "状態未確認（稼働の情報を取れない、または信号が途切れた）"], ["本", "育成（研修室で学習・指導）"], ["納", "納品した試作品をCEOが報告に来た"]];
   const SEATED = new Set(["type", "nap", "despair", "idea", "cheer", "sit", "study", "rest", "listen"]);
 
   const recent = (at, now, days) => { const t = Date.parse(at); return !Number.isNaN(t) && t <= now + DAY && now - t <= days * DAY; };
@@ -60,12 +68,14 @@
       const trait = (a.profile || {}).trait && TRAITS[a.profile.trait] ? a.profile.trait : "meticulous";
       return { id: g.id, key: g.key, name: a.holder_name || (a.profile || {}).name || a.name, role: g.roles.length > 2 ? `${g.roles[0]}・${g.roles[1]}ほか${g.roles.length - 2}役` : g.roles.join("・"), roles: g.roles, state: g.state, task: g.task || null,
         look: (a.profile || {}).look || {}, trait, mode: act.mode, detail: act.detail || g.task || null, since: act.since || null, with: act.with || null,
-        kind: act.kind || null, giver: act.role === "giver", part: act.role || null, idle_hours: act.idle_hours == null ? null : act.idle_hours, home, desk: home, x: home.x, y: home.y,
-        tx: home.x, ty: home.y, anim: "type", bubble: null };
+        kind: act.kind || null, giver: act.role === "giver", part: act.role || null, route: act.route || null, where: act.where || null, collab: !!act.collab, mate: !!act.mate, lead: act.lead || null, still: !!act.still, also: act.also || null, idle_hours: act.idle_hours == null ? null : act.idle_hours, home, desk: home, x: home.x, y: home.y,
+        tx: home.x, ty: home.y, anim: "type", bubble: null, gain: 0 };
     });
     // places: everybody starts at the desk and goes where the record says
     const byKey = Object.fromEntries(actors.map((x) => [x.key, x]));
-    let report = 0, meet = 0, learn = 0, coffee = 0, sofa = 0;  // the break corner holds three at the machine and three on the sofa; the rest rest at their desks
+    const clampX = (x) => Math.max(14, Math.min(W - 14, x));
+    let report = 0, meet = 0, learn = 0, coffee = 0, sofa = 0;
+    const mates = {};  // how many colleagues already stand beside each lead  // the break corner holds two at the machine and two on the sofa; the rest rest at their desks
     for (const a of actors) {
       const T = TRAITS[a.trait];
       switch (a.mode) {
@@ -78,12 +88,19 @@
           break;
         case "consult": {
           const other = byKey[a.with];
-          if (other && a.giver) Object.assign(a, { tx: other.home.x + 24, ty: other.home.y + 8, anim: "talk", bubble: "talk" });
+          if (other && a.giver) Object.assign(a, { tx: clampX(other.home.x + (other.home.x > W - 50 ? -24 : 24)), ty: other.home.y + 6, anim: "talk", bubble: "talk" });
           else { a.anim = "listen"; a.bubble = other ? "talk" : null; }
           break;
         }
-        case "busy": a.anim = "run"; a.bubble = "busy"; a.tx = a.home.x + 2; break;
-        case "working": a.anim = "type"; break;
+        case "busy": a.bubble = "busy"; if (a.still) a.anim = "listen"; else { a.anim = "run"; a.tx = a.home.x + 2; } break;  // a backlog alone is not shown as working
+        case "working": {  // at the desk typing; a colleague on the same job walks over to the lead's desk
+          const lead = a.mate ? byKey[a.lead] : null;
+          if (lead) { const n = (mates[lead.key] = (mates[lead.key] || 0) + 1) - 1, side = lead.home.x > W - 50 ? -1 : 1; const [dx, dy] = [[24 * side, 6], [-24 * side, 6], [0, 22]][n % 3]; Object.assign(a, { tx: clampX(lead.home.x + dx), ty: lead.home.y + dy, anim: "talk", bubble: "together" }); }
+          else { a.anim = "type"; if (a.collab) a.bubble = "together"; }
+          break;
+        }
+        case "waiting": a.anim = "wait"; a.bubble = "approval"; break;
+        case "unknown": a.anim = "listen"; a.bubble = "unknown"; break;
         case "discovery": a.anim = "idea"; a.bubble = "idea"; break;
         case "done": a.anim = "cheer"; a.bubble = "done"; break;
         default: {  // idle: how they rest depends on how long they have really been idle, and on their temperament
@@ -96,31 +113,37 @@
       }
     }
     const growth = (data.growth || {}).agents || {};
-    for (const a of actors) if (!a.bubble && ((growth[a.key] || growth[a.id] || {}).awards || []).some((w) => recent(w.at, now, 1))) a.bubble = "done";  // a recent, evidenced growth award
+    for (const a of actors) {  // a recent, evidenced growth award: a star, and the points that really were awarded floating up
+      const fresh = ((growth[a.key] || growth[a.id] || {}).awards || []).filter((w) => recent(w.at, now, 1));
+      a.gain = fresh.reduce((n, w) => n + (w.points || 0), 0);
+      if (!a.bubble && fresh.length) a.bubble = "done";
+    }
     // the ceo with a delivered prototype to show waits at the president's desk, only when nothing else is going on
     const ceo = actors.find((x) => x.id === "ceo");
     if (ceo && delivered.length && ceo.mode === "idle") Object.assign(ceo, { tx: REPORT_SPOTS[report % REPORT_SPOTS.length].x, ty: REPORT_SPOTS[report % REPORT_SPOTS.length].y, anim: "wait", bubble: "report" });
     for (const a of actors) { a.x = a.tx; a.y = a.ty; }  // the settled place; mount() walks there from where the person was
     const pres = data.president || { name: "社長", look: {}, state: "desk" };
-    const target = pres.state === "meeting" ? { x: 276, y: 62 }
-      : pres.state === "talking" && byKey[pres.with] ? { x: byKey[pres.with].home.x - 24, y: byKey[pres.with].home.y + 8 } : { x: BOSS.x, y: BOSS.y };
+    const talking = pres.state === "talking" && byKey[pres.with] ? byKey[pres.with] : null;
+    const target = pres.state === "meeting" ? { x: 188, y: 76 }
+      : talking ? { x: clampX(talking.home.x + (talking.home.x < 50 ? 24 : -24)), y: talking.home.y + 6 } : { x: BOSS.x, y: BOSS.y };
     const president = { id: "president", key: "president", name: pres.name || "社長", role: "社長", look: pres.look || {}, state: pres.state, mode: "president",
-      home: BOSS, x: target.x, y: target.y, tx: target.x, ty: target.y, anim: pres.state === "desk" ? "sit" : "talk", bubble: pres.state === "talking" ? "talk" : null, trait: "meticulous" };
+      home: BOSS, x: target.x, y: target.y, tx: target.x, ty: target.y, anim: pres.state === "desk" ? "sit" : "talk", bubble: pres.state === "talking" ? "talk" : null, trait: "meticulous", gain: 0 };
     const wins = (data.history || []).filter((x) => (x.kind === "money" || x.kind === "goal") && recent(x.at, now, 7));
     const fresh = wins.some((x) => recent(x.at, now, 1));
     const level = ((data.level || {}).level) || 1;
-    return { actors, president, celebrate: wins.length ? wins[wins.length - 1].title : null, confetti: fresh, stale: false,
-      meeting: actors.some((a) => a.mode === "meeting"), office: data.office_name || OFFICES[Math.min(level, OFFICES.length) - 1], sample: data.source === "sample" };
+    const trophies = Math.min(6, (data.history || []).filter((x) => x.kind === "money" || x.kind === "goal" || x.kind === "product").length);
+    return { actors, president, celebrate: wins.length ? wins[wins.length - 1].title : null, confetti: fresh, stale: false, level, stage: stageOf(level), trophies,
+      meeting: actors.some((a) => a.mode === "meeting"), office: data.office_name || STAGES[stageOf(level)].name, sample: data.source === "sample" };
   }
 
   const describe = (a) => {
     if (a.id === "president") return `${a.name}（社長）${{ talking: "：社員に話しかけています", meeting: "：会議に参加しています" }[a.state] || "：社長席にいます"}`;
     const mode = (a.mode === "consult" && { consult: "相談", guidance: "指導", sharing: "情報共有" }[a.kind]) || MODE_JA[a.mode] || LABELS[a.state] || a.state;
     const d = a.since ? new Date(a.since) : null, when = d && !Number.isNaN(d.getTime()) ? `（${d.toLocaleString("ja-JP", { timeZone: "Asia/Tokyo", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })} 時点）` : "";
-    return `${a.name}（${a.role}） ${mode}${a.detail ? "：" + a.detail : ""}${when}`;
+    const by = a.route ? `［${a.route}${a.where ? "・" + a.where : ""}］` : "";
+    return `${a.name}（${a.role}） ${mode}${a.collab ? "（共同作業）" : ""}${a.detail ? "：" + a.detail : ""}${by}${a.also ? "／" + a.also : ""}${when}`;
   };
 
-  // ---------------------------------------------------------------- runtime: where everyone is right now (kept between redraws)
   const RT = { pos: {}, last: 0 };
   const placed = (a) => RT.pos[a.id] || (RT.pos[a.id] = { x: a.home ? a.home.x : a.x, y: a.home ? a.home.y : a.y, face: 1 });
 
@@ -129,7 +152,7 @@
     let best = null, bestD = Infinity;
     for (const a of all) {
       const p = RT.pos[a.id] || a;
-      if (Math.abs(p.x - x) > 22 || y < p.y - 24 || y > p.y + 16) continue;
+      if (Math.abs(p.x - x) > 22 || y < p.y - 26 || y > p.y + 16) continue;
       const d = Math.hypot(p.x - x, (p.y - 8) - y);
       if (d <= bestD) { best = a.id; bestD = d; }
     }
@@ -137,129 +160,226 @@
   }
 
   // ---------------------------------------------------------------- drawing
+  const jstClock = () => { const d = new Date(Date.now() + 9 * 3600000); return { h: d.getUTCHours(), m: d.getUTCMinutes() }; };
+  const skyAt = (h) => (h >= 5 && h < 7 ? ["#ffc9a3", "#ffe4bd", false] : h >= 7 && h < 16 ? ["#7ecbf5", "#c4ebff", false] : h >= 16 && h < 19 ? ["#ff9e6b", "#ffd08a", false] : ["#1f2c57", "#3a4a80", true]);
+
   function draw(ctx, plan, t, selected) {
     const box = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), w, h); };
-    const text = (s, x, y, c, size, align) => { ctx.fillStyle = c; ctx.font = `bold ${size || 7}px "Yu Gothic UI","Meiryo",sans-serif`; ctx.textAlign = align || "center"; ctx.fillText(s, x, y); };
+    const text = (s, x, y, c, size, align) => { ctx.fillStyle = c; ctx.font = `bold ${size || 7}px "DotGothic16","BIZ UDGothic","Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",sans-serif`; ctx.textAlign = align || "center"; ctx.fillText(s, x, y); };
+    const frame = (x, y, w, h, fill, edge) => { box(x + 1, y, w - 2, h, edge); box(x, y + 1, w, h - 2, edge); box(x + 1, y + 1, w - 2, h - 2, fill); };
+    const shadow = (x, y, w) => { box(x - w / 2 + 1, y, w - 2, 3, "#00000024"); box(x - w / 2, y + 1, w, 1, "#00000024"); };
     ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
     ctx.imageSmoothingEnabled = false;
-    // room: wall, windows, wooden floor
-    box(0, 0, W, 34, "#e8dcc0"); box(0, 32, W, 3, "#8a6a45");
-    for (let y = 35; y < H; y += 12) { box(0, y, W, 12, y % 24 === 11 ? "#c79a63" : "#cfa56e"); for (let x = (y % 24) * 2; x < W; x += 48) box(x, y, 1, 12, "#b98c58"); }
-    for (const x of [14, 60, 214]) { box(x, 6, 34, 20, "#8a6a45"); box(x + 2, 8, 30, 16, "#8fd3f4"); box(x + 16, 8, 2, 16, "#8a6a45"); box(x + 5, 11, 7, 3, "#ffffff"); }
-    box(104, 5, 82, 22, "#4a6b52"); text(plan.office, 145, 19, "#f4f1e4", 8);
-    // president desk
-    box(150, 38, 20, 14, "#7a3f3f"); box(132, 50, 56, 12, "#6e4a2c"); box(132, 50, 56, 3, "#8d6240"); text("社長席", 160, 59, "#ffe9b8", 6);
-    // meeting room
-    box(230, 37, 88, 64, "#b7c4cf"); box(230, 37, 88, 2, "#6d7f8f"); box(230, 37, 2, 64, "#6d7f8f"); box(268, 56, 16, 30, "#7d5a3a"); text("会議室", 274, 46, "#33424f", 6);
-    for (const x of [8, 228]) { box(x, 60, 8, 8, "#9b5a35"); box(x - 2, 50, 12, 10, "#3f8f55"); box(x + 1, 46, 6, 6, "#56ad6b"); }
-    // break corner (left) and training room (right)
-    box(0, 214, 122, 66, "#d8c9a6"); box(0, 214, 122, 2, "#8a6a45"); text("休憩", 61, 224, "#4a3d22", 7);
-    box(104, 226, 12, 22, "#5a6572"); box(106, 228, 8, 6, "#9fd3e8"); box(107, 240, 6, 2, "#c0392b");
-    box(14, 256, 86, 10, "#8a5a44"); box(14, 250, 86, 7, "#a56c52");
-    box(200, 214, 120, 66, "#c9d4c2"); box(200, 214, 120, 2, "#5a7a5e"); text("研修室", 260, 224, "#27402c", 7);
-    box(204, 226, 30, 20, "#f4f4ee"); box(204, 226, 30, 2, "#8a8a80"); box(208, 232, 16, 1, "#3f7fd9"); box(208, 236, 22, 1, "#d3534a"); box(208, 240, 12, 1, "#3fa66a");
-    for (const x of TRAINING_SPOTS) { box(x.x - 8, x.y + 2, 16, 5, "#9a6b42"); box(x.x - 3, x.y + 1, 7, 2, "#f4f4ee"); }
+    const stage = STAGES[plan.stage || 0], has = (k) => stage.deco.includes(k), floor = FLOORS[stage.floor], wall = WALLS[stage.wall];
+    const clock = jstClock(), sky = skyAt(clock.h);
+
+    drawFloor(); drawWall(); drawPresidentCorner(); drawMeetingRoom(); drawBreakCorner(); drawTrainingRoom();
 
     const all = [...plan.actors, plan.president];
     const rt = (a) => RT.pos[a.id] || a;
     const away = (a) => { const p = rt(a); return Math.hypot(p.x - a.home.x, p.y - a.home.y) > 3; };
-    for (const a of plan.actors) desk(a.home, a.mode === "working" || a.mode === "busy", t);
-    const order = all.slice().sort((a, b) => rt(a).y - rt(b).y);
-    for (const a of order) {
-      const p = rt(a), seated = SEATED.has(a.anim) && !away(a) && a.id !== "president" || (a.id === "president" && a.anim === "sit" && !away(a));
-      figure(a, p, t, seated);
-      if (a.id === selected) { ctx.strokeStyle = "#e6c04a"; ctx.lineWidth = 1; ctx.strokeRect(Math.round(p.x) - 22.5, Math.round(p.y) - 25.5, 45, 42); }
+    const items = [];  // painted from the back to the front
+    DESKS.forEach((d, i) => {
+      const a = plan.actors[i];
+      if (a) items.push({ y: a.home.y + 1, fn: () => desk(a.home, a.mode === "working" || (a.mode === "busy" && !a.still), t, a, !away(a)) });
+      else if (i < plan.actors.length + 2 && plan.stage > 0) items.push({ y: d.y + 1, fn: () => desk(d, false, t, null, false) });
+      else if (plan.stage === 0 && i % 4 === 3) items.push({ y: d.y, fn: () => crate(d.x, d.y) });
+    });
+    items.push({ y: BOSS.y + 1, fn: () => bossDesk(t) });
+    items.push({ y: 122, fn: meetingTable });
+    items.push({ y: 112, fn: aisle });
+    if (has("cat")) items.push({ y: 278, fn: () => cat(t) });
+    for (const a of all) {
+      const p = rt(a), seated = a.id === "president" ? a.anim === "sit" && !away(a) : SEATED.has(a.anim) && !away(a);
+      items.push({ y: p.y, fn: () => figure(a, p, t, seated) });
     }
+    items.sort((a, b) => a.y - b.y).forEach((x) => x.fn());
+
     const placedPlates = [];  // name plates after every figure; one that would cover another moves down (never hides a name)
-    for (const a of order) {
+    for (const a of all.slice().sort((a, b) => rt(a).y - rt(b).y)) {
       const p = rt(a), w = Math.min(42, 10 + 8 * [...String(a.name)].length);  // as wide as the name needs, 42 at most
       let ly = p.y + 14;
       for (let tries = 0; tries < 4 && placedPlates.some((r) => Math.abs(r.x - p.x) < (r.w + w) / 2 && Math.abs(r.y - ly) < 9); tries++) ly += 9;
       ly = Math.min(ly, H - 3);
       const px = Math.min(W - w / 2, Math.max(w / 2, p.x));  // never cut by the edge of the picture
       placedPlates.push({ x: p.x, y: ly, w });
-      box(px - w / 2, ly - 7, w, 9, a.id === "president" ? "#7a3f3fe6" : "#000000b3"); text([...String(a.name)].length > 4 ? [...String(a.name)].slice(0, 3).join("") + "…" : String(a.name), px, ly, "#ffffff", 7);
+      box(px - w / 2, ly - 7, w, 9, a.id === "president" ? "#7a3f3fe6" : "#000000b3");
+      box(px - w / 2 + 1, ly + 2, w - 2, 1, a.id === "president" ? "#f3c846" : "#ffffff55");
+      text([...String(a.name)].length > 4 ? [...String(a.name)].slice(0, 3).join("") + "…" : String(a.name), px, ly, "#ffffff", 7);
     }
-    for (const a of order) if (a.bubble) bubble(a, rt(a), t);
+    for (const a of all) {
+      const p = rt(a);
+      if (a.bubble) bubble(a, p, t);
+      if (a.gain > 0) { const k = (t * 0.55 + seat(a.id) * 0.13) % 1; if (k < 0.7) { text(`+${a.gain}`, p.x + 1, p.y - 20 - k * 16, "#3b241c", 8); text(`+${a.gain}`, p.x, p.y - 21 - k * 16, "#ffe45c", 8); } }
+      if (a.id === selected) {
+        ctx.strokeStyle = "#ffd24a"; ctx.lineWidth = 1; ctx.strokeRect(Math.round(p.x) - 14.5, Math.round(p.y) - 23.5, 29, 40);
+        const hop = Math.floor(t * 4) % 2;
+        box(p.x - 3, p.y - 32 - hop, 7, 3, "#3b241c"); box(p.x - 2, p.y - 31 - hop, 5, 2, "#ffd24a"); box(p.x - 1, p.y - 29 - hop, 3, 2, "#ffd24a"); box(p.x, p.y - 27 - hop, 1, 1, "#ffd24a");
+      }
+    }
     if (plan.celebrate) {
-      if (plan.confetti) for (let i = 0; i < 24; i++) box((i * 37 + t * 40) % W, 36 + ((i * 53 + t * 70) % 60), 2, 2, ["#e0455e", "#2f9e6a", "#f2c230", "#3f7fd9"][i % 4]);  // only on the day itself
-      box(60, 92, 200, 11, "#fff3c4"); text("お祝い: " + plan.celebrate, 160, 100, "#7a4b00", 7);
+      if (plan.confetti) for (let i = 0; i < 40; i++) box((i * 37 + t * 30) % W, 20 + ((i * 53 + t * (40 + (i % 5) * 9)) % 250), 2, 3, ["#ff5d73", "#42c88a", "#ffd24a", "#55a4ff", "#c78bff"][i % 5]);  // only on the day itself
+      frame(16, 152, 208, 14, "#fff3c4", "#b7791f"); text("お祝い: " + plan.celebrate, 120, 162, "#7a4b00", 8);
     }
-    if (plan.sample) { box(0, 0, 100, 10, "#ffcc33"); text("サンプル（架空）", 50, 8, "#111111", 7); }
+    if (clock.h >= 19 || clock.h < 5) box(0, 0, W, H, "#1a244814");  // the evening light
+    if (plan.sample) { box(86, 0, 68, 8, "#ffcc33"); text("サンプル（架空）", 120, 7, "#111111", 7); }
 
-    function desk(d, lit, tt) {
-      box(d.x - 18, d.y - 3, 36, 8, "#9a6b42"); box(d.x - 18, d.y - 3, 36, 2, "#b5855a");
-      box(d.x + 7, d.y - 13, 11, 9, "#3b4250"); box(d.x + 8, d.y - 12, 9, 7, lit ? "#9fe3ff" : "#222831");
-      if (lit) box(d.x + 9, d.y - 11 + (Math.floor(tt * 4) % 3) * 2, 5, 1, "#1f6f8b");
-      box(d.x + 11, d.y - 4, 3, 2, "#3b4250");
+    // ------------------------------------------------------------ scenery
+    function drawFloor() {
+      box(0, 58, W, H - 58, floor[0]);
+      if (stage.floor === "concrete") { for (let i = 0; i < 46; i++) box((i * 67) % W, 66 + ((i * 41) % (H - 70)), 2 + (i % 3), 1, floor[i % 2 ? 1 : 2]); box(30, 238, 26, 1, floor[2]); box(55, 239, 14, 1, floor[2]); }
+      else if (stage.floor === "marble") { for (let y = 58; y < H; y += 20) for (let x = 0; x < W; x += 20) if (((x + y - 58) / 20) % 2) box(x, y, 20, 20, floor[1]); for (let y = 58; y < H; y += 20) box(0, y, W, 1, floor[2]); }
+      else if (stage.floor === "parquet") { for (let y = 58, r = 0; y < H; y += 12, r++) for (let x = 0, c = 0; x < W; x += 24, c++) { if ((r + c) % 2) { box(x, y, 24, 12, floor[1]); for (let k = 6; k < 24; k += 6) box(x + k, y, 1, 12, floor[2]); } else for (let k = 4; k < 12; k += 4) box(x, y + k, 24, 1, floor[2]); } }
+      else for (let y = 58, r = 0; y < H; y += 10, r++) { if (r % 2) box(0, y, W, 10, floor[1]); box(0, y + 9, W, 1, floor[2]); for (let x = (r * 29) % 52; x < W; x += 52) box(x, y, 1, 9, floor[2]); }
+      if (has("carpet")) { box(42, 108, 28, 52, "#a8323f"); box(44, 108, 2, 52, "#f3c846"); box(66, 108, 2, 52, "#f3c846"); }
+      if (has("rug")) { frame(6, 100, 100, 18, "#d9685c", "#a8433c"); box(12, 104, 88, 1, "#f6c9a8"); box(12, 112, 88, 1, "#f6c9a8"); }
+    }
+    function drawWall() {
+      box(0, 0, W, 56, wall[0]);
+      if (stage.wall === "brick") { for (let y = 0, r = 0; y < 56; y += 7, r++) { box(0, y + 6, W, 1, wall[2]); for (let x = (r % 2) * 9; x < W; x += 18) box(x, y, 1, 6, wall[2]); } }
+      else for (let x = 4; x < W; x += 12) box(x, 0, 5, 56, wall[1]);
+      box(0, 54, W, 4, wall[2]); box(0, 58, W, 3, "#00000022");
+      const wins = plan.stage === 0 ? [[170, 12, 40]] : plan.stage === 1 ? [[12, 10, 42], [176, 10, 42]] : plan.stage >= 4 ? [[8, 8, 66], [166, 8, 66]] : [[12, 10, 46], [182, 10, 46]];
+      wins.forEach(([x, y, w], n) => window_(x, y, w, 32, n));
+      const title = [...String(plan.office)].slice(0, 12).join(""), sw = Math.max(64, 10 + title.length * 9);
+      frame(120 - sw / 2, 9, sw, 16, "#2f6b4f", "#3b241c"); box(120 - sw / 2 + 3, 12, sw - 6, 1, "#ffffff30"); text(title, 120, 20, "#fff6d8", 8);
+      // the clock shows the real time in Japan
+      frame(112, 27, 17, 17, "#fffaf0", "#3b241c");
+      const hand = (a, len, c) => { for (let i = 1; i <= len; i++) box(120 + Math.round(Math.sin(a) * i), 35 - Math.round(Math.cos(a) * i), 1, 1, c); };
+      hand((clock.h % 12 + clock.m / 60) * Math.PI / 6, 4, "#3b241c"); hand(clock.m * Math.PI / 30, 6, "#d8484c"); box(120, 35, 1, 1, "#3b241c");
+      if (has("poster")) { frame(66, 24, 22, 24, "#fff0d0", "#8a5f3d"); box(70, 40, 4, 5, "#4f90e8"); box(76, 35, 4, 10, "#4cb878"); box(82, 29, 4, 16, "#e2605a"); }
+      if (has("shelf")) { box(140, 46, 26, 2, "#8a5f3d"); for (let i = 0; i < 8; i++) box(141 + i * 3, 36 + (i % 3), 2, 10 - (i % 3), ["#e2605a", "#4f90e8", "#f2c53d", "#4cb878"][i % 4]); }
+      for (let i = 0; i < (plan.trophies || 0); i++) { const x = 90 + i * 9 > 108 ? 132 + (i - 3) * 9 : 90 + i * 9; box(x, 43, 7, 2, "#8a5f3d"); box(x + 2, 40, 3, 3, "#f3c846"); box(x + 1, 36, 5, 4, "#f3c846"); box(x + 2, 36, 1, 2, "#fff3b0"); }
+      if (has("gold")) { box(0, 52, W, 2, "#f3c846"); }
+    }
+    function window_(x, y, w, h, n) {
+      frame(x - 2, y - 2, w + 4, h + 5, "#8a5f3d", "#3b241c"); box(x, y, w, h, sky[0]); box(x, y + h - 12, w, 12, sky[1]);
+      if (sky[2]) { for (let i = 0; i < 7; i++) if (Math.floor(t * 2 + i) % 5) box(x + 3 + ((i * 13 + n * 5) % (w - 6)), y + 2 + ((i * 7) % 12), 1, 1, "#fff6c8"); box(x + w - 10, y + 4, 5, 5, "#fff3b8"); box(x + w - 12, y + 3, 4, 4, sky[0]); }
+      else { const cx = ((t * (3 + n) + n * 31) % (w + 24)) - 20; const l = Math.max(0, cx), r = Math.min(w, cx + 18); if (r > l) { box(x + l, y + 7, r - l, 4, "#ffffff"); const l2 = Math.max(0, cx + 4), r2 = Math.min(w, cx + 13); if (r2 > l2) box(x + l2, y + 4, r2 - l2, 3, "#ffffff"); } }
+      if (has("city")) for (let i = 0, bx = x; bx < x + w - 4; i++, bx += 8) { const bh = 8 + ((i * 7 + n * 5) % 13), bw = Math.min(7, x + w - bx); box(bx, y + h - bh, bw, bh, sky[2] ? "#141c3a" : "#8fa9c9"); for (let wy = y + h - bh + 2; wy < y + h - 2; wy += 4) box(bx + 2, wy, 2, 2, sky[2] && (i + wy) % 3 ? "#ffd75e" : "#ffffff66"); }
+      else box(x, y + h - 4, w, 4, sky[2] ? "#1f3a2c" : "#7fc46a");
+      box(x + w / 2 - 1, y, 2, h, "#8a5f3d"); box(x - 3, y + h + 2, w + 6, 2, "#b5835a");
+    }
+    function plant(x, y, tt) {
+      const sway = Math.floor(tt * 1.3) % 2;
+      shadow(x + 5, y + 9, 14); box(x + 1, y + 2, 9, 8, "#c8704a"); box(x, y + 1, 11, 2, "#e08a60");
+      box(x + 3 + sway, y - 13, 5, 5, "#58bb6e"); box(x - 2, y - 8, 7, 6, "#3f9d58"); box(x + 6, y - 9, 7, 6, "#4cb064"); box(x + 3, y - 5, 5, 7, "#2f8a52"); box(x + 4 + sway, y - 11, 2, 2, "#9ee0a6");
+    }
+    function crate(x, y) { shadow(x, y + 8, 20); box(x - 9, y - 6, 18, 15, "#b07b4a"); box(x - 9, y - 6, 18, 2, "#d09a66"); box(x - 9, y + 1, 18, 1, "#7d5130"); box(x - 1, y - 6, 2, 15, "#7d5130"); }
+    function drawPresidentCorner() {
+      box(BOSS.x - 8, BOSS.y - 27, 17, 22, "#8f3a44"); box(BOSS.x - 6, BOSS.y - 29, 13, 3, "#8f3a44"); box(BOSS.x - 6, BOSS.y - 25, 13, 2, "#c25a62");  // the president's chair
+      if (has("plant")) plant(6, 76, t);
+      if (has("lamp")) { box(104, 66, 2, 24, "#6b5a4a"); box(99, 58, 12, 9, "#ffe9a8"); box(100, 56, 10, 3, "#f3c846"); box(96, 90, 18, 3, "#0000001e"); }
+    }
+    function bossDesk() {
+      const x = BOSS.x, y = BOSS.y;
+      shadow(x, y + 13, 58); box(x - 28, y - 2, 56, 5, "#a8683c"); box(x - 28, y - 2, 56, 1, "#d99a63"); box(x - 27, y + 3, 54, 10, "#7f4a2a"); box(x - 24, y + 5, 20, 6, "#935a35"); box(x + 4, y + 5, 20, 6, "#935a35");
+      box(x - 8, y + 5, 16, 6, "#f3c846"); text("社長", x, y + 10, "#5a3412", 6);
+      box(x + 12, y - 8, 12, 7, "#4a5266"); box(x + 13, y - 7, 10, 5, "#8fe0ff"); box(x + 17, y - 1, 2, 1, "#4a5266");
+      box(x - 24, y - 5, 8, 4, "#fffaf0"); box(x - 23, y - 4, 6, 1, "#9aa4b8"); box(x - 14, y - 6, 3, 5, "#4f90e8");
+    }
+    function drawMeetingRoom() {
+      frame(139, 62, 101, 94, plan.stage === 0 ? "#d8cdb8" : "#cfe6ee", "#7f9aa8"); box(140, 62, 99, 2, "#ffffff90");
+      box(143, 66, 2, 86, "#ffffff66"); box(147, 66, 1, 86, "#ffffff44");
+      frame(168, 64, 42, 20, "#fffdf6", "#6d7f8f"); text("会議室", 189, 72, "#44596a", 6); box(173, 75, 20, 1, "#4f90e8"); box(173, 78, 30, 1, "#e2605a"); box(196, 75, 8, 1, "#4cb878");
+    }
+    function meetingTable() {
+      for (const [cx, cy] of [[181, 98], [199, 98], [181, 138], [199, 138]]) { box(cx - 5, cy - 8, 11, 9, "#7f9aa8"); box(cx - 4, cy - 7, 9, 2, "#a9c3cf"); }  // the chairs
+      shadow(190, 133, 42); box(171, 104, 38, 22, "#c68a56"); box(173, 102, 34, 2, "#c68a56"); box(173, 104, 34, 1, "#eab482"); box(171, 126, 38, 5, "#8a5434"); box(175, 131, 4, 4, "#6e4228"); box(201, 131, 4, 4, "#6e4228");
+      box(176, 108, 9, 6, "#fffaf0"); box(193, 115, 9, 6, "#fffaf0"); box(189, 107, 4, 4, "#e2605a"); box(178, 117, 4, 4, "#4f90e8"); box(188, 118, 3, 3, "#58bb6e");
+    }
+    function aisle() {  // between the president and the meeting room
+      if (plan.stage === 0) { crate(124, 108); return; }
+      shadow(124, 122, 20); box(116, 98, 17, 25, "#8a5f3d"); for (let r = 0; r < 3; r++) { box(117, 100 + r * 8, 15, 6, "#5c3f2a"); for (let i = 0; i < 5; i++) box(118 + i * 3, 101 + r * 8, 2, 5, ["#e2605a", "#4f90e8", "#f2c53d", "#4cb878", "#9d78dc"][(i + r * 2) % 5]); }
+      if (has("aquarium")) { frame(114, 70, 22, 16, "#7fd0f0", "#3b241c"); const k = Math.round(Math.sin(t) * 5); box(124 + k, 77, 4, 2, "#ff9a3c"); box(119 - k / 2, 81, 3, 2, "#ff6d86"); box(116, 84, 18, 1, "#4cb064"); box(114, 86, 22, 4, "#8a5f3d"); }
+      else if (has("plant")) plant(119, 74, t + 1);
+    }
+    function drawBreakCorner() {
+      frame(1, 276, 112, 71, plan.stage === 0 ? "#bcae94" : "#f3d9a4", "#a87c4c"); box(3, 278, 108, 1, "#ffffff70");
+      frame(34, 273, 46, 11, "#8a5f3d", "#3b241c"); text("休憩室", 57, 281, "#fff3d0", 7);
+      if (plan.stage === 0) { box(92, 292, 12, 14, "#7e8694"); box(94, 289, 8, 3, "#555d6b"); box(88, 306, 20, 3, "#8a5f3d"); }
+      else { frame(90, 281, 18, 30, "#d8484c", "#3b241c"); box(93, 285, 12, 8, "#9fe0f5"); box(95, 296, 8, 6, "#3b241c"); box(97, 298, 4, 4, "#fffaf0"); box(94, 304, 2, 2, "#ffd24a"); box(99, 304, 2, 2, "#58bb6e"); }
+      const s = Math.floor(t * 2) % 3; box(98, 276 - s, 2, 3, "#ffffffaa");
+      shadow(47, 342, 84); box(6, 322, 82, 10, "#5a8fd0"); box(6, 322, 82, 2, "#86b4ea"); box(6, 332, 82, 9, "#4577b4"); box(2, 326, 6, 16, "#3c68a0"); box(86, 326, 6, 16, "#3c68a0"); box(46, 324, 1, 16, "#3c68a0");
+    }
+    function drawTrainingRoom() {
+      frame(116, 276, 123, 71, plan.stage === 0 ? "#bfbaa8" : "#cfe3bd", "#6f9060"); box(118, 278, 119, 1, "#ffffff70");
+      frame(154, 273, 46, 11, "#3f6e4c", "#3b241c"); text("研修室", 177, 281, "#eaffd8", 7);
+      frame(120, 286, 36, 20, "#2f5b45", "#8a5f3d"); box(124, 290, 16, 1, "#ffffff"); box(124, 294, 26, 1, "#ffd24a"); box(124, 298, 20, 1, "#ffffffaa");
+      for (const p of TRAINING_SPOTS) { box(p.x - 13, p.y + 2, 26, 3, "#c98e5a"); box(p.x - 12, p.y + 5, 24, 4, "#9a6a40"); box(p.x - 5, p.y + 2, 9, 2, "#fffaf0"); }
+    }
+    function cat(tt) {  // the office cat is scenery
+      const span = 190, k = (tt * 7) % (span * 2), x = Math.round(24 + (k < span ? k : span * 2 - k)), dir = k < span ? 1 : -1, step = Math.floor(tt * 5) % 2, y = 271;
+      const X = (dx, w) => (dir > 0 ? x + dx : x - dx - w);
+      shadow(x, y + 6, 14); box(X(-6, 10), y, 10, 5, "#f2a55c"); box(X(2, 7), y - 4, 7, 7, "#f2a55c"); box(X(2, 2), y - 6, 2, 2, "#f2a55c"); box(X(7, 2), y - 6, 2, 2, "#f2a55c");
+      box(X(5, 1), y - 2, 1, 1, "#3b241c"); box(X(7, 1), y - 2, 1, 1, "#3b241c"); box(X(-8, 2), y - 3 + step, 2, 5, "#f2a55c"); box(X(-5, 2), y + 5, 2, 2 - step, "#c97c3c"); box(X(1, 2), y + 5, 2, 1 + step, "#c97c3c"); box(X(-3, 3), y, 3, 1, "#c97c3c");
+    }
+    function prop(name, x, y) {  // what lies on each desk shows whose it is
+      if (name === "trophy") { box(x + 1, y - 7, 6, 4, "#f3c846"); box(x + 3, y - 3, 2, 2, "#f3c846"); box(x + 2, y - 1, 4, 1, "#8a5f3d"); }
+      else if (name === "board") { box(x, y - 7, 7, 7, "#8a5f3d"); box(x + 1, y - 6, 5, 5, "#fffaf0"); box(x + 2, y - 5, 3, 1, "#4cb878"); box(x + 2, y - 3, 3, 1, "#9aa4b8"); }
+      else if (name === "lens") { box(x + 1, y - 7, 5, 5, "#454b5c"); box(x + 2, y - 6, 3, 3, "#9fe0f5"); box(x + 5, y - 2, 2, 2, "#8a5f3d"); }
+      else if (name === "coins") { box(x, y - 3, 4, 3, "#f3c846"); box(x + 4, y - 6, 4, 6, "#f3c846"); box(x + 4, y - 4, 4, 1, "#c99a24"); box(x, y - 2, 4, 1, "#c99a24"); }
+      else if (name === "plan") { box(x, y - 5, 8, 5, "#4f7fc4"); box(x + 1, y - 4, 4, 1, "#ffffff"); box(x + 3, y - 2, 4, 1, "#ffffff"); }
+      else if (name === "palette") { box(x, y - 5, 8, 5, "#f0dcc0"); box(x + 1, y - 4, 2, 2, "#e2605a"); box(x + 3, y - 4, 2, 2, "#4f90e8"); box(x + 5, y - 3, 2, 2, "#4cb878"); }
+      else if (name === "laptop") { box(x, y - 6, 8, 5, "#4a5266"); box(x + 1, y - 5, 6, 3, "#8ff0b0"); box(x, y - 1, 9, 1, "#9aa4b8"); }
+      else if (name === "check") { box(x + 1, y - 7, 6, 7, "#fffaf0"); box(x + 2, y - 5, 1, 1, "#2f8a52"); box(x + 3, y - 4, 1, 1, "#2f8a52"); box(x + 4, y - 5, 1, 1, "#2f8a52"); box(x + 5, y - 6, 1, 1, "#2f8a52"); }
+      else if (name === "lock") { box(x + 2, y - 8, 4, 4, "#9aa4b8"); box(x + 3, y - 7, 2, 3, "#c98e5a"); box(x + 1, y - 5, 6, 5, "#f3c846"); box(x + 3, y - 3, 2, 2, "#3b241c"); }
+      else if (name === "books") { box(x, y - 2, 9, 2, "#e2605a"); box(x + 1, y - 4, 8, 2, "#4cb878"); box(x, y - 6, 8, 2, "#4f90e8"); }
+      else if (name === "horn") { box(x, y - 4, 3, 3, "#454b5c"); box(x + 3, y - 5, 3, 5, "#f08b3e"); box(x + 6, y - 7, 2, 8, "#f08b3e"); }
+      else if (name === "server") { box(x + 1, y - 9, 6, 9, "#454b5c"); box(x + 2, y - 8, 4, 1, "#8ff0b0"); box(x + 2, y - 5, 4, 1, "#8ff0b0"); box(x + 2, y - 2, 4, 1, "#ffd24a"); }
+      else if (name === "heart") { box(x + 1, y - 5, 2, 2, "#ff6d86"); box(x + 4, y - 5, 2, 2, "#ff6d86"); box(x + 1, y - 4, 5, 2, "#ff6d86"); box(x + 2, y - 2, 3, 1, "#ff6d86"); box(x + 3, y - 1, 1, 1, "#ff6d86"); }
+    }
+    function desk(d, lit, tt, a, present) {
+      shadow(d.x, d.y + 9, 44);
+      box(d.x - 21, d.y - 1, 42, 4, "#dda268"); box(d.x - 21, d.y - 1, 42, 1, "#f6c995"); box(d.x - 20, d.y + 3, 40, 6, "#b2764a"); box(d.x - 20, d.y + 8, 3, 2, "#7d5130"); box(d.x + 17, d.y + 8, 3, 2, "#7d5130");
+      if (!a) { box(d.x - 6, d.y - 5, 12, 4, "#8892a8"); return; }
+      box(d.x + 11, d.y - 10, 10, 8, "#4a5266"); box(d.x + 12, d.y - 9, 8, 6, lit ? "#a8ecff" : "#2b3142"); box(d.x + 15, d.y - 2, 2, 2, "#4a5266");
+      if (lit) { const k = Math.floor(tt * 4) % 3; box(d.x + 13, d.y - 8 + k * 2, 5, 1, "#1f7d9b"); if (present) box(d.x + 9, d.y - 7, 2, 4, "#a8ecff55"); }
+      if (present && lit) box(d.x - 5, d.y, 10, 2, "#596077");
+      prop((Pixel.ROLE_STYLE[a.id] || {}).prop, d.x - 20, d.y + 1);
     }
     function figure(a, p, tt, seated) {
-      const L = a.look || {}, skin = PALETTE.skin[L.skin] || PALETTE.skin.light, hair = PALETTE.hair_color[L.hair_color] || PALETTE.hair_color.black;
-      const shirt = PALETTE.shirt[L.shirt] || PALETTE.shirt.blue, T = TRAITS[a.trait] || TRAITS.meticulous;
-      const ph = tt * 6 * T.tempo, beat = Math.floor(ph) % 2, slow = Math.floor(tt * 3 * T.tempo) % 2;
-      const walking = away(a) || (RT.moving && RT.moving.has(a.id));
+      const T = TRAITS[a.trait] || TRAITS.meticulous, ph = tt * 5 * T.tempo + seat(a.id) * 0.7, beat = Math.floor(ph) % 2, slow = Math.floor(tt * 2.5 * T.tempo) % 2;
+      const walking = (RT.moving && RT.moving.has(a.id)) || Math.hypot(p.x - a.tx, p.y - a.ty) > 3;  // on the way; standing still once there
       const anim = walking ? (a.mode === "busy" || T.walk > 50 ? "run" : "walk") : a.anim;
-      let x = Math.round(p.x) - (seated ? 4 : 0), y = Math.round(p.y);
-      let bob = 0, armL = 0, armR = 0, head = 0, legs = 0, lean = 0;
-      if (seated) {
-        if (anim === "type") armR = beat ? 1 : 0;
-        if (anim === "nap") { head = 6; y += 2; }
-        if (anim === "despair") { head = 5; armL = -6; armR = -6; if (T.trouble === "shake") x += beat ? 2 : -2; if (T.trouble === "stomp") bob = beat ? -3 : 0; if (T.trouble === "freeze") head = 7; }
-        if (anim === "idea") { armR = -2; head = slow ? 0 : -1; }
-        if (anim === "cheer") { const hop = T.done === "jump" ? (beat ? -5 : 0) : T.done === "slow" ? (slow ? -3 : 0) : T.done === "pump" ? (beat ? -4 : -2) : (beat ? -2 : 0); armL = -9; armR = T.done === "nod" ? -3 : -9; bob = hop; }
-        if (anim === "listen") head = slow ? 1 : 0;
-        if (anim === "cautiousLook") head = 0;
-      } else {
-        if (anim === "walk" || anim === "run") { legs = beat ? 2 : -2; armL = beat ? -2 : 2; armR = -armL; bob = anim === "run" && beat ? -1 : 0; lean = anim === "run" ? 1 : 0; }
-        if (anim === "talk") { armR = beat ? -4 : -1; bob = beat ? -1 : 0; }
-        if (anim === "wait") { bob = slow && T.trouble === "stomp" ? -1 : 0; armL = 0; }
-        if (anim === "run") { legs = beat ? 3 : -3; armL = beat ? -3 : 3; armR = -armL; bob = beat ? -2 : 0; x += beat ? 1 : -1; }
-        if (anim === "coffee") armR = Math.floor(tt * 1.2) % 3 === 0 ? -6 : -2;
-        if (anim === "study") { armL = -2; armR = -2; head = 1; }
-        if (anim === "teach") { armR = beat ? -8 : -5; }
-        if (anim === "rest") { bob = 4; }
-      }
+      let x = Math.round(p.x), y = Math.round(p.y), pose = "stand", expr = "normal", bob = 0, flip = false;
+      const blink = (tt + seat(a.id) * 0.61) % 4.3 < 0.16;
+      if (anim === "walk" || anim === "run") { pose = beat ? "walkA" : "walkB"; flip = p.face < 0; bob = beat ? -1 : 0; if (anim === "run") { expr = "focus"; bob = beat ? -2 : 0; x += beat ? 1 : -1; } else if (a.mode === "awaiting_approval") expr = "think"; }
+      else if (anim === "type") { pose = beat ? "typeA" : "typeB"; expr = a.mode === "working" ? (Math.floor(tt / 3 + seat(a.id)) % 3 ? "focus" : "normal") : "normal"; }
+      else if (anim === "nap") { pose = "sit"; expr = "sleep"; y += 1 + (Math.floor(tt) % 2); }
+      else if (anim === "despair") { pose = "sit"; expr = "trouble"; y += 2; if (T.trouble === "shake") x += beat ? 1 : -1; if (T.trouble === "stomp") bob = beat ? -2 : 0; }
+      else if (anim === "idea") { pose = "sit"; expr = slow ? "surprised" : "happy"; bob = slow ? -1 : 0; }
+      else if (anim === "cheer") { pose = beat ? "cheerA" : "cheerB"; expr = "happy"; bob = T.done === "jump" ? (beat ? -4 : 0) : T.done === "slow" ? (slow ? -2 : 0) : T.done === "pump" ? (beat ? -3 : -1) : (beat ? -1 : 0); }
+      else if (anim === "sit") { pose = "sit"; expr = slow && a.id === "president" ? "normal" : "happy"; }
+      else if (anim === "listen") { pose = "sit"; expr = "normal"; y += slow ? 1 : 0; }
+      else if (anim === "study") { pose = beat ? "typeA" : "sit"; expr = slow ? "think" : "focus"; }
+      else if (anim === "rest") { pose = "sit"; expr = slow ? "sleep" : "happy"; y += 1; }
+      else if (anim === "talk") { pose = Math.floor(tt * 1.3 + seat(a.id)) % 3 === 0 ? "wave" : "stand"; expr = beat ? "happy" : "normal"; bob = beat ? -1 : 0; flip = p.face < 0; }
+      else if (anim === "teach") { pose = "wave"; expr = beat ? "happy" : "focus"; }
+      else if (anim === "coffee") { pose = "hold"; expr = Math.floor(tt * 0.8) % 3 === 0 ? "happy" : "normal"; }
+      else if (anim === "wait") { expr = a.bubble === "report" ? "happy" : slow ? "think" : "normal"; bob = slow && T.trouble === "stomp" ? -1 : 0; }
+      if (blink && expr === "normal") expr = "sleep";
+      if (a.id === selected && (expr === "normal" || expr === "think")) expr = "happy";
       y += bob;
-      const flip = p.face < 0 ? -1 : 1, X = (dx, w) => (flip > 0 ? x + dx : x - dx - w + 1);
-      if (!seated && anim !== "rest") { box(X(-4, 3), y - 1 + (legs > 0 ? 0 : 0), 3, 7 + (legs > 0 ? -1 : 0), "#34405c"); box(X(1, 3), y - 1, 3, 7 + (legs < 0 ? -1 : 0), "#34405c"); if (legs) box(X(legs > 0 ? 3 : -5, 2), y + 5, 2, 1, "#222831"); }
-      if (anim === "rest") { box(X(-5, 10), y - 1, 10, 3, "#34405c"); }
-      box(X(-5 + lean, 10), y - 10, 10, 10, shirt);
-      if (a.id === "president") {
-        const out = L.outfit || "suit";
-        if (out === "suit") { box(X(-5, 3), y - 10, 3, 10, "#2b2f3a"); box(X(2, 3), y - 10, 3, 10, "#2b2f3a"); box(X(-1, 2), y - 9, 2, 6, "#b3383a"); }
-        if (out === "jacket") { box(X(-5, 2), y - 10, 2, 10, "#6a4b32"); box(X(3, 2), y - 10, 2, 10, "#6a4b32"); }
-      }
-      box(X(-7, 2), y - 8 + Math.max(armL, -9) * 0 + (armL < -5 ? armL + 4 : 0), 2, 6, shirt);
-      box(X(5, 2), y - 8 + (armR + (armR < -5 ? 4 : 0)), 2, 6, shirt);
-      box(X(-7, 2), y - 2 + (armL < -5 ? armL + 4 : 0), 2, 2, skin); box(X(5, 2), y - 2 + armR + (armR < -5 ? 4 : 0), 2, 2, skin);
-      const hy = y - 18 + head;
-      box(X(-4, 8), hy, 8, 8, skin);
-      if (anim === "nap") { box(X(-2, 1), hy + 3, 1, 1, "#222222"); box(X(1, 1), hy + 3, 1, 1, "#222222"); } else { box(X(-2, 1), hy + 3, 1, 2, "#222222"); box(X(1, 1), hy + 3, 1, 2, "#222222"); }
-      if (anim === "despair") box(X(-1, 3), hy + 6, 3, 1, "#7a3b3b");
-      if (anim === "cheer" || anim === "idea") box(X(-1, 3), hy + 5, 3, 1, "#b04646");
-      if (L.hair !== "bald") box(X(-5, 10), hy - 2, 10, 4, hair);
-      if (L.hair === "short") box(X(-5, 1), hy + 1, 1, 3, hair);
-      if (L.hair === "long") { box(X(-6, 2), hy, 2, 11, hair); box(X(4, 2), hy, 2, 11, hair); }
-      if (L.hair === "bob") { box(X(-6, 2), hy, 2, 7, hair); box(X(4, 2), hy, 2, 7, hair); }
-      if (L.hair === "spiky") for (const dx of [-5, -1, 3]) box(X(dx, 2), hy - 4, 2, 2, hair);
-      if (L.hair === "ponytail") { box(X(5, 3), hy, 3, 3, hair); box(X(6, 2), hy + 3, 2, 6, hair); }
-      if (L.accessory === "glasses") { box(X(-3, 3), hy + 2, 3, 1, "#1b1b1b"); box(X(1, 3), hy + 2, 3, 1, "#1b1b1b"); box(X(0, 1), hy + 3, 1, 1, "#1b1b1b"); }
-      if (L.accessory === "headset") { box(X(-6, 2), hy + 1, 2, 4, "#222831"); box(X(-5, 10), hy - 3, 10, 1, "#222831"); box(X(-5, 4), hy + 6, 4, 1, "#222831"); }
-      if (L.accessory === "cap") { box(X(-5, 10), hy - 3, 10, 3, shirt); box(X(3, 5), hy, 5, 1, shirt); }
-      if (anim === "coffee") { const cx = X(6, 3); box(cx, y - 8 + (armR < -4 ? -4 : 0), 3, 3, "#f4f4ee"); box(cx + 1, y - 11 + (armR < -4 ? -4 : 0) - (beat ? 1 : 0), 1, 2, "#ffffffaa"); }
-      if (anim === "study" || (anim === "listen" && a.mode === "training")) box(X(-3, 7), y - 3, 7, 4, "#f4f4ee");
+      if (!seated) shadow(x, Math.round(p.y) + 4, 14);
+      const sprite = Pixel.compose(a.look, { expr, pose, role: a.id === "president" ? null : a.id, president: a.id === "president" });
+      const lift = seated && !(a.id !== "president" && a.mode === "idle" && anim === "rest") ? 3 : 0;  // at a desk the whole face shows above it
+      Pixel.paint(ctx, sprite, x - 10, y - 21 - lift, { flip, maxY: seated ? 23 + (lift ? 1 : 0) : undefined });
+      if (anim === "coffee") { const k = Math.floor(tt * 3) % 3; box(x + 5, y - 11 - k, 1, 2, "#ffffffcc"); box(x + 7, y - 13 - ((k + 1) % 3), 1, 2, "#ffffff99"); }
+      if (anim === "study") { box(x - 4, y - 2, 9, 3, "#fffaf0"); box(x, y - 2, 1, 3, "#9aa4b8"); }
     }
     function bubble(a, p, tt) {
       const kind = a.bubble;
-      const spec = { error: ["×", "#d3342b", "#ffffff"], approval: ["！", "#ffcc33", "#111111"], report: ["納", "#ffffff", "#1d4ed8"], talk: ["談", "#e2f2e6", "#1d5a34"], meet: ["会", "#dbe7f5", "#1f3f66"],
-        done: ["★", "#fff3c4", "#b7791f"], zzz: ["Z", "#e8f0ff", "#3b5ea8"], idea: ["発", "#fff3c4", "#7a4b00"], busy: ["忙", "#e6f4ff", "#2a6fb0"], learn: ["本", "#efe6ff", "#4a2f80"] }[kind];
+      const spec = { error: ["×", "#e2453b", "#ffffff"], approval: ["！", "#ffd24a", "#3b241c"], report: ["納", "#ffffff", "#1d4ed8"], talk: ["談", "#e2f7e8", "#1d6a3c"], meet: ["会", "#deecff", "#1f3f66"],
+        done: ["★", "#fff3c4", "#c7810f"], zzz: ["Z", "#e8f0ff", "#3b5ea8"], idea: ["発", "#fff3c4", "#7a4b00"], busy: ["忙", "#e6f4ff", "#2a6fb0"], together: ["共", "#d9f2ff", "#0f5f8a"], unknown: ["？", "#e9e4dc", "#6f6258"], learn: ["本", "#f0e6ff", "#4a2f80"] }[kind];
       if (!spec) return;
-      const wob = kind === "approval" && Math.floor(tt * 3) % 2 ? -1 : 0, left = p.x > W - 40;
-      const bx = Math.round(p.x) + (left ? -22 : 6), by = Math.round(p.y) - 27 + wob - (kind === "zzz" ? Math.floor(tt) % 3 : 0);
-      box(bx, by, 16, 13, "#222831"); box(bx + 1, by + 1, 14, 11, spec[1]); box(left ? bx + 13 : bx - 2, by + 9, 3, 2, "#222831");
-      text(spec[0], bx + 8, by + 10, spec[2], 9);
-      if (kind === "idea") { box(bx + 6, by - 4, 4, 3, "#f2c230"); box(bx + 7, by - 1, 2, 1, "#8a8a80"); box(bx + 11, by - 3, 1, 1, "#fff6b0"); }
-      if (kind === "busy") { box(bx + 17, by + 1, 2, 3, "#3f9be0"); box(bx + 17, by + 7 + (Math.floor(tt * 4) % 2), 2, 3, "#3f9be0"); }
+      if (kind === "zzz") { const zx = Math.round(p.x) + (p.x > W - 30 ? -17 : 8), zy = Math.round(p.y) - 29 - (Math.floor(tt) % 2); frame(zx, zy, 9, 9, spec[1], "#5a6c9a"); text("Z", zx + 4.5, zy + 7, spec[2], 6); return; }
+      const wob = (kind === "approval" || kind === "done") && Math.floor(tt * 3) % 2 ? -1 : 0, left = p.x > W - 34;
+      const bx = Math.round(p.x) + (left ? -20 : 6), by = Math.round(p.y) - 31 + wob - (kind === "zzz" ? Math.floor(tt) % 2 : 0);
+      frame(bx, by, 14, 13, spec[1], "#3b241c"); box(left ? bx + 10 : bx + 2, by + 12, 2, 3, "#3b241c"); box(left ? bx + 11 : bx + 2, by + 12, 1, 2, spec[1]);
+      text(spec[0], bx + 7, by + 10, spec[2], 9);
+      if (kind === "idea") { box(bx + 5, by - 5, 4, 4, "#ffd24a"); box(bx + 6, by - 1, 2, 1, "#8a8a80"); box(bx + 11, by - 4, 1, 1, "#fff6b0"); box(bx + 2, by - 4, 1, 1, "#fff6b0"); }
+      if (kind === "busy") { box(left ? bx - 3 : bx + 15, by + 1, 2, 3, "#3f9be0"); box(left ? bx - 3 : bx + 15, by + 7 + (Math.floor(tt * 4) % 2), 2, 3, "#3f9be0"); }
     }
   }
 
@@ -277,7 +397,6 @@
     return moving.size > 0;
   }
   function settle(plan) { for (const a of [...plan.actors, plan.president]) { const p = placed(a); p.x = a.tx; p.y = a.ty; p.face = 1; } RT.moving = new Set(); }
-  const ACTIVE = new Set(["type", "nap", "despair", "idea", "cheer", "wait", "talk", "listen", "run", "coffee", "study", "teach"]);
 
   function mount(canvas, plan, selected) {
     cancelAnimationFrame(raf);
@@ -288,18 +407,18 @@
     canvas._plan = plan; canvas._selected = selected;
     if (reduce || !RT.started) { settle(plan); RT.started = true; }  // the first picture shows where everybody is; later changes are walked
     if (reduce) { draw(ctx, plan, 0, selected); return; }
-    let last = performance.now(), acc = 0, start = last;
-    const animated = () => plan.confetti || plan.actors.some((a) => ACTIVE.has(a.anim) || a.bubble) || plan.president.anim === "talk" || RT.moving.size;
+    let last = performance.now(), acc = 0;
+    const start = last;
     RT.moving = new Set([...plan.actors, plan.president].filter((a) => a.id in RT.pos && (Math.hypot(RT.pos[a.id].x - a.tx, RT.pos[a.id].y - a.ty) > 0.5)).map((a) => a.id));
     const frame = (now) => {
       if (mine !== loopId || !canvas.isConnected) return;
       raf = requestAnimationFrame(frame);
       if (document.hidden) { last = now; return; }
       const dt = Math.min(0.1, (now - last) / 1000); acc += dt; last = now;
-      if (acc < 1 / 15) return;  // 15 pictures a second at most: light on the battery, and never in the way of a tap
+      if (acc < 1 / 12) return;  // 12 pictures a second at most: light on the battery, and never in the way of a tap
       const t0 = performance.now();
       step(plan, acc); acc = 0;
-      if (animated() || stats.frames === 0 || canvas._dirty) { draw(ctx, plan, (now - start) / 1000, canvas._selected); canvas._dirty = false; }
+      draw(ctx, plan, (now - start) / 1000, canvas._selected); canvas._dirty = false;
       const ms = performance.now() - t0; stats.frames++; stats.ms += ms; stats.avg = stats.ms / stats.frames;
     };
     draw(ctx, plan, 0, selected);
@@ -311,7 +430,8 @@
   }
   function stop() { cancelAnimationFrame(raf); loopId++; }
 
-  const api = { W, H, LEGEND, LABELS, MODE_JA, TRAIT_JA, TRAITS, PALETTE, SPOTS: { MEETING_SPOTS, TRAINING_SPOTS, REPORT_SPOTS, COFFEE_SPOTS, SOFA_SPOTS, BOSS, TEACHER_SPOT }, stats,
+  const api = { W, H, LEGEND, LABELS, MODE_JA, TRAIT_JA, TRAITS, PALETTE, STAGES, stageOf, DESKS,
+    SPOTS: { MEETING_SPOTS, TRAINING_SPOTS, REPORT_SPOTS, COFFEE_SPOTS, SOFA_SPOTS, BOSS, TEACHER_SPOT }, stats,
     layout, describe, hit, draw, mount, select, stop, settle, step, RT };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else window.Office = api;
 })();

@@ -52,6 +52,7 @@
   //   "company" (read only)  reads the company repository: the state, the documents, what became of each command;
   //   "inbox" (read+write)   writes into a small separate INBOX repository. A relay there (docs/phone/inbox/relay.yml) moves only
   //                          checked files into the company repository, where the engine still verifies every signature.
+  const PRESENCE = cfg.presence_branch || "claude/presence";  // who is working now (src/factory/presence.py)
   const RULES = cfg.rules_branch || "factory-v2", STATE = cfg.state_branch || "claude/factory-state", INBOX = cfg.inbox_branch || "main";
   const api = cfg.api || "https://api.github.com";
   const repoOf = (kind) => (kind === "inbox" ? cfg.inbox : cfg.repo);
@@ -323,6 +324,7 @@
     try {
       if (url.pathname === "/api/sample") { const r = await fetch("./sample/status.json", { cache: "no-store" }); return resp(r.status, await r.json()); }
       if (url.pathname === "/api/sync") return resp(200, { ok: true });
+      if (url.pathname === "/api/presence") { const t = await readFile("live.json", PRESENCE); return resp(200, t ? { ...JSON.parse(t), connected: true, why: "" } : { connected: false, why: "稼働の記録がまだ届いていません" }); }
       if (url.pathname === "/api/state") return q.get("src") === "cloud" ? await state() : resp(200, { source: "none", note: "スマホではクラウドの状態を表示します" });
       if (url.pathname === "/api/doc") return await doc(q);
       if (url.pathname === "/api/pairing") return resp(200, { requests: await pairing() });

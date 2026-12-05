@@ -3,7 +3,7 @@
 // output) or, only when explicitly chosen, from the clearly-labelled sample file. Unknown values stay 不明.
 const SVGNS = "http://www.w3.org/2000/svg";
 const $ = (s, r = document) => r.querySelector(s);
-const STATE_JA = { online: "稼働中", working: "作業中", error: "エラー", awaiting_approval: "承認待ち", idle: "待機中" };
+const STATE_JA = { online: "稼働中", working: "作業中", error: "エラー", awaiting_approval: "承認待ち", idle: "待機中", unknown: "状態未確認" };
 const MODE_JA = { NORMAL: "通常稼働", FOCUS: "優先事業に集中", ESSENTIAL: "重要作業・軽量作業に限定", WAIT: "進捗を保存して待機", CONSERVATIVE: "保守的稼働（利用枠不明）" };
 const NEW_FLOW = [["INTAKE", "受付"], ["RESEARCH", "市場調査"], ["EVALUATION", "評価"], ["LEGAL", "法務確認"], ["PROPOSED", "提示"], ["AWAITING_APPROVAL", "社長承認"],
   ["DESIGN", "設計"], ["DESIGN_REVIEW", "設計確認"], ["BUILD", "開発"], ["QA", "品質検査"], ["RELEASE_REVIEW", "納品前確認"], ["DELIVERED", "試作品納品"], ["AWAITING_PUBLICATION_APPROVAL", "公開承認"], ["OPERATING", "公開・運営"]];
@@ -18,7 +18,7 @@ const GATES = new Set(["AWAITING_APPROVAL", "AWAITING_PUBLICATION_APPROVAL", "DE
 const COLORS = { green: "#1f6b45", blue: "#1f5a8a", red: "#a8322a", yellow: "#b08d3c", gray: "#8a948d", orange: "#b25f1c" };
 const TARGETS = [50000, 200000, 300000]; // continuing monthly profit milestones (mission)
 // the five basic menus; every screen belongs to exactly one of them
-const GROUPS = { office: [["office", "オフィス"], ["status", "状況"], ["org", "組織・成長"]], business: [["belt", "新規開発"], ["update", "アップデート"], ["apps", "アプリ"]],
+const GROUPS = { office: [["office", "オフィス"], ["grow", "育成"], ["status", "状況"], ["org", "組織・成長"]], business: [["belt", "新規開発"], ["update", "アップデート"], ["apps", "アプリ"]],
   manage: [["dash", "概況"], ["ops", "承認・停止"], ["meeting", "経営会議"], ["devices", "端末"], ["alloc", "稼働配分"], ["finance", "財務・税務"], ["strategy", "戦略・予測"], ["details", "詳細"]],
   market: [["market", "市場"], ["estate", "不動産"], ["hiring", "採用・組織"]], story: [["history", "社史"]] };
 const TABS = Object.values(GROUPS).flat().map(([id]) => id);
@@ -53,17 +53,24 @@ const sideSheet = () => window.matchMedia("(orientation: landscape) and (max-hei
 function toast(msg) {
   const t = $("#toast"), sh = $("#sheet"), open = sh && !sh.hidden;
   t.textContent = msg; t.hidden = false;
-  t.style.bottom = open && !sideSheet() ? `calc(var(--menubar-h, 60px) + ${sh.offsetHeight + 12}px)` : "";  // never on top of what is being typed
   t.style.right = open && sideSheet() ? `${sh.offsetWidth + 12}px` : "";
+  const hd = document.querySelector("header"), menu = $("#menu"), bar = open && sh.querySelector(".talk-bar");
+  const room = window.innerHeight - (hd ? hd.getBoundingClientRect().bottom : 0) - (menu && !sideSheet() ? menu.offsetHeight : 0) - t.offsetHeight - 16;
+  const lift = open && !sideSheet() ? Math.max(0, Math.min((bar ? bar.offsetHeight : sh.offsetHeight) + 12, room)) : 0;
+  t.style.bottom = lift ? `calc(var(--menubar-h, 60px) + ${lift}px)` : "";  // above what is being typed, and never over the stop or approval buttons
   clearTimeout(toast.t); toast.t = setTimeout(() => (t.hidden = true), 4500);
 }
 $("#toast").addEventListener("click", () => { $("#toast").hidden = true; });
 const isSample = () => mode === "sample";
+const readOnly = () => isSample() || HOST;  // nothing can be signed here
+const signLink = (label, cls) => h("a", { class: "btn " + (cls || "small"), target: "_blank", rel: "noopener noreferrer", href: window.GameHost.controlUrl() }, label || "管制室で署名して操作 ↗");
 const srcQuery = () => "src=" + src;
 
 const PHONE = !!(window.Phone && window.Phone.active);  // the phone-only build: no PC, everything goes through GitHub (phone.js)
-if (PHONE) src = "cloud";
+const HOST = !!(window.GameHost && window.GameHost.active);  // the game edition: reads a copy of the records, talks live, signs nothing (host.js)
+if (PHONE || HOST) src = "cloud";
 async function api(path, opts = {}) {
+  if (HOST) return window.GameHost.fetch(path, opts);
   if (PHONE) return window.Phone.fetch(path, opts);
   return fetch(path, { ...opts, headers: { ...(opts.headers || {}), ...(token ? { Authorization: "Bearer " + token } : {}) }, cache: "no-store" });
 }
@@ -89,14 +96,36 @@ async function load(force) {
       if (data) { render(false); } else { data = null; showProblem(loadProblem); }
       return;
     }
+    const feed = isSample() || fresh.source === "none" ? null : await readFeed();
+    if (mine !== loadSeq) return;
     loadProblem = null;
-    data = fresh;
+    snapshotData = fresh;
+    data = isSample() ? fresh : overlay(fresh, feed);
     if (isSample()) data.source = "sample";
     else if (data.source === "none" && src === "local" && !localChosen) { src = "cloud"; return load(true); } // the real company runs in the cloud
   } catch (e) { data = null; toast("サーバーに接続できません"); }
   render(force);
 }
 let loadProblem = null;
+let snapshotData = null;  // the engine's records as read; the live work records are laid over them (live.js)
+async function readFeed() {  // who is working now, from every route; an unreadable record is "unconfirmed", never "idle"
+  try {
+    const r = await api("/api/presence"), j = await r.json();
+    return r.ok ? j : { connected: false, why: j.error || "稼働の記録を読み取れません" };
+  } catch (e) { return { connected: false, why: "稼働の記録を読み取れません（接続できません）" }; }
+}
+function overlay(snap, feed) {  // whatever the shared records hold, the company's own records and the stop button stay on screen
+  try { return window.Live.apply(snap, feed, Date.now()); }
+  catch (e) { console.warn("live records ignored", e); return window.Live.apply(snap, { connected: false, why: "稼働の記録の形式が不正で表示できません" }, Date.now()); }
+}
+let liveBusy = false;
+async function refreshLive() {  // between full reloads: only the work records, so that a start or an end appears quickly
+  if (liveBusy || document.hidden || mode !== "live" || !data || !snapshotData || snapshotData.source === "none") return;
+  liveBusy = true;
+  const mine = loadSeq;
+  try { const feed = await readFeed(); if (mine === loadSeq && data) { data = overlay(snapshotData, feed); render(false); } }
+  finally { liveBusy = false; }
+}
 const EMPTY_DEFAULT = ["実データがありません（UNKNOWN）", "エンジンがまだ実行されていないため、state/status.json がありません。架空の数値は表示しません。"];
 function showProblem(msg) {  // nothing to show yet and the reason is known: explain it and offer a retry
   $("#empty h2").textContent = "読み込めません"; $("#empty > p").textContent = msg; $("#emptyRetry").hidden = false;
@@ -114,7 +143,7 @@ function render(force) {
   $("#sampleBanner").hidden = !isSample();
   headerActions();
   const note = $("#dataBadge");
-  if (!data || data.source === "none") { if (!loadProblem) { $("#empty h2").textContent = EMPTY_DEFAULT[0]; $("#empty > p").textContent = EMPTY_DEFAULT[1]; $("#emptyRetry").hidden = true; } note.hidden = true; setPill("idle", "データなし"); shown = ""; sheetState = null; buildSheet(); document.body.classList.remove("sheet-open"); show(!data && !token && !PHONE && mode === "live" ? "login" : "empty"); if (data && data.note) toast(data.note); return; }
+  if (!data || data.source === "none") { if (!loadProblem) { $("#empty h2").textContent = EMPTY_DEFAULT[0]; $("#empty > p").textContent = EMPTY_DEFAULT[1]; $("#emptyRetry").hidden = true; } note.hidden = true; setPill("idle", "データなし"); shown = ""; sheetState = null; buildSheet(); updateHud(); document.body.classList.remove("sheet-open"); show(!data && !token && !PHONE && mode === "live" ? "login" : "empty"); if (data && data.note) toast(data.note); return; }
   const stale = !isSample() && Date.now() - new Date(data.generated_at) > 6 * 3600000;
   const tokenDays = PHONE && data.phone ? data.phone.token_days : null, tokenSoon = tokenDays != null && tokenDays >= 75;
   const notice = loadProblem ? `最新の状態を取得できません: ${loadProblem}（いま見えているのは ${jst(data.generated_at)} 時点です）` : PHONE && data.phone && data.phone.stuck ? `送った指示${data.phone.stuck}件が、10分たっても会社に届いていません。受信箱のActions画面で、中継が止まっていないか確かめてください（設定手順の「うまくいかないとき」）。急ぐ停止は、PCからも送れます` : PHONE && data.phone && data.phone.dropped ? `トークンの不具合で送れなかった指示が${data.phone.dropped}件あります。トークンを入れ直して、もう一度送ってください` : PHONE && data.phone && data.phone.unsent ? `電波がなくて送れていない指示が${data.phone.unsent}件あります。つながると自動で送ります（この画面を開いたままにしてください）` : tokenSoon ? `GitHubのトークンは作ってから${tokenDays}日です。90日で切れます。「経営＞端末」から入れ直してください` : stale ? `データが古い可能性があります（更新 ${jst(data.generated_at)}）` : "";
@@ -128,6 +157,9 @@ function render(force) {
   sent.hidden = !(src === "cloud" && !isSample() && pending.length);
   sent.textContent = pending.length ? (PHONE && window.Phone.cfg.wake ? `送信済み ${pending.length}件。${nextRunText()}。` : `送信済み ${pending.length}件。反映は次の定期起動の後です。${nextRunText()}。`) : "";
   show("view");
+  updateHud();
+  if (window.Fx) window.Fx.check(data, isSample() ? "sample" : "live");
+  if (!force && window.Talk && window.Talk.busy()) return;  // never rebuild while a reply is being written
   const key = mode + src + JSON.stringify({ ...data, generated_at: 0, sync: 0 });
   if (!force && key === shown) return; // unchanged: keep what the president is typing or reading
   const typing = document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
@@ -142,6 +174,7 @@ function render(force) {
   });
   syncBars();
   updateBadge();
+  takeDraft();
   if (!arrivalAuto && !isSample() && !sheetState && arrivalItems().some((x) => x.important)) { arrivalAuto = true; openSheet("arrival"); }  // only important matters interrupt
 }
 document.addEventListener("input", (ev) => { if (ev.isTrusted !== false && ev.target) ev.target._typed = true; }, true);  // only real typing marks a field
@@ -201,9 +234,10 @@ function headerActions() {
   const all = approvalsOf().length, n = approvalsWaiting().length;
   a.textContent = n ? `承認待ち ${n}件` : all ? "承認を送信済み" : "承認待ちなし"; a.classList.toggle("waiting", n > 0); a.classList.toggle("quiet", n === 0);
   st.disabled = isSample();
+  if (HOST) a.textContent = all ? `承認待ち ${all}件` : "承認待ちなし";
   $("#runPill").hidden = all > 0 && data.run_status === "AWAITING_APPROVAL";  // the same words are on the button beside it
 }
-const stopAll = () => { if (confirm("会社の全体を停止します。止めた後に再開できるのは、社長（あなた）の操作だけです。停止は、送ってから次にエンジンが動いた後に効きます。よろしいですか？")) post("stop", { reason: "管制室から停止" }); };
+const stopAll = () => { if (HOST) return openSheet("sign"); if (confirm("会社の全体を停止します。止めた後に再開できるのは、社長（あなた）の操作だけです。停止は、送ってから次にエンジンが動いた後に効きます。よろしいですか？")) post("stop", { reason: "管制室から停止" }); };
 
 // ---------------------------------------------------------------- commands, documents, trial
 const localSent = [];  // messages sent from this screen that the engine has not taken in yet
@@ -227,6 +261,7 @@ const WHY_JA = [["a mid-career hire needs a candidate from the catalogue", "中�
 const whyJa = (text) => { const s = String(text || ""); const hit = WHY_JA.find(([k]) => s.includes(k)); return hit ? hit[1] : s; };
 async function post(kind, payload) {
   if (isSample()) { toast("サンプル表示中は操作できません"); return false; }
+  if (HOST) { toast("ゲーム版では署名できません。管制室で操作してください"); return false; }
   try {
     const r = await api("/api/command", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, payload, target: src }) });
     const j = await r.json();
@@ -237,7 +272,7 @@ async function post(kind, payload) {
   } catch (e) { toast("送信に失敗しました"); return false; }
 }
 const view = (label, fn) => h("button", { type: "button", class: "btn small", onclick: fn }, label); // display only
-const button = (label, fn, cls, disabled) => h("button", { type: "button", class: "btn small " + (cls || ""), disabled: disabled || isSample(), onclick: fn }, label);
+const button = (label, fn, cls, disabled) => h("button", { type: "button", class: "btn small " + (cls || ""), disabled: disabled || readOnly(), onclick: fn }, label);
 function docViewer(slug, name, label) {
   const out = h("pre", { hidden: true });
   const open = async () => { if (!out.hidden) { out.hidden = true; return; } const r = await api(`/api/doc?slug=${encodeURIComponent(slug)}&name=${encodeURIComponent(name)}&${srcQuery()}`); const j = await r.json(); out.textContent = r.ok ? j.text : j.error; out.hidden = false; };
@@ -251,7 +286,7 @@ function trial(slug) {
 }
 const readFile = (file) => new Promise((ok, ng) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = ng; r.readAsDataURL(file); });
 function form(title, fields, label, fn) {
-  const f = h("form", { class: "card" }, h("h2", {}, title), fields, h("div", { class: "row" }, h("button", { class: "btn primary", disabled: isSample() }, label)));
+  const f = h("form", { class: "card" }, h("h2", {}, title), fields, h("div", { class: "row" }, h("button", { class: "btn primary", disabled: readOnly() }, label)), HOST ? h("p", { class: "muted" }, "この操作は署名が必要です。", signLink()) : null);
   f.addEventListener("submit", async (e) => { e.preventDefault(); if ((await fn(new FormData(f))) !== false) f.reset(); });  // a failed send keeps what was typed
   return f;
 }
@@ -334,11 +369,12 @@ const careerList = (key) => list(((data.career || {})[key] || []).slice().revers
 function profilePanel(id, actor) {
   const a = data.agents[id], p = a.profile || {}, g = growthOf(id), e = (data.org || {})[id] || {};
   const names = Object.fromEntries((((data.growth || {}).skills) || []).map((x) => [x.id, x.name]));
-  const box = h("div", {}, card(null, muted(window.Office.describe(actor)),
+  const box = h("div", {}, window.Grow.sheet(id), card(null, muted(window.Office.describe(actor)),
     table(null, [["性格", p.personality || "未設定"], ["気質（演出）", (data.trait_options || {})[p.trait] || "未設定"], ["行動方針", p.policy || "未設定"], ["専門（変更不可）", (e.responsibilities || []).join("、")], ["レベル", levelText(g)],
       ["稼働配分", data.allocation ? `${SOURCE_JA[data.allocation.employees[id].source]}: ${shareText(data.allocation, data.allocation.employees[id].shares)}` : "不明"],
       ["能力（実記録）", e.pass_rate == null ? `不明（記録 ${e.sample || 0}件）` : `合格率 ${Math.round(e.pass_rate * 100)}% / ${e.sample}件`],
       ["実証したSkills", g && g.skills.length ? g.skills.map((s) => names[s] || s).join("、") : "まだありません"]]),
+    data.live ? [h("h3", {}, "直接の作業の記録"), list(data.live.log.filter((e) => e.people.includes(holderOf(id))).slice(0, 8).map(workEntry), "完了した作業の記録はまだありません。")] : null,
     h("h3", {}, "成長の記録"), careerList(holderOf(id)),
     h("h3", {}, "能力4軸（実記録のみ）"), abilityTable(g),
     h("h3", {}, "経験値の根拠"), list(((g || {}).awards || []).slice().reverse().map((w) => [h("span", {}, w.evidence), tag(`+${w.points} · ${jst(w.at)}`)]), "実力の向上を確認できた記録はまだありません。"),
@@ -363,32 +399,6 @@ function profilePanel(id, actor) {
 }
 let meetingDraft = null;
 function startMeeting(participants, agenda) { meetingDraft = { participants, agenda }; goto("meeting"); render(true); }
-function chatPanel(id) {
-  const a = data.agents[id], p = a.profile || {};
-  if (!data.chat) return muted("不明: このデータには会話の記録がありません。");
-  const guide = data.chat.guidance[holderOf(id)] || [];
-  const text = field("text", "メッセージ（1000文字まで）", { required: true, maxlength: 1000 }, true);
-  const intent = select("intent", "種類（文章から候補を出します。選び直せます）", Object.entries(data.chat.intents || INTENT_JA));
-  const ta = text.querySelector("textarea"), sel = intent.querySelector("select"), hint = h("p", { class: "muted", "aria-live": "polite" });
-  const keep = keepBox(), keepInput = keep.querySelector("input");
-  let touched = false;
-  const apply = () => { const on = sel.value === "instruct"; if (on) keepInput.checked = true; keepInput.disabled = on; };  // an instruction is always remembered
-  sel.addEventListener("change", () => { touched = true; apply(); });
-  ta.addEventListener("input", () => { const g = guessIntent(ta.value); if (!touched) { sel.value = g; apply(); } hint.textContent = ta.value.trim() ? `候補: ${INTENT_JA[g]}${g === "instruct" ? "（業務指示は、今後の指導として必ず覚えさせます）" : ""}` : ""; });
-  let prefix = null;
-  if (chatDraft && chatDraft.id === id) { ta.value = prefix = chatDraft.text; sel.value = chatDraft.intent || "consult"; chatDraft = null; ta._typed = true; touched = true; apply(); }  // an answer is a consultation, unless the button said otherwise
-  const f = form(`${p.name || a.name}へ送る（署名が必要）`, [text, intent, hint, keep], "送る",
-    (d) => {
-      if (prefix && d.get("text").trim() === prefix.trim()) { toast("返事を書き足してから送ってください"); return false; }
-      return post("message", { to: id, text: d.get("text"), intent: d.get("intent"), keep: d.get("intent") === "instruct" || d.get("keep") === "on" });
-    });
-  const mine = [...data.chat.messages.filter((m) => m.to === id), ...localFor(id)], last = mine[mine.length - 1], seen = lastVisit();
-  const fresh = !!(last && last.reply && last.replied_at && (!seen || last.replied_at > seen));  // a reply that has not been read is shown before the form
-  const history = card("個別チャット", muted(CHAT_NOTE), muted(nextRunText() + "。"), thread(mine, "まだ会話はありません。"),
-    guide.length ? [h("h3", {}, "覚えている指導"), list(guide.map((x) => [x]), ""), button("指導をすべて忘れさせる", () => { if (confirm("覚えさせた指導をすべて忘れさせます（1件ずつは消せません）。よろしいですか？")) post("forget_guidance", { agent: id }); })] : null);
-  return h("div", {}, fresh ? history : f, fresh ? f : history,
-    card("この話を続ける", muted("会話から、育成や会議に移れます。"), h("div", { class: "row" }, button("育成に回す", () => openSheet(id, "train")), button("会議にする", () => startMeeting([id, id === "ceo" ? "coo" : "ceo"], "")))));
-}
 const trainPanel = (id) => trainingCard(id) || muted("不明: このデータには育成の記録がありません。");
 function presidentPanel() {
   const pr = data.president || {}, opts = data.president_look_options || {};
@@ -422,28 +432,37 @@ function arrivalPanel() {
 }
 
 // ---- the sheet: opened by tapping an employee or the president, or from the report button; closed with the button or Escape
-const SHEET_TABS = [["profile", "プロフィール"], ["chat", "会話"], ["train", "育成"]];
+const SHEET_TABS = [["chat", "会話"], ["profile", "プロフィール"], ["train", "育成"]];
 let sheetState = null, sheetOpener = null, sheetOpenerKey = null, arrivalAuto = false;
 function buildSheet() {
   const el = $("#sheet");
+  document.body.classList.remove("chat-open");
   if (!sheetState || !data || !data.agents) { el.hidden = true; el.replaceChildren(); return; }
   const { id, tab } = sheetState;
-  let title, body, tabs = false;
+  let title, body, tabs = false, face = null, status = null;
   if (id === "arrival") { title = `出社報告（${roleName("ceo")}より）`; body = arrivalPanel(); }
   else if (id === "approval") { title = `承認待ち（${approvalsOf().length}件）`; body = approvalPanel(); }
   else if (id === "legend") { title = "オフィスの見かた"; body = legendPanel(); }
+  else if (id === "sign") { title = "署名が必要な操作"; body = card(null, h("p", {}, "承認・停止・支出・公開は、署名できる管制室で行います。このゲーム版には、その権限がありません。"), muted("iPhoneでは、ホーム画面の Mr. Works を開くのが確実です。リンクがSafariで開いて接続コードを聞かれたら、入力せずに閉じてください。"), h("div", { class: "row" }, signLink("管制室を開く ↗", "primary"))); }
   else if (id === "president") { title = `${(data.president || {}).name || "社長"}（社長）`; body = presidentPanel(); }
   else if (data.agents[id]) {
     const a = data.agents[id], p = a.profile || {}, plan = window.Office.layout(data), actor = plan.actors.find((x) => x.id === id) || { name: p.name || a.name, role: a.name, mode: "idle", state: a.state, task: a.task };
     title = `${actor.name}（${actor.role}）`; tabs = true;
-    body = tab === "chat" ? chatPanel(id) : tab === "train" ? trainPanel(id) : profilePanel(id, actor);
+    body = tab === "chat" ? window.Talk.panel(id) : tab === "train" ? trainPanel(id) : profilePanel(id, actor);
+    face = h("span", { class: "head-face" }, window.Pixel.portrait(p.look || {}, { role: id, expr: actor.mode === "trouble" ? "trouble" : actor.mode === "done" ? "happy" : actor.mode === "working" || actor.mode === "busy" ? "focus" : "normal" }));
+    status = h("p", { class: "head-status" }, h("i", { class: "dot-" + (actor.mode || "idle") }), window.Office.MODE_JA[actor.mode] || "在席");
   } else { el.hidden = true; el.replaceChildren(); sheetState = null; return; }
-  el.replaceChildren(...[h("div", { class: "sheet-head" }, h("h2", { id: "sheetTitle" }, title), h("button", { type: "button", class: "btn small", id: "sheetClose", onclick: closeSheet }, "閉じる")),
+  const place = el.dataset.at === `${id}:${tab || ""}` && el.dataset.kind !== "chat" ? el.scrollTop : 0;
+  el.dataset.at = `${id}:${tab || ""}`;
+  el.replaceChildren(...[h("div", { class: "sheet-head" }, face, h("div", { class: "head-text" }, h("h2", { id: "sheetTitle" }, title), status), h("button", { type: "button", class: "btn small", id: "sheetClose", onclick: closeSheet }, "閉じる")),
     tabs ? h("div", { class: "sheet-tabs", role: "tablist", "aria-label": "社員の画面" }, SHEET_TABS.map(([k, l], i) => h("button", { type: "button", role: "tab", "data-sheet": k, "aria-selected": String(k === tab), "aria-controls": "sheetPanel", tabindex: k === tab ? "0" : "-1", onclick: () => openSheet(id, k),
         onkeydown: (ev) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[ev.key]; if (d) { ev.preventDefault(); openSheet(id, SHEET_TABS[(i + d + SHEET_TABS.length) % SHEET_TABS.length][0]); } } }, l))) : null,
     h("div", { class: "sheet-body", id: "sheetPanel", ...(tabs ? { role: "tabpanel" } : {}) }, body)].filter(Boolean));
   el.hidden = false;
-  el.dataset.kind = id === "arrival" ? "arrival" : "";
+  el.dataset.kind = id === "arrival" ? "arrival" : tabs && tab === "chat" ? "chat" : "";
+  if (place) el.scrollTop = place;
+  document.body.classList.toggle("chat-open", el.dataset.kind === "chat");
+  syncBars();
 }
 function legendPanel() {
   return h("div", {}, card(null, muted("絵の動きと印は、エンジンの記録から求めた実際の状態です。記録に無いことは描きません。データが古い時は、古い状態のままです。"),
@@ -461,7 +480,7 @@ function openSheet(id, tab) {
     sheetOpener = document.activeElement; sheetOpenerKey = focusKey(sheetOpener) || ".office-stage";
     try { if (!(history.state && history.state.sheet)) history.pushState({ sheet: true }, "", location.href); } catch (e) { /* no history: the button still closes it */ }  // the phone's back button closes the sheet
   }
-  sheetState = { id, tab: tab || (sheetState && sheetState.id === id ? sheetState.tab : "profile") };
+  sheetState = { id, tab: tab || (sheetState && sheetState.id === id ? sheetState.tab : "chat") };
   if (data.agents && data.agents[id]) picked = id;
   buildSheet();
   document.body.classList.add("sheet-open");
@@ -509,7 +528,7 @@ if (window.visualViewport) {  // the on-screen keyboard: the sheet sits just abo
 }
 function updateBadge() {
   const imp = arrivalItems().filter((x) => x.important).length, b = document.querySelector("#menu [data-group=office]");
-  if (b) { b.textContent = imp ? `オフィス ●${imp}` : "オフィス"; b.setAttribute("aria-label", imp ? `オフィス（重要な報告 ${imp}件）` : "オフィス"); }
+  if (b) { const l = b.querySelector(".lbl") || b; l.textContent = imp ? `オフィス ●${imp}` : "オフィス"; b.setAttribute("aria-label", imp ? `オフィス（重要な報告 ${imp}件）` : "オフィス"); }
 }
 
 // ---- pinch to zoom, drag to scroll (the view is kept when the screen is rebuilt)
@@ -525,6 +544,7 @@ function attachZoom(stage, pan, canvas, onTap) {
     const sheetEl = $("#sheet"), cover = sheetEl && !sheetEl.hidden && !sideSheet() ? Math.max(0, stage.getBoundingClientRect().bottom - sheetEl.getBoundingClientRect().top) : 0;  // while the sheet covers the bottom, the office may be pushed up past its edge
     v.y = ch <= sh ? (sh - ch) / 2 : Math.min(0, Math.max(sh - ch - cover, v.y));
     pan.style.transform = `translate(${v.x}px,${v.y}px) scale(${v.k})`;
+    if (stage.parentElement) stage.parentElement.classList.toggle("zoomed", v.k > 1.01);
   };
   const fit = () => {
     const sw = stage.clientWidth, sh = stage.clientHeight;
@@ -621,14 +641,39 @@ function viewOffice(root) {
   });
   const imp = arrivalItems().filter((x) => x.important).length, all = arrivalItems().length, pending = approvalsWaiting().length;
   const tools = h("div", { class: "office-tools" },
-    pending ? h("button", { type: "button", class: "btn small waiting", id: "approveBtn", onclick: () => openSheet("approval") }, `承認待ち ${pending}件 判断する`) : null,
-    h("button", { type: "button", class: "btn small" + (imp ? " waiting" : ""), id: "arrivalBtn", onclick: () => openSheet("arrival") }, imp ? `出社報告（重要 ${imp}件）` : all ? `出社報告（${all}件）` : "出社報告"),
-    h("span", { class: "zoom" }, ...[["＋", "拡大", zoom.zoomIn], ["－", "縮小", zoom.zoomOut], ["全体を見る", "オフィス全体を表示", zoom.reset]].map(([l, a, fn]) => h("button", { type: "button", class: "btn small", "aria-label": a, onclick: fn }, l)),
-      h("button", { type: "button", class: "btn small", "aria-label": "オフィスの見かた（凡例）", id: "legendBtn", onclick: () => openSheet("legend") }, "？")));
+    pending ? h("button", { type: "button", class: "btn small waiting", id: "approveBtn", "aria-label": `承認待ち ${pending}件を判断する`, onclick: () => openSheet("approval") }, `承認 ${pending}件`) : null,
+    h("button", { type: "button", class: "btn small" + (imp ? " waiting" : ""), id: "arrivalBtn", "aria-label": imp ? `出社報告（重要 ${imp}件）` : all ? `出社報告（${all}件）` : "出社報告", onclick: () => openSheet("arrival") }, all ? `報告 ${imp || all}` : "報告"),
+    h("button", { type: "button", class: "btn small", "aria-label": "オフィスの見かた（凡例）", id: "legendBtn", onclick: () => openSheet("legend") }, "？"),
+    h("span", { class: "zoom" }, ...[["＋", "拡大", zoom.zoomIn], ["－", "縮小", zoom.zoomOut], ["全体", "オフィス全体を表示", zoom.reset]].map(([l, a, fn]) => h("button", { type: "button", class: "btn small" + (l === "全体" ? " zoom-reset" : ""), "aria-label": a, onclick: fn }, l))));
   const staff = h("ul", { class: "staff sr-only", "aria-label": "社員（タップできない場合はここから開けます）" },
     everyone.map((a) => h("li", {}, h("button", { type: "button", "data-id": a.id, "aria-pressed": String(!!sheetState && sheetState.id === a.id), onclick: () => openSheet(a.id) }, window.Office.describe(a)))));
-  root.append(h("div", { class: "office-wrap" }, tools, stage), needCard(), staff);
+  root.append(h("div", { class: "office-wrap" + (officeView.k > 1.01 ? " zoomed" : "") }, tools, stage), ...[liveNow(plan)].filter(Boolean), needCard(), staff);
   window.Office.mount(canvas, plan, sheetState ? sheetState.id : null);
+}
+
+// ---- who is working now, and the work done directly with a base AI
+function liveNow(plan) {
+  const live = data.live;
+  if (isSample() || !live) return null;
+  const busy = plan.actors.filter((a) => a.mode === "working" || a.mode === "waiting");
+  const head = live.connected ? `稼働の監視: 接続中 ／ 作業中 ${live.working}名${live.unknown ? ` ・ 状態未確認 ${live.unknown}名` : ""}` : "稼働の監視: 状態未確認";
+  return card(head, !live.connected ? muted(live.why) : null,
+    busy.length ? list(busy.map((a) => [h("button", { type: "button", class: "live-row", "data-live": a.id, onclick: () => openSheet(a.id, "profile") }, h("b", {}, a.name), " ", a.detail || "", h("br", {}),
+      h("small", { class: "muted" }, [a.route ? `${a.route}${a.where ? "（" + a.where + "）" : ""}` : "エンジンの記録", a.since ? `${jst(a.since)} から` : null].filter(Boolean).join(" ・ "))),
+      tag(a.mode === "waiting" ? "許可待ち" : a.collab ? "共同作業" : "作業中", a.mode === "waiting" ? "warn" : "ok")]), "")
+      : live.connected ? muted("監視できる経路からの稼働の信号は、いまはありません。") : null);
+}
+const adopted = (e) => { const done = (((data.worklog || {}).recent) || []).map((r) => r.ref).filter(Boolean); return e.commits.some((c) => done.some((r) => r.startsWith(c) || c.startsWith(r))); };
+const workEntry = (e) => [h("span", {}, h("b", {}, e.people.map(personName).join("・")), " ", e.title || e.roles.map((r) => r.text).join("／"), h("br", {}),
+  h("small", { class: "muted" }, `${e.route} ・ ${jst(e.start)}〜${jst(e.end)}${e.roles.some((r) => r.files) ? ` ・ 編集 ${e.roles.reduce((n, r) => n + r.files, 0)}ファイル` : ""}${e.commits.length ? " ・ commit " + e.commits.join(", ") : ""}`)),
+  tag(!e.commits.length ? "作業の記録" : adopted(e) ? "経験値に反映" : "採用後に経験値", e.commits.length && adopted(e) ? "ok" : "")];
+function liveRecords() {
+  const live = data.live;
+  if (isSample() || !live) return null;
+  return card("稼働の監視と作業の記録", muted(live.connected ? "Claude Code（PC・クラウド）、自律エンジン・定期起動、申告した他のAIの仕事を記録します。ChatGPTの画面での会話だけの仕事は検知できません。" : live.why),
+    live.routes.length ? table(["経路", "最後の信号"], live.routes.map((r) => [r.route, jst(r.last)])) : muted("まだ信号を受け取っていません。"),
+    h("h3", {}, "最近の作業"), list(live.log.slice(0, 15).map(workEntry), "完了した作業の記録はまだありません。"),
+    muted("経験値と実務Skillは、信号ではなく成果（採用されたブランチのcommit、合格した工程）に付きます。"));
 }
 
 // ---- status page: results and task lists (they used to crowd the home screen)
@@ -638,6 +683,8 @@ function viewStatus(root) {
   root.append(h("div", { class: "home-status" }, h("b", {}, (window.Office.layout(data)).office), co ? tag(`会社 Lv.${co.level}（${co.points}点）`) : null, op ? tag(`稼働方針: ${op.label}`) : null, tag(data.run_status_ja)),
     h("div", { class: "grid" }, stat("年初来の利益", yen(ytd && ytd.profit), ytd ? `売上 ${yen(ytd.revenue)} ／ 経費 ${yen(ytd.expense)}` : "帳簿の記録がありません"),
       stat("直近の月次利益", yen(last && last[1].profit), last ? last[0] : "記録なし"), stat("事業", `${data.businesses.length}件`, "新規・アップデートの合計"), stat("承認待ち", `${approvalsOf().length}件`, "承認・停止で判断します")));
+  const monitor = liveRecords();
+  if (monitor) root.append(monitor);
   const tasks = data.tasks.slice().reverse();
   root.append(card("作業リスト（エンジンの記録）", tasks.length ? table(["状態", "仕事", "担当"], tasks.slice(0, 20).map((x) => [TASK_STATUS_JA[x.status] || x.status, x.title, roleName(x.agent)])) : muted("まだ作業はありません。")));
   const plan = window.Office.layout(data);
@@ -684,6 +731,7 @@ const approvalsWaiting = () => approvalsOf().filter((x) => !justSent.has(approva
 function approvalButtons(x, big) {
   const gate = x.meta && x.meta.gate, sha = x.meta && x.meta.policy_sha, title = bizTitle(x.scope), name = GATE_JA[gate] || gate;
   if (justSent.has(approvalKey(x))) return h("span", { class: "row" }, tag("送信済み（次にエンジンが動いた時に反映されます）", "wait"));
+  if (HOST) return h("span", { class: "row" }, signLink("管制室で判断する（署名）↗", "primary"));
   const mk = (label, fn, cls) => h("button", { type: "button", class: `btn ${big ? "big" : "small"} ${cls || ""}`, disabled: isSample(), onclick: fn }, label);
   if (gate && CHECKPOINT.has(gate)) {
     return h("span", { class: "row" }, mk("確認して続行", () => { if (confirm(`${title}: 「${name}」を確認して続行します。よろしいですか？`)) sendApproval(x, "approve", { business: x.scope, gate }); }, "ok"),
@@ -1210,8 +1258,39 @@ function viewDevices(root) {
   }
 }
 
+// ---------------------------------------------------------------- the status bar of the game: only real figures
+function updateHud() {
+  const hud = $("#hud");
+  if (!hud) return;
+  hud.hidden = !(data && data.source !== "none" && data.agents);
+  if (hud.hidden) return;
+  const lv = data.level || {}, level = lv.level || 1, ytd = ((data.finance || {}).ytd) || null;
+  const share = lv.next ? Math.max(0.02, Math.min(1, lv.points / lv.next.need)) : 1;
+  const bar = h("i", {}); bar.style.width = Math.round(share * 100) + "%";  // set through CSSOM: the page forbids style attributes
+  const chip = (icon, label, value) => h("span", { class: "hud-chip" }, window.Pixel.iconEl(icon), h("span", {}, h("small", {}, label), h("b", {}, value)));
+  hud.replaceChildren(
+    h("button", { type: "button", class: "hud-level", "aria-label": `会社レベル${level}。育成の画面を開く`, onclick: () => goto("grow") },
+      h("span", { class: "hud-star" }, h("small", {}, "Lv"), h("b", {}, String(level))), h("span", { class: "hud-bar" }, h("small", {}, window.Office.STAGES[window.Office.stageOf(level)].name), h("span", { class: "gauge-bar" }, bar), h("small", {}, lv.next ? `次まで ${lv.next.remaining}点` : lv.points != null ? "最高レベル" : "不明"))),
+    chip("coin", "年初来の売上", ytd ? yen(ytd.revenue) : "不明"),
+    chip("people", "社員", `${window.Office.layout(data).actors.length}名`));
+}
+let pendingDraft = null;  // a work request written in the game edition and handed over in the address (never sent by itself)
+function readDraft() {
+  if (!location.hash.startsWith("#draft=")) return;
+  try {
+    const bin = atob(location.hash.slice(7).replace(/-/g, "+").replace(/_/g, "/"));
+    const x = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))));
+    if (typeof x.to === "string" && /^[a-z0-9_-]{1,40}$/.test(x.to) && typeof x.text === "string" && x.text.trim()) pendingDraft = { id: x.to, text: [...x.text].slice(0, 1000).join(""), intent: "instruct", external: true };
+  } catch (e) { toast("渡された下書きを読み取れませんでした"); }
+  try { history.replaceState({ tab: currentTab }, "", location.pathname + location.search); } catch (e) { /* ignore */ }
+}
+function takeDraft() {
+  if (!pendingDraft || !data || !data.agents || !Object.prototype.hasOwnProperty.call(data.agents, pendingDraft.id)) return;
+  const d = pendingDraft; pendingDraft = null; chatDraft = d; arrivalAuto = true; openSheet(d.id, "chat");
+}
+
 // ---------------------------------------------------------------- wiring
-const VIEWS = { office: viewOffice, status: viewStatus, dash: viewDash, org: viewOrg, belt: viewBelt, update: viewUpdate, apps: viewApps, finance: viewFinance, strategy: viewStrategy, meeting: viewMeeting, ops: viewOps, devices: viewDevices, alloc: viewAlloc, details: viewDetails, market: viewMarket, estate: viewEstate, hiring: viewHiring, history: viewHistory };
+const VIEWS = { office: viewOffice, grow: viewGrow, status: viewStatus, dash: viewDash, org: viewOrg, belt: viewBelt, update: viewUpdate, apps: viewApps, finance: viewFinance, strategy: viewStrategy, meeting: viewMeeting, ops: viewOps, devices: viewDevices, alloc: viewAlloc, details: viewDetails, market: viewMarket, estate: viewEstate, hiring: viewHiring, history: viewHistory };
 document.querySelectorAll("#menu button").forEach((b) => b.addEventListener("click", () => goto(GROUPS[b.dataset.group][0][0])));
 $("#approvalsBtn").addEventListener("click", () => (approvalsOf().length ? openSheet("approval") : goto("ops")));
 $("#stopBtn").addEventListener("click", stopAll);
@@ -1240,5 +1319,13 @@ syncBars();
 if (location.search.includes("sample=1")) mode = "sample";
 if (location.search.includes("src=cloud")) src = "cloud";
 if (TABS.includes(location.hash.slice(1)) || location.hash === "#token") goto(location.hash === "#token" ? "details" : location.hash.slice(1));
-load(true); setInterval(() => { if (!document.hidden && mode === "live") load(false); }, PHONE ? 30000 : 15000);
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+readDraft(); window.addEventListener("hashchange", () => { readDraft(); takeDraft(); });
+document.querySelectorAll("#menu [data-icon]").forEach((x) => x.replaceChildren(window.Pixel.iconEl(x.dataset.icon)));
+load(true);
+if (HOST) window.GameHost.onChange(() => { if (mode === "live") load(false); });
+else {
+  setInterval(() => { if (!document.hidden && mode === "live") load(false); }, PHONE ? 30000 : 15000);
+  setInterval(refreshLive, PHONE ? 15000 : 5000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) refreshLive(); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
